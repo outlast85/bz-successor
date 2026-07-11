@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Waves 1-3 COMPLETE (01-01..01-04); wave 4 = 01-05 sim substrate (critical path)
-last_updated: "2026-07-11T21:45:00.000Z"
-last_activity: 2026-07-12 -- 01-04 complete (project + URP-from-code + 7 asmdef seams, SC-2a sabotage-proven); dispatching 01-05
+stopped_at: Waves 1-4 COMPLETE (01-01..01-05); wave 5 = 01-06 golden replay + architecture guards (critical path)
+last_updated: "2026-07-11T22:30:00.000Z"
+last_activity: 2026-07-12 -- 01-05 complete (32/32 EditMode green, all sabotage-proven, PCG/FNV pinned to reference vectors); dispatching 01-06
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 4
-  percent: 50
+  completed_plans: 5
+  percent: 62
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 ## Current Position
 
 Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Waves 1-3 complete — 01-01 ✓, 01-02 ✓, 01-03 ✓, 01-04 ✓ (Unity project at root, URP 17.3.0 from code, 7 asmdefs, Sim/Commands engine-free PROVEN via sabotage compile). Wave 4 = 01-05 (sim substrate) executing.
-Status: Unity project real and booting headless (exit 0). Engine pinned 6000.3.19f1 (7689f4515d75). Seam graph compile-enforced. Per model policy, 01-05/01-06 (foundational sim/replay) run on the strongest session model; other plans on the configured executor model.
-Last activity: 2026-07-12 -- 01-04 complete; 01-05 dispatched
+Plan: Waves 1-4 complete — 01-01..01-05 ✓. Sim substrate LIVE: Pcg32 (pcg-random.org vector-pinned), FNV-1a64 StateHash (independent-reimpl-pinned), SimWorld fixed-tick + self-hash, CommandBus drain-per-tick, AuthorityIds day-0 vocabulary. 32/32 EditMode tests green (parsed XML), every test sabotage/RED-proven. Wave 5 = 01-06 (golden replay + arch guards) executing.
+Status: SC-1a (replay-twice-identical) and SC-2c (authority field everywhere) already demonstrated in-code at 01-05 level; 01-06 formalizes them as committed goldens + guard tests. Per model policy, 01-06 runs on the strongest session model (replay/determinism critical path).
+Last activity: 2026-07-12 -- 01-05 complete; 01-06 dispatched
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 62%
 
 **Downstream flags for 01-08 (CI plan):**
 1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
