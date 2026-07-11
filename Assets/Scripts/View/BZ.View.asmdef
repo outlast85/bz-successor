@@ -1,0 +1,17 @@
+{
+    "name": "BZ.View",
+    "rootNamespace": "BZ.View",
+    "references": [
+        "BZ.Sim",
+        "BZ.Commands"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

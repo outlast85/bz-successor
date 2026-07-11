@@ -1,0 +1,21 @@
+{
+    "name": "BZ.Editor",
+    "rootNamespace": "BZ.Editor",
+    "references": [
+        "BZ.View",
+        "BZ.Sim",
+        "BZ.Commands",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
