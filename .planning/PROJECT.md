@@ -1,0 +1,144 @@
+# BZ-Successor (working title — real name chosen before Steam page phase)
+
+## What This Is
+
+A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fight a secret Cold-War space war from inside a hovertank while commanding a full RTS base and army around you. Free-to-play on Steam with cosmetic-skin monetization (League of Legends model). Built solo by an AI-orchestrating founder: Claude plans, Opus executes in stages, every stage ships with automated tests plus a human "feel gate."
+
+## Core Value
+
+**The Battlezone feel** — floaty momentum hovertank driving fused with commanding a live RTS from inside the battle — faithfully recreated, then extended with the things 1998 couldn't do: a drone view, a human commander role, and smart units.
+
+## The Design Thesis
+
+BZ98's known core weakness (straight from community commentary): *"it's hard to control what's going on in two places at the same time."* This project's two headline additions solve exactly that flaw:
+
+1. **Drone view (1v1 + solo):** the cockpit commander can launch a command drone for top-down base management and unit control — diegetic, killable, jammable. Replaces BZ98's near-useless satellite view.
+2. **5v5 commander mode (flagship):** one human per team IS the RTS layer — top-down commander running base, economy, and strategy — while 4 teammates fight in cockpits as tank captains, each commanding an assigned squad via BZ-style quick menus. No other game has this structure at this scale.
+
+## Requirements
+
+### Validated
+
+(None yet — ship to validate)
+
+### Active
+
+**The Tank (feel pillar #1 — non-negotiable)**
+- [ ] Hovertank with BZ98-style physics: floaty momentum, drift, terrain-hugging, nose pitch/roll over crests, thrust-vector strafing
+- [ ] Cockpit-first presentation: dashboard frame, green phosphor HUD, circular radar, rear-view mirror, scrap/pilot counters, labeled targets with range, lead-indicator reticle
+- [ ] Weapon variety with distinct personalities (cannon/AT, minigun, mortar, rockets, terrain-wave "thumper"-style fun weapon)
+
+**Commander in Cockpit (feel pillar #2 — non-negotiable)**
+- [ ] Recycler deploys at geysers → base grows: factory, turrets, scavengers, tugs
+- [ ] Two-resource economy: scrap (harvested biometal-style salvage from wrecks + fields) and pilots (finite crew — every unit costs one)
+- [ ] Numbered quick-command menus usable while driving: Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair/Reload, Recycle
+- [ ] Constant unit voice barks ("Recycler here", "Protecting the flock", "You're the boss")
+
+**Snipe & Hijack (feel pillar #3 — non-negotiable)**
+- [ ] Eject/hop out; pilot on foot is fast to die, carries sniper rifle; snipe an enemy pilot out of his tank and steal it
+
+**Retro sci-fi vibe (feel pillar #4 — non-negotiable)**
+- [ ] Retro-modern hybrid visuals: low-poly BZ-style silhouettes + modern lighting/atmosphere
+- [ ] Iconic vistas: Earth hanging over the lunar horizon, red canyon geysers venting, night bases with lit windows
+- [ ] Alternate-history Cold-War-in-space lore (original factions/names — legally clean)
+
+**Modern layer (differentiators)**
+- [ ] Drone view for base management (1v1 + solo)
+- [ ] 5v5 commander mode: 1 top-down commander + 4 tank captains per side
+- [ ] Modern warfare tech in the sandbox: combat/recon drones, jamming/EW, guided munitions, satellite scans
+- [ ] Smart AI units: flank, retreat, call out contacts; skirmish AI commander for solo play
+- [ ] Modern QoL: lobbies/matchmaking, controller support, rebinds, proper settings
+
+**Game modes (v1)**
+- [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders + drone view)
+- [ ] Multiplayer: PvP strategy 5v5 (commander + 4 captains per side) — flagship, last thing we ever cut
+- [ ] Solo: Instant Action skirmish vs AI commander
+- [ ] Solo: mini-campaign (3-5 missions) that teaches drive → fight → snipe → build → command, with radio chatter + debrief screens
+
+**Business (v1)**
+- [ ] Free-to-play on Steam
+- [ ] Cosmetic skins only (tank skins, drone skins, HUD themes) via Steam inventory/microtransactions — never pay-to-win
+- [ ] Server-authoritative multiplayer + anti-cheat posture appropriate for F2P
+
+**Process (applies to every phase)**
+- [ ] Every stage ends with a playable build, green automated tests, and a human feel-gate checklist signed by Gal
+
+### Out of Scope
+
+- Deathmatch mode — v1 ships PvP strategy only (1v1 + 5v5); DM is a cheap post-launch add once netcode exists
+- Co-op vs AI multiplayer — explicitly cut from v1 by owner decision; post-launch candidate
+- Full 15-25 mission story campaign — mini-campaign only in v1; full campaign is post-launch content
+- Mod tools / map editor / Steam Workshop — post-launch
+- VR, mobile, console — desktop only (Windows + Linux)
+- Any non-cosmetic monetization (boosts, units, pay-to-win) — poisons an F2P strategy game permanently
+- Voice chat — Steam/Discord already solve this
+- Battlezone trademark, names, assets, audio, or lore terms — see Constraints
+
+## Context
+
+**Primary feel reference (watched in full, 21 min):** Battlezone 98 Redux gameplay — https://www.youtube.com/watch?v=hwqzo-Db2go — 42 extracted frames + full transcript analyzed 2026-07-11. Frames archived for use as visual spec during HUD/cockpit phases. Key observations captured:
+- Cockpit dashboard with physical button panels; green phosphor mono-color HUD over everything
+- Tank attitude follows terrain (nose-down over crests) — the "floaty, delayed" hover is the signature feel; modernize input responsiveness, keep the float
+- On-foot deliberately fragile; plasma + sniper rifle loadout
+- Recycler → geyser deploy → Scavenger/Turret/Factory build chain; scrap 05/30-style counters; pilots deplete as units build
+- Wingman menus rich: Follow/Attack/Defend/Hunt/Pick Me Up/Get Repair/Get Reload/Recycle
+- Missions: multi-objective (setup base + defend waves + investigate + tug-retrieval), scripted attack waves, radio chatter drives story, painted debrief screens
+- Remaster kept it faithful (new skyboxes, post-processing); community wishes for better terrain/rocks → supports retro-modern hybrid direction
+
+**Owner/workflow context:**
+- Solo founder (Gal), non-coder AI orchestrator; Claude (Fable) plans, Opus executes phase by phase
+- Cost-conscious: token spend paced stage by stage; each stage independently verifiable
+- Dev machine: Linux (RTX 5090, 64GB) — native Linux builds trivial to keep alongside Windows target
+- Gal is the feel instrument: per-stage feel-gate checklists written BEFORE the stage is built
+
+**Open design questions (for phase-level discussion, not blockers):**
+- 5v5 captain death/respawn rules (BZ98 pilot-eject as respawn mechanic?)
+- Drone vulnerability tuning (shot down? jammed? cooldown?)
+- Faction asymmetry depth in v1 (mirror factions with skins vs light asymmetry)
+- Match length target for 5v5 (affects economy pacing)
+
+## Constraints
+
+- **Legal**: No "Battlezone" name/assets/audio/lore terms ("bio-metal", "NSDF", "CCA", unit names all renamed). Mechanics are not copyrightable; expression is. Store page avoids the trademark; "inspired by classic 90s hybrid FPS/RTS" framing. Rebellion owns the BZ IP.
+- **Team**: Solo + AI execution — architecture must be AI-legible (text-based scenes/config, deterministic tests, no giant binary blobs)
+- **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
+- **Engine**: Must be free/open, AI-tooling-friendly, with built-in multiplayer + headless test mode. Godot 4.x is the working recommendation — research phase validates before it's locked
+- **Platforms**: Windows + Linux desktop via Steam
+- **Performance bar**: mid-range GPU (GTX 1060-class) at 60fps — the 5090 is NOT the reference machine
+- **F2P reality**: revenue needs concurrent players; 5v5 needs population. Mitigations: 1v1 + solo are fully playable without matchmaking pressure; bots can fill 5v5 seats; skins ship only after the game is fun
+- **Process**: Every phase ships with automated tests (unit / headless sim / golden replay / net-sim / perf budget) + feel gate. No phase advances on red.
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| F2P + cosmetic skins (LoL model) | Owner call 2026-07-11; maximizes population for MP-first game; skins fit AI-gen asset pipeline | — Pending |
+| v1 MP = PvP strategy only: 1v1 + 5v5 commander mode | Owner call; 5v5 is the flagship differentiator — protected from all scope cuts | — Pending |
+| No co-op vs AI, no deathmatch in v1 | Owner call; focus over breadth | — Pending |
+| Drone view replaces satellite view | Diegetic, fixes BZ98's two-places-at-once flaw, fits modern-tech pillar | — Pending |
+| 5v5 captains use BZ-style quick menus (not mini-RTS) | Keeps captains driving, not menu-diving | — Pending |
+| Retro-modern hybrid visuals | Distinctive, achievable solo, ages well; community explicitly wants better terrain than 1998 | — Pending |
+| Solo = skirmish + 3-5 mission mini-campaign | Teaches the loop without months of content work | — Pending |
+| Working title "BZ-Successor"; real name before Steam page | Naming is a marketing decision, not a blocker | — Pending |
+| Godot 4.x recommended engine (pending research) | Free, text-based scenes (AI-executable), built-in high-level MP, headless CI | — Pending |
+| Every unit costs a pilot + scrap (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd:complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-07-11 after initialization*
