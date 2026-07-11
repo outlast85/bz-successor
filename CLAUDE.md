@@ -1,3 +1,9 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Sections between `GSD:*-start/end` markers are regenerated from `.planning/` sources by `gsd-sdk query generate-claude-md` — edit the SOURCE docs, not those blocks. Hand-maintained guidance lives below the marked blocks.
+
 <!-- GSD:project-start source:PROJECT.md -->
 ## Project
 
@@ -249,6 +255,41 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 > This section is managed by `generate-claude-profile` -- do not edit manually.
 <!-- GSD:profile-end -->
 
+## Repo State & Commands
+
+**There is no game code yet.** This repo is in the planning/foundation stage — the Unity project gets created during Phase 1 execution. Do not hunt for build/test commands until it exists. (When it does, this section gains: Unity batchmode test invocation, game-ci workflow triggers, and the golden-replay runner — Phase 1's plans define them.)
+
+Commands that exist today:
+- **Commit ONLY via** `gsd-sdk query commit "<message>" --files <paths...>` — never plain `git commit`. This keeps GSD state and planning artifacts consistent. Small message convention: `docs(01): ...` for phase-scoped docs.
+- Live project status: `.planning/STATE.md`. Phase pipeline: `/gsd-plan-phase N` → `/gsd-execute-phase N` (see GSD Workflow Enforcement above).
+- Showing documents to the owner: open them on his screen with `xdg-open <file>` — he reads files/browser tabs, not long chat dumps (they often don't render for him).
+
+## Read This First (fresh-instance boot order)
+
+1. `.planning/STATE.md` — where the project actually is right now
+2. `.planning/PROJECT.md` — vision, four feel pillars, Strategic Identity (SCOUT/JAM/HOLD/BREAK), constraints, **Key Decisions table**
+3. `.planning/ROADMAP.md` — the 12 phases of Milestone 1 and their success criteria
+4. `.planning/PROCESS.md` — the phase ritual (law, see below)
+5. `.planning/research/STACK.md` — authoritative versions (Unity 6.3 LTS, FishNet ≥4.6.20R, Steamworks.NET, game-ci); `UNITY-COMMUNITY-INTEL.md` — 14 verified findings, cite by number; `ARCHITECTURE.md` — seam principles are canon but it predates the engine switch (engine specifics superseded by STACK.md)
+6. `.planning/design/map-01.md` + sketch — the signature map (Crown Basin: main valley road, elevated HIGH RIDGE side path, the Crown hill)
+
+## Locked Decisions — do not reopen
+
+- **Engine: Unity 6.3 LTS. FINAL.** Owner decided 2026-07-11 after a full Godot/Unity/Unreal discussion. Never relitigate, never suggest switching. The code-first discipline (minimal scenes, logic in plain C#, prefabs wired in code, asmdef-enforced Sim/Commands/Net/View seams) is a binding condition of that decision.
+- Milestone 1 = basic game only: skirmish vs AI + 1v1 PvP. 5v5 commander mode, campaign, classic 3-4 player strategy, F2P skins = later milestones.
+- Economy: pool control is THE core loop (extractors on metal pools primary; wreck salvage secondary). Units cost metal + a pilot.
+- Single-player runs as the 1-peer case of the server-authoritative sim from day 0; netcode is additive at Phase 12, never a retrofit rewrite.
+- Never predict mass RTS units over the network — prediction is for player tanks only (Silica postmortem, INTEL finding 4).
+- Full list with rationale: PROJECT.md → Key Decisions.
+
+## Working With the Owner (Gal)
+
+- Non-coder AI orchestrator: plain language, short answers, no jargon without a one-line translation. Code is never the deliverable to him — running builds, documents, and sketches are.
+- He is the **feel instrument**: feel gates are his signature, judged on RTX-3050-capped settings, never on his 5090.
+- One question at a time; when he repeats a topic, stop advancing and discuss it properly.
+- Installs/downloads need his prior approval (the Phase-1 Unity toolchain is already approved; anything beyond it: ask). Never delete files without permission. Never push to main-equivalents without the workflow.
+- If he shares a video link, actually watch it (yt-dlp + frames + transcript — downloads pre-authorized).
+
 ## Phase Ritual (project law)
 
-Read `.planning/PROCESS.md` before planning or closing any phase. Non-negotiables: blindspot pass before each PLAN.md; PLAN.md leads with "Decisions most likely to change"; executors keep `implementation-notes.md` per phase (deviations logged or verification fails); every phase closes with an HTML report + quiz the owner must pass (≥80% + teach-back) AND the feel gate, judged on RTX-3050-class settings.
+Read `.planning/PROCESS.md` before planning or closing any phase. Non-negotiables: blindspot pass before each PLAN.md; PLAN.md leads with "Decisions most likely to change"; executors keep `implementation-notes.md` per phase (deviations logged or verification fails); every test must be sabotage-checked (proven able to fail); every phase closes with an HTML report + quiz the owner must pass (≥80% + teach-back) AND the feel gate where the phase touches feel, judged on RTX-3050-class settings.
