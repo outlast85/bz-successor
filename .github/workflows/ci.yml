@@ -1,0 +1,103 @@
+name: ci
+
+# Import -> test -> export gate for the walking skeleton (ROADMAP SC-3).
+# The Unity Personal license is activated from repo secrets (SC-3b, the hard
+# phase criterion). Doc-only commits are skipped so they never burn Unity
+# minutes on the free tier (RESEARCH Pitfall 11).
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['.planning/**', 'docs/**', '*.md']
+  pull_request:
+    paths-ignore: ['.planning/**', 'docs/**', '*.md']
+
+# Least privilege: read the repo, write test-result check annotations only.
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  test:
+    name: UTF ${{ matrix.testMode }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        testMode: [EditMode, PlayMode]
+    steps:
+      - uses: actions/checkout@v4
+
+      # Per-mode Library cache. Key includes the engine pin + package lock so a
+      # version bump invalidates it; falls back to the newest compatible cache.
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-test-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/packages-lock.json') }}-${{ hashFiles('Assets/**') }}
+          restore-keys: |
+            Library-test-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/packages-lock.json') }}-
+            Library-test-
+
+      - uses: game-ci/unity-test-runner@v4.3.1
+        env:
+          # Personal .ulf activation. No UNITY_SERIAL is set, so game-ci uses the
+          # Personal license path; secrets are never printed (GitHub masks them).
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          # unityVersion defaults to auto -> reads ProjectVersion.txt (the pin does
+          # the work; picks the matching unityci/editor image). SC-4a.
+          testMode: ${{ matrix.testMode }}
+          githubToken: ${{ secrets.GITHUB_TOKEN }} # per-test check annotations
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.testMode }}
+          path: artifacts
+          retention-days: 7
+
+  build:
+    name: Export ${{ matrix.targetPlatform }}
+    needs: test # no player ships unless the whole suite is green
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # Explicit rows (not a matrix ternary) map each platform to its buildMethod
+      # for AI-legibility. BuildScript is our own -> local and CI build identically.
+      matrix:
+        include:
+          - targetPlatform: StandaloneLinux64
+            buildMethod: BuildScript.BuildLinux
+          - targetPlatform: StandaloneWindows64
+            buildMethod: BuildScript.BuildWindows
+    steps:
+      - uses: actions/checkout@v4
+
+      # Library cache key includes targetPlatform: a Library built for one target
+      # poisons another (RESEARCH Pitfall 3).
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/packages-lock.json') }}-${{ hashFiles('Assets/**') }}
+          restore-keys: |
+            Library-${{ matrix.targetPlatform }}-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/packages-lock.json') }}-
+            Library-${{ matrix.targetPlatform }}-
+
+      - uses: game-ci/unity-builder@v4.8.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildMethod: ${{ matrix.buildMethod }}
+          # Player file name (Linux: bz-successor, Windows: bz-successor.exe).
+          # game-ci passes -customBuildPath under build/; BuildScript honors it.
+          buildName: bz-successor
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-${{ matrix.targetPlatform }}
+          path: build
+          retention-days: 7
