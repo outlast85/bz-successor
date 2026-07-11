@@ -55,6 +55,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders + drone view) — **Milestone 1**
 - [ ] Solo: Instant Action skirmish vs AI commander — **Milestone 1**
 - [ ] Multiplayer: PvP strategy 5v5 (commander + 4 captains per side) — flagship of the product, built in a later milestone on the proven 1v1 base; last thing we ever cut from the product
+- [ ] Multiplayer: classic strategy beyond 1v1 — 3-4 cockpit commanders (FFA / 2v2), like BZ98/BZ2 always had (owner note 2026-07-11) — post-Milestone-1 unlock on the same N-player netcode; real costs are balance, bigger maps, and the 4-economy unit-count worst case (per-commander unit caps; perf spike must test this envelope, not just 5v5's two economies)
 - [ ] Solo: mini-campaign (3-5 missions) that teaches drive → fight → snipe → build → command, with radio chatter + debrief screens — later milestone
 
 **Business (full product)**
