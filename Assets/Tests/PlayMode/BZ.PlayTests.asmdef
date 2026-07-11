@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "BZ.View",
         "BZ.Sim",
-        "BZ.Commands"
+        "BZ.Commands",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
