@@ -1,0 +1,62 @@
+# Map 01 — "Crown Basin" (working name) — owner design 2026-07-11
+
+The signature map. One layout, two scale variants: **1v1 scale ships in Milestone 1** (Phase 10); the **5v5 variant** (same identity, bigger, more pools) ships with the 5v5 milestone. Designed so the layout IS the game's identity, like a MOBA's one iconic map.
+
+## Owner spec (verbatim intent)
+
+- 2 or 3 paths between the bases
+- A central area in the middle with pools
+- A hill that commands ("grounds") that central area — an important chokepoint
+
+## Layout (180° rotational symmetry — fair for both sides)
+
+```
+      BLUE BASE (geyser + 2 home pools)
+     /            |                \
+  WEST LANE   CENTER PATH      EAST LANE
+  (wide,      (through the     (canyon,
+  Titan-        basin)          cover-rich)
+  friendly)       |
+   [pool]    CROWN BASIN       [pool]
+     |     3 pools around       |
+     |     THE HILL (crest      |
+     |     commands all 3)      |
+     \            |            /
+      RED BASE (geyser + 2 home pools)
+```
+
+- **Three paths** (recommended over 2 — gives 1v1 rotation/scouting tension now, and gives the future 5v5 commander natural lane assignments for captains).
+- **West lane**: wide and gentle — the Titan/siege highway. Slow, safe, watchable.
+- **East lane**: tight canyon — cover-rich, ambush country, jammer heaven.
+- **Center path**: shortest route, runs straight through the contested basin.
+
+## The Crown (center hill)
+
+- Dead center, overlooking a basin holding **3 pools** — the economic jackpot ringing the hill's base.
+- **Crest commands all 3 pools**: direct line-of-sight and fire down into the basin (WRLD-05 hull-down works on the rim).
+- **Access is class-political (WRLD-04):**
+  - Two ramps on opposite sides (NE/SW, symmetric) — the only routes for MBT/Titan/builders.
+  - Steep faces everywhere else — **Scout-only scramble routes** (and the hill-launch jump: a Scout at speed can leap OFF the crest into the basin — cinematic escape/gank).
+  - Siege units cannot climb under fire — but their artillery **arcs onto the crest from both side lanes** (the counter to a turtled hill).
+- **Crest is buildable** (small footprint): a gun tower or uplink up there is dominant — and exposed. The hill is the four verbs in one place: scout from it, jam around it, hold it with towers, break it with arcing siege.
+
+## Economy distribution (counts tunable in playtest)
+
+| Location | Pools | Politics |
+|----------|-------|----------|
+| Each base (×2) | 2 | Safe home income — the floor |
+| Each side lane, midway (×2) | 1 | Expansion bait — contested, defendable |
+| Crown Basin | 3 | The jackpot — whoever holds the Crown holds the game's economy |
+
+Total 9 pools (1v1 scale). Design intent: home pools sustain you; the basin decides the match; lane pools are where flank fights start.
+
+## Mode variants
+
+- **1v1 (M1, Phase 10):** scale tuned so base-to-basin is a meaningful drive but rotations matter (~90-120s crossing at MBT speed — tune in feel gate).
+- **5v5 (M2):** same layout scaled up; basin grows to 4-5 pools; lanes widen for squad fights; each lane roughly maps to a captain assignment.
+- Biome: red canyon biome (WRLD-01) fits the lane/canyon structure naturally; geysers vent along the east canyon for vibe.
+
+## Phase mapping
+
+- Built in **Phase 10 (Maps & Biomes)** as map #1 of WRLD-02's three; greybox version can appear as the test arena earlier (Phases 5-9 need terrain with lanes/hill to exercise climb limits, LOS, fog, and AI pathing — build Crown Basin greybox FIRST and let every system phase test on it).
+- Sketch: `.planning/design/map-01-sketch.html`

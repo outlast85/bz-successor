@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Crown Basin — Map 01 sketch</title>
+<style>
+  body { background:#0a0e0a; color:#8aff8a; font-family: monospace; margin:0; padding:20px; }
+  h1 { color:#b6ffb6; font-size:20px; letter-spacing:2px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  svg { width:100%; height:auto; display:block; background:#0d120d; border:1px solid #1e3a1e; border-radius:8px; }
+  .legend { display:flex; flex-wrap:wrap; gap:18px; margin-top:14px; font-size:13px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+  p.note { color:#5fae5f; font-size:13px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>MAP 01 — CROWN BASIN (working name) · throwaway sketch v1</h1>
+
+<svg viewBox="0 0 900 760">
+  <!-- terrain wash -->
+  <rect width="900" height="760" fill="#10150f"/>
+
+  <!-- impassable ridge masses (dark) -->
+  <path d="M0,180 Q140,150 200,230 Q240,300 170,360 Q80,400 0,370 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+  <path d="M900,580 Q760,610 700,530 Q660,460 730,400 Q820,360 900,390 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+  <path d="M330,0 Q400,60 360,130 Q310,180 230,140 Q190,80 210,0 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+  <path d="M570,760 Q500,700 540,630 Q590,580 670,620 Q710,680 690,760 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+  <path d="M690,40 Q780,80 760,160 Q720,220 640,190 Q600,120 690,40 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+  <path d="M210,720 Q120,680 140,600 Q180,540 260,570 Q300,640 210,720 Z" fill="#161d14" stroke="#233123" stroke-width="2"/>
+
+  <!-- lanes -->
+  <!-- west lane: wide titan highway -->
+  <path d="M150,120 C60,260 60,500 190,650" fill="none" stroke="#2c4a2c" stroke-width="56" stroke-linecap="round" opacity="0.8"/>
+  <!-- east lane: canyon -->
+  <path d="M710,110 C840,260 840,500 750,640" fill="none" stroke="#2c4a2c" stroke-width="30" stroke-linecap="round" opacity="0.8"/>
+  <!-- center path -->
+  <path d="M255,150 C360,280 540,480 645,610" fill="none" stroke="#2c4a2c" stroke-width="40" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- basin -->
+  <circle cx="450" cy="380" r="150" fill="#182418" stroke="#2c4a2c" stroke-width="2"/>
+
+  <!-- THE HILL: contour rings -->
+  <circle cx="450" cy="380" r="86" fill="#1d2a19" stroke="#3d5a35" stroke-width="2"/>
+  <circle cx="450" cy="380" r="62" fill="#243320" stroke="#4a6a40" stroke-width="2"/>
+  <circle cx="450" cy="380" r="38" fill="#2c3f26" stroke="#5c8050" stroke-width="2"/>
+  <text x="450" y="376" text-anchor="middle" fill="#b6ffb6" font-size="15" font-weight="bold">THE CROWN</text>
+  <text x="450" y="394" text-anchor="middle" fill="#7fc97f" font-size="10">crest: buildable · commands all 3 pools</text>
+
+  <!-- ramps (NE + SW, symmetric) -->
+  <path d="M508,320 L585,255" stroke="#8aff8a" stroke-width="10" stroke-dasharray="2,4"/>
+  <path d="M392,440 L315,505" stroke="#8aff8a" stroke-width="10" stroke-dasharray="2,4"/>
+  <text x="612,255" x="600" y="243" fill="#8aff8a" font-size="11">RAMP (all classes)</text>
+  <text x="240" y="530" fill="#8aff8a" font-size="11">RAMP (all classes)</text>
+
+  <!-- scout scrambles -->
+  <path d="M383,320 L340,275" stroke="#ffd24a" stroke-width="4" stroke-dasharray="6,5"/>
+  <path d="M517,440 L560,485" stroke="#ffd24a" stroke-width="4" stroke-dasharray="6,5"/>
+  <text x="255" y="262" fill="#ffd24a" font-size="11">scout-only scramble</text>
+  <text x="565" y="505" fill="#ffd24a" font-size="11">scout-only scramble</text>
+
+  <!-- basin pools (3 around hill base) -->
+  <circle cx="352" cy="360" r="15" fill="#37d0c0"/>
+  <circle cx="512" cy="470" r="15" fill="#37d0c0"/>
+  <circle cx="530" cy="300" r="15" fill="#37d0c0"/>
+
+  <!-- bases -->
+  <g>
+    <rect x="150" y="42" width="180" height="86" rx="10" fill="#12241a" stroke="#37d0c0" stroke-width="2"/>
+    <text x="240" y="76" text-anchor="middle" fill="#b6ffb6" font-size="14" font-weight="bold">BLUE BASE</text>
+    <text x="240" y="95" text-anchor="middle" fill="#7fc97f" font-size="10">geyser anchor · recycler</text>
+    <circle cx="180" cy="115" r="10" fill="#37d0c0"/>
+    <circle cx="300" cy="115" r="10" fill="#37d0c0"/>
+  </g>
+  <g>
+    <rect x="570" y="632" width="180" height="86" rx="10" fill="#241214" stroke="#ff7a6a" stroke-width="2"/>
+    <text x="660" y="666" text-anchor="middle" fill="#ffc9c2" font-size="14" font-weight="bold">RED BASE</text>
+    <text x="660" y="685" text-anchor="middle" fill="#e09a90" font-size="10">geyser anchor · recycler</text>
+    <circle cx="600" cy="705" r="10" fill="#37d0c0"/>
+    <circle cx="720" cy="705" r="10" fill="#37d0c0"/>
+  </g>
+
+  <!-- lane pools -->
+  <circle cx="95" cy="385" r="13" fill="#37d0c0"/>
+  <text x="118" y="390" fill="#7fc97f" font-size="11">west lane pool</text>
+  <circle cx="805" cy="375" r="13" fill="#37d0c0"/>
+  <text x="700" y="352" fill="#7fc97f" font-size="11">east lane pool</text>
+
+  <!-- lane labels -->
+  <text x="55" y="240" fill="#9fd89f" font-size="12" transform="rotate(-72 55 240)">WEST LANE — wide · Titan/Siege highway</text>
+  <text x="862" y="250" fill="#9fd89f" font-size="12" transform="rotate(70 862 250)">EAST LANE — canyon · ambush &amp; jammer country</text>
+  <text x="418" y="238" fill="#9fd89f" font-size="12" transform="rotate(45 418 238)">CENTER PATH — fastest · most exposed</text>
+
+  <!-- siege arcs -->
+  <path d="M140,480 Q300,300 420,362" fill="none" stroke="#ff7a6a" stroke-width="2" stroke-dasharray="8,6" opacity="0.75"/>
+  <path d="M770,300 Q620,420 486,398" fill="none" stroke="#ff7a6a" stroke-width="2" stroke-dasharray="8,6" opacity="0.75"/>
+  <text x="128" y="500" fill="#ff9a8a" font-size="11">siege arcs reach the crest from the lanes</text>
+</svg>
+
+<div class="legend">
+  <span><span class="dot" style="background:#37d0c0"></span> metal pool (9 total: 2+2 home · 1+1 lanes · 3 basin)</span>
+  <span><span class="dot" style="background:#8aff8a"></span> ramp — the only heavy-class routes up</span>
+  <span><span class="dot" style="background:#ffd24a"></span> scout-only scramble faces</span>
+  <span><span class="dot" style="background:#ff7a6a"></span> siege artillery arcs</span>
+</div>
+
+<p class="note">180° rotational symmetry. The Crown's crest sees and shoots into all 3 basin pools — hold it and the jackpot is yours; but the crest is exposed to siege arcs from both lanes, scouts can scramble its faces to spot for artillery, and a jammer in the basin blinds the hill's radar. Scout it / jam it / hold it / break it — all on one hill.</p>
+</div>
+</body>
+</html>
