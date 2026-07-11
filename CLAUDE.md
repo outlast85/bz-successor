@@ -272,6 +272,7 @@ Commands that exist today:
 4. `.planning/PROCESS.md` — the phase ritual (law, see below)
 5. `.planning/research/STACK.md` — authoritative versions (Unity 6.3 LTS, FishNet ≥4.6.20R, Steamworks.NET, game-ci); `UNITY-COMMUNITY-INTEL.md` — 14 verified findings, cite by number; `ARCHITECTURE.md` — seam principles are canon but it predates the engine switch (engine specifics superseded by STACK.md)
 6. `.planning/design/map-01.md` + sketch — the signature map (Crown Basin: main valley road, elevated HIGH RIDGE side path, the Crown hill)
+7. `docs/agent/CSHARP-STYLE.md` + `docs/agent/UNITY-PATTERNS.md` — **required reading before writing any C#**: the asmdef seam graph, the forbidden-in-`BZ.Sim` API list, the `.meta` atomic-pair discipline, and the sabotage-checked test Definition-of-Done for executor agents
 
 ## Locked Decisions — do not reopen
 
