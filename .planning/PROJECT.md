@@ -45,6 +45,9 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Iconic vistas: Earth hanging over the lunar horizon, red canyon geysers venting, night bases with lit windows
 - [ ] Alternate-history Cold-War-in-space lore (original factions/names — legally clean)
 
+**The battlefield (terrain = strategy — owner spec 2026-07-11)**
+- [ ] Terrain is a first-class strategic system: per-class climb limits make ridges/canyons/passes into real chokepoints and routing decisions; ridges mask fire and sight (hull-down works, artillery arcs over); maps are authored around pool placement + lane structure. "This is a strategy game and the terrain is extremely important."
+
 **Modern layer (differentiators)**
 - [ ] Drone view for base management (1v1 + solo)
 - [ ] 5v5 commander mode: 1 top-down commander + 4 tank captains per side

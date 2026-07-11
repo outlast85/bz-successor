@@ -48,11 +48,13 @@
 - [ ] **ARSN-04**: Guided munitions with lock-on, plus countermeasures (flares)
 - [ ] **ARSN-05**: Satellite scan — periodic intel sweep ability (requires a comm tower, ECON-08)
 
-### World & Vibe
+### World & Terrain
 
 - [ ] **WRLD-01**: Two biomes shipping the money vistas: lunar night with Earth over the horizon; red canyons with venting geysers
-- [ ] **WRLD-02**: At least 3 maps playable in both skirmish and 1v1
+- [ ] **WRLD-02**: At least 3 maps playable in both skirmish and 1v1, each designed around pool placement + lane/chokepoint structure (attack routes, flanks, defensible pool sites)
 - [ ] **WRLD-03**: Retro-modern art identity (low-poly silhouettes + modern lighting) at 60fps on GTX-1060-class hardware
+- [ ] **WRLD-04**: Terrain is a movement-strategy system: slopes beyond a unit's climb limit BLOCK it — ridgelines, canyon walls, and passes create real chokepoints. Climb limits are per-class (Scout scrambles up what a Titan can't; Siege units are the most route-bound), so class choice = routing choice
+- [ ] **WRLD-05**: Terrain masks fire and sight: ridges block direct weapons and line-of-sight (hull-down positioning works); mortars and Siege artillery arc OVER ridgelines — terrain reading is a core combat skill
 
 ### Solo
 
@@ -99,9 +101,9 @@ Populated during roadmap creation.
 | (filled by roadmapper) | | |
 
 **Coverage:**
-- v1 requirements: 37 total
+- v1 requirements: 39 total
 - Mapped to phases: 0 (pending roadmap)
-- Unmapped: 37 ⚠️ (expected — roadmap next)
+- Unmapped: 39 ⚠️ (expected — roadmap next)
 
 ---
 *Requirements defined: 2026-07-11*
