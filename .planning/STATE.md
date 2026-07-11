@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Wave 1 COMPLETE (01-01 + 01-02); wave 2 next — 01-03 owner-gated (Unity license/.ulf, GitHub repo, CI secrets)
-last_updated: "2026-07-11T21:00:00.000Z"
-last_activity: 2026-07-11 -- Wave 1 complete; Unity toolchain installed (Hub 3.19.5, editor 6000.3.19f1 + linux-il2cpp + windows-mono)
+stopped_at: Waves 1-2 COMPLETE (01-01, 01-02, 01-03); wave 3 = 01-04 Unity project creation
+last_updated: "2026-07-11T21:15:00.000Z"
+last_activity: 2026-07-12 -- 01-03 closed (license verified, repo live, 3 secrets set, merge-gate B); dispatching 01-04
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 2
-  percent: 25
+  completed_plans: 3
+  percent: 37
 ---
 
 # Project State
@@ -26,13 +26,15 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 ## Current Position
 
 Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Wave 1 complete — 01-01 ✓ (3/3 tasks, sudo gate resolved by owner) + 01-02 ✓. Next: wave 2 = 01-03 (owner-gated).
-Status: Unity toolchain fully installed — Hub 3.19.5, editor 6000.3.19f1 + linux-il2cpp + windows-mono at ~/Unity/Hub/Editor/6000.3.19f1/ (9.3 GB, pin re-probed with zero drift)
-Last activity: 2026-07-11 -- 01-01 continuation complete (5fe193d, 08ddfb5)
+Plan: Waves 1-2 complete — 01-01 ✓, 01-02 ✓, 01-03 ✓ (license + repo + secrets + merge-gate B). Wave 3 = 01-04 (Unity project creation) executing.
+Status: All owner gates of the setup cluster CLEARED. Toolchain: Hub 3.19.5 + editor 6000.3.19f1 (+il2cpp/win-mono) + valid .ulf. Repo: outlast85/bz-successor (private, HTTPS). CI armed: 3 secrets set.
+Last activity: 2026-07-12 -- 01-03 closed; 01-04 dispatched
 
-Progress: [██░░░░░░░░] 25%
+Progress: [███░░░░░░░] 37%
 
-**Downstream flag for 01-08 (CI plan):** game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`). Details in implementation-notes.md.
+**Downstream flags for 01-08 (CI plan):**
+1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
+2. ⚠ `UNITY_PASSWORD` secret UNVERIFIED — owner may have a Google-SSO Unity account (no/unknown Unity password). Before first CI run: owner confirms email+password login at id.unity.com (sets one if missing), then re-set the secret. Recipe in implementation-notes.md → "01-03 CLOSURE".
 
 ## Performance Metrics
 

@@ -263,7 +263,8 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 - Phase 01 executing. **Wave 1 COMPLETE** on `master`: 01-01 ✓ (git hygiene + full Unity toolchain) and 01-02 ✓ (executor docs, boot-order item 7 below).
 - **Unity toolchain installed on this machine:** Hub 3.19.5 (`/usr/bin/unityhub`), editor **6000.3.19f1** + linux-il2cpp + windows-mono at `~/Unity/Hub/Editor/6000.3.19f1/`. Plan 01-04 pins `ProjectVersion.txt → m_EditorVersion: 6000.3.19f1`.
 - ⚠ For 01-08 (CI): game-ci `unity-builder` drifted to v5.0.0 (plan pinned v4.8.1) — re-verify before pinning; docker tags `ubuntu-6000.3.19f1-*-3.2.2` confirmed live.
-- Next: **01-03 (owner-gated)** — Unity ID + Personal license → `.ulf`, private GitHub repo + push, 3 CI secrets, merge-gate decision. Then waves 3-7 (project creation → sim substrate → replay/arch tests → walking skeleton → CI).
+- **01-03 ✓ COMPLETE:** license activated (`~/.local/share/unity3d/Unity/Unity_lic.ulf`, 2,425 B), private repo `outlast85/bz-successor` live (HTTPS remote + gh credential helper), all 3 CI secrets set, merge-gate = B. ⚠ `UNITY_PASSWORD` secret is UNVERIFIED (possible Google-SSO account) — 01-08 must re-verify before first CI run (recipe in implementation-notes.md).
+- Next: waves 3-7 — 01-04 project creation → 01-05 sim substrate → 01-06 replay/arch tests → 01-07 walking skeleton → 01-08 CI (owner-gated).
 
 Commands that exist today:
 - **Commit ONLY via** `gsd-sdk query commit "<message>" --files <paths...>` — never plain `git commit`. This keeps GSD state and planning artifacts consistent. Small message convention: `docs(01): ...` for phase-scoped docs.
@@ -282,6 +283,7 @@ Commands that exist today:
 
 ## Locked Decisions — do not reopen
 
+- **Merge gate: Option B — stop-the-line process law (owner decision 2026-07-12, $0).** Red tests/CI = NO new work starts until green. Every session enforces this; no GitHub branch protection exists to catch you. (Upgrade path to enforced rulesets = GitHub Pro + one ruleset, only if the owner reopens it.)
 - **Engine: Unity 6.3 LTS. FINAL.** Owner decided 2026-07-11 after a full Godot/Unity/Unreal discussion. Never relitigate, never suggest switching. The code-first discipline (minimal scenes, logic in plain C#, prefabs wired in code, asmdef-enforced Sim/Commands/Net/View seams) is a binding condition of that decision.
 - Milestone 1 = basic game only: skirmish vs AI + 1v1 PvP. 5v5 commander mode, campaign, classic 3-4 player strategy, F2P skins = later milestones.
 - Economy: pool control is THE core loop (extractors on metal pools primary; wreck salvage secondary). Units cost metal + a pilot.
