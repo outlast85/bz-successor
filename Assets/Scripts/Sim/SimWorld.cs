@@ -105,7 +105,40 @@ namespace BZ.Sim
 
         private void ApplyCommands(CommandBuffer commands)
         {
-            // Concrete command application lands with the command set (plan 01-05 task 3).
+            for (int i = 0; i < commands.Count; i++)
+            {
+                ICommand command = commands[i];
+
+                // Validation surface (the future BZ.Net entry point): Phase-1 validity
+                // is "actor id is non-negative" — a real actor registry arrives with
+                // netcode. Invalid commands are ignored, never fatal (T-05-01).
+                if (command == null || command.Actor < 0)
+                {
+                    continue;
+                }
+
+                switch (command)
+                {
+                    case SpawnCmd spawn:
+                        SpawnEntity(spawn.Actor);
+                        break;
+                    case MoveCmd move:
+                        ApplyMove(move);
+                        break;
+                }
+            }
+        }
+
+        private void ApplyMove(MoveCmd move)
+        {
+            SimEntity target = FindEntity(move.TargetEntityId);
+            if (target == null)
+            {
+                return; // unknown target — ignored; the bus is a validation surface, not a trust surface
+            }
+
+            target.PosX += move.DeltaX;
+            target.PosZ += move.DeltaZ;
         }
 
         private void AdvanceSystems()
