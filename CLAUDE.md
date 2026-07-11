@@ -290,9 +290,9 @@ Commands that exist today:
 - Installs/downloads need his prior approval (the Phase-1 Unity toolchain is already approved; anything beyond it: ask). Never delete files without permission. Never push to main-equivalents without the workflow.
 - If he shares a video link, actually watch it (yt-dlp + frames + transcript — downloads pre-authorized).
 
-## Model Policy (owner directive)
+## Model Policy (owner directive — "quality where needed")
 
-Plans are authored on **Fable** by the orchestrator (researchers feed it; the Sonnet checker still verifies). Execution escalates to Fable when the code is foundational (sim core, seams, replay harness), silently-dangerous (netcode, determinism, secrets), or the product's soul (hover feel, AI commander). Everything else: Opus for volume, Sonnet for mechanical work. Full criteria: `.planning/PROCESS.md` → Model Policy.
+Durable rule: the strongest model available in the session handles the highest-judgment work — plan authorship and critical-path code (foundational sim/seams/replay, silently-dangerous netcode/determinism/secrets, product-soul feel/AI-commander). Volume execution/research → Opus; mechanical/checking → Sonnet. **Do not assume Fable access** — a temporary Fable arrangement existed 2026-07 for the foundation work; if the session model is Opus, Opus is the top tier. Full criteria: `.planning/PROCESS.md` → Model Policy.
 
 ## Phase Ritual (project law)
 
