@@ -27,6 +27,10 @@ MemoryCaptures/
 # PlayMode / TestRunner auto-generated scene noise (RESEARCH Pitfall 1).
 Assets/InitTestScene*.unity*
 
+# Local test-run outputs (batchmode -testResults XML + logs) — runtime artifacts,
+# never source. CI publishes its own copies as workflow artifacts.
+artifacts/
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Canonical GitHub Unity.gitignore (github/gitignore @ main, fetched 2026-07-11).
 # Source: https://github.com/github/gitignore/blob/main/Unity.gitignore
