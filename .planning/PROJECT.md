@@ -15,6 +15,19 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 1. **Satellite commander view + fog of war (1v1 + solo):** building a satellite uplink unlocks an optional top-down commander view — but it only shows what your units, buildings, and recon drones actually see (fog of war). Intel is infrastructure: the uplink is a destroyable high-value target, drones are the vision workhorses, and the jammer blacks out regions. Replaces BZ98's near-useless satellite view with an intel war. In 1v1/skirmish the player commands ALL units and buildings, classic BZ style.
 2. **5v5 commander mode (flagship):** one human per team IS the RTS layer — top-down commander running base, economy, and strategy — while 4 teammates fight in cockpits as tank captains, each commanding an assigned squad via BZ-style quick menus. No other game has this structure at this scale.
 
+## Strategic Identity (owner spec 2026-07-11)
+
+The game revolves heavily around **strategic paths and strategic locations**. A map is a board of places worth owning (metal pools, uplink sites, base anchors) connected by paths worth controlling (passes, canyon lanes, ridgelines — enforced by per-class climb limits). Around them, four strategic verbs form the loop every match is made of:
+
+| Verb | Systems |
+|------|---------|
+| **SCOUT it** — find what the enemy is doing | Scouts, recon drones, satellite scan, fog of war |
+| **JAM it** — hide what you're doing | Jammer/EW blackouts, terrain masking, killing enemy eyes |
+| **HOLD it** — keep the place | Gun towers, deployed turrets, repair loop, defensible terrain |
+| **BREAK it** — take the place | Siege artillery arcing over ridges, Titan assaults, guided munitions, flanking routes |
+
+Balance rule: no verb may dominate — siege breaks static defense, scouting reveals siege setups, jamming blinds the scout, defense punishes the blind rush. Map design, unit balance, and the AI commander's brain are all authored around this loop.
+
 ## Requirements
 
 ### Validated
