@@ -26,10 +26,13 @@
 ### Economy & Base
 
 - [ ] **ECON-01**: Recycler drives to a geyser and deploys into the base seed (the classic transform moment)
-- [ ] **ECON-02**: Scavengers harvest glowing scrap fields and wreck salvage
-- [ ] **ECON-03**: Every unit costs scrap + one pilot from a finite pilot pool (two-resource tension)
-- [ ] **ECON-04**: Build chain commanded from the cockpit: Recycler → scavenger/turret/tug/factory; Factory → combat units
-- [ ] **ECON-05**: Repair + rearm service loop (ammo/repair pads or service units)
+- [ ] **ECON-02**: **Metal pools** are fixed strategic points on every map; building an **extractor** on a pool yields steady income — pool control is the core strategic loop of a match (secure → contest → starve)
+- [ ] **ECON-03**: Scavengers harvest wreck salvage and loose scrap fields — the combat dividend and comeback mechanic, secondary to pools
+- [ ] **ECON-04**: Every unit costs metal + one pilot from a finite pilot pool (two-resource tension)
+- [ ] **ECON-05**: Build chain commanded from the cockpit: Recycler → scavenger/extractor/turret/tug/factory; Factory → combat units
+- [ ] **ECON-06**: Repair + rearm service loop (ammo/repair pads or service units)
+- [ ] **ECON-07**: Defensive structures: buildable gun towers + turret units that deploy in place — the tools that hold pools and extractors
+- [ ] **ECON-08**: Support buildings with real purpose: scrap silo (raises metal storage cap), comm tower (enables the satellite scan, see ARSN-05)
 
 ### Command
 
@@ -43,7 +46,7 @@
 - [ ] **ARSN-02**: Combat drones — buildable autonomous attack units
 - [ ] **ARSN-03**: Jammer/EW — scrambles enemy radar and disrupts the enemy drone view in its radius (the counterplay to CMD-02)
 - [ ] **ARSN-04**: Guided munitions with lock-on, plus countermeasures (flares)
-- [ ] **ARSN-05**: Satellite scan — periodic intel sweep ability
+- [ ] **ARSN-05**: Satellite scan — periodic intel sweep ability (requires a comm tower, ECON-08)
 
 ### World & Vibe
 
@@ -54,7 +57,7 @@
 ### Solo
 
 - [ ] **SOLO-01**: Instant Action — pick map + difficulty, fight an AI commander, win by destroying the enemy recycler
-- [ ] **SOLO-02**: AI commander plays the full loop (expand, harvest, build, attack in waves) at 3 difficulty levels — architected to double as the future 5v5 backfill bot
+- [ ] **SOLO-02**: AI commander plays the full loop (expand to pools, extract, build, attack in waves, contest territory) at 3 difficulty levels — architected to double as the future 5v5 backfill bot
 
 ### Multiplayer (1v1)
 
@@ -96,10 +99,10 @@ Populated during roadmap creation.
 | (filled by roadmapper) | | |
 
 **Coverage:**
-- v1 requirements: 34 total
+- v1 requirements: 37 total
 - Mapped to phases: 0 (pending roadmap)
-- Unmapped: 34 ⚠️ (expected — roadmap next)
+- Unmapped: 37 ⚠️ (expected — roadmap next)
 
 ---
 *Requirements defined: 2026-07-11*
-*Last updated: 2026-07-11 after initial definition*
+*Last updated: 2026-07-11 after owner adjustments (pools-as-core hybrid economy, defensive structures, support buildings)*

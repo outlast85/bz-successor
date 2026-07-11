@@ -32,7 +32,8 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 
 **Commander in Cockpit (feel pillar #2 — non-negotiable)**
 - [ ] Recycler deploys at geysers → base grows: factory, turrets, scavengers, tugs
-- [ ] Two-resource economy: scrap (harvested biometal-style salvage from wrecks + fields) and pilots (finite crew — every unit costs one)
+- [ ] Two-resource economy: metal and pilots (finite crew — every unit costs one). Metal flows from **pools via extractors** (primary income — pool control is the core strategic loop of every match) plus wreck/field salvage by scavengers (combat dividend + comeback mechanic)
+- [ ] Defensive structures (gun towers, deployable turrets) and purposeful support buildings (silo, comm tower) — the tools that hold territory
 - [ ] Numbered quick-command menus usable while driving: Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair/Reload, Recycle
 - [ ] Constant unit voice barks ("Recycler here", "Protecting the flock", "You're the boss")
 
@@ -126,7 +127,8 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 | Working title "BZ-Successor"; real name before Steam page | Naming is a marketing decision, not a blocker | — Pending |
 | Build order: Milestone 1 = basic game (skirmish vs AI + 1v1 PvP); 5v5, mini-campaign, F2P/skins in later milestones | Owner call 2026-07-11: prove core loop + netcode first — then 5v5 is a new command UI on existing plumbing, campaign is content on existing systems | — Pending |
 | Godot 4.x recommended engine (pending research) | Free, text-based scenes (AI-executable), built-in high-level MP, headless CI | — Pending |
-| Every unit costs a pilot + scrap (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |
+| Every unit costs a pilot + metal (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |
+| Hybrid economy with POOL CONTROL as the core match loop | Owner call 2026-07-11 after design talk: pools/extractors = strategic skeleton (maps, AI objectives, strangle win path); wreck salvage = combat dividend (BZ2 + BZ98 fused) | — Pending |
 
 ## Evolution
 
