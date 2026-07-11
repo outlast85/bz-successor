@@ -130,6 +130,13 @@ _Note: the interactive Unity ID signup + Personal license `.ulf` activation is a
 - **Ready:** the repo is protected — any later plan may safely run `-createProject` / add `Assets/` without a churn bomb, and the `.ulf` can never leak.
 - **BLOCKER (carry to orchestrator):** Unity Hub + editor are NOT installed. No downstream plan that needs the editor (project creation, batchmode tests, CI image selection, Win/Linux exports) can run until the owner completes the sudo install above and Tasks 2-3 are re-executed.
 
+## Self-Check: PASSED
+
+- Files verified present: `.gitignore`, `.gitattributes`, `01-01-SUMMARY.md`, `implementation-notes.md`.
+- Commits verified in `git log`: `3fae6e3` (Task 1), `0e0410d` (SUMMARY + notes).
+- Working tree clean after commits; no Unity churn leaked (Pitfall 1 held).
+- Tasks 2-3 correctly NOT claimed complete — blocked at the sudo human-action gate and documented above.
+
 ---
 *Phase: 01-foundation-architecture-seams-engine-pin-ci-backbone*
 *Completed (partial): 2026-07-11*
