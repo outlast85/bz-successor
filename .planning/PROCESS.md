@@ -8,7 +8,7 @@ Roles: **Gal** = owner, feel instrument, final gate (non-coder). **Opus agents**
 1. **Blindspot pass** — before planning each phase, the orchestrator runs an explicit unknown-unknowns hunt: "What has nobody asked about this phase? What will surprise us mid-build?" Output: 3-7 blindspots, each either resolved into the plan or logged as a risk with a tripwire. (The GSD plan-checker verifies what's IN the plan; the blindspot pass hunts what's MISSING from the conversation.)
 2. **Interview, one question at a time** — phase discussion happens as sequential single questions, never question dumps. Follow the thread of each answer before the next question.
 3. **Throwaway sketches** — any phase with a visual/UI surface (cockpit HUD, satellite view, menus, map layouts) gets 1-3 disposable HTML mockups (/gsd:sketch) BEFORE planning; the chosen sketch is referenced in PLAN.md. Design pick ≠ ship approval.
-4. **Reference source code** — every phase plan lists the reference implementations consulted (netfox sample projects, Godot demos, shipped-game patterns, BZ98 Redux footage timestamps) and what was taken from each. Read code over docs when they disagree.
+4. **Reference source code** — every phase plan lists the reference implementations consulted (FishNet sample projects, Unity demos, shipped-game patterns, BZ98 Redux footage timestamps) and what was taken from each. Read code over docs when they disagree.
 5. **PLAN.md leads with "Decisions most likely to change"** — the top section of every plan: each volatile decision, why it might change, and the cheap-to-reverse shape chosen for it. Volatile decisions get seams, not cement.
 
 ## During implementation

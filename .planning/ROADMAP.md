@@ -33,10 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Depends on**: Nothing (first phase)
 **Requirements**: None (foundation infrastructure — enables all 40 downstream)
 **Success Criteria** (what must be TRUE):
-  1. A headless `SimWorld` runs a scripted command stream end-to-end under `godot --headless` at a fixed tick, and a seeded golden-replay test reproduces byte-identical state — proving determinism of the sim substrate.
+  1. A headless `SimWorld` runs a scripted command stream end-to-end in Unity headless batchmode at a fixed tick, and a seeded golden-replay test reproduces byte-identical state — proving determinism of the sim substrate.
   2. The `sim/` / `commands/` / `net/` / `view/` folder seams exist with an `authority` field on every entity (defaults to "local"; single-player runs as a 1-peer server and the `net/` layer is inert), guarded by a test that no `sim/` code references `view/` or `net/`.
   3. GitHub Actions CI runs import → test (Unity Test Framework) → export and blocks merge on red; a headless "every scene loads" gate fails the build if any `.tscn`/`.tres` is corrupt or unopenable.
-  4. Unity 6 LTS.x is pinned (`.godot-version` + submodule-pinned FishNet / Steamworks C# binding / Unity Test Framework / Sentry), and a C# style-guide/patterns file plus the spec-first / mutation-checked test posture are committed as the definition-of-done for executor agents.
+  4. Unity 6.3 LTS is pinned (ProjectVersion.txt `6000.3.x` + version-pinned FishNet / Steamworks.NET / Unity Test Framework / Sentry packages), and a C# style-guide/patterns file plus the spec-first / mutation-checked test posture are committed as the definition-of-done for executor agents.
   5. GATE: owner signs the architecture/CI checklist — the seams, the green pipeline, and the executor guide are reviewed and accepted before gameplay work begins.
 **Plans**: TBD
 
