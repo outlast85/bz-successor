@@ -49,13 +49,13 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Smart AI units: flank, retreat, call out contacts; skirmish AI commander for solo play
 - [ ] Modern QoL: lobbies/matchmaking, controller support, rebinds, proper settings
 
-**Game modes (v1)**
-- [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders + drone view)
-- [ ] Multiplayer: PvP strategy 5v5 (commander + 4 captains per side) — flagship, last thing we ever cut
-- [ ] Solo: Instant Action skirmish vs AI commander
-- [ ] Solo: mini-campaign (3-5 missions) that teaches drive → fight → snipe → build → command, with radio chatter + debrief screens
+**Game modes (full product)**
+- [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders + drone view) — **Milestone 1**
+- [ ] Solo: Instant Action skirmish vs AI commander — **Milestone 1**
+- [ ] Multiplayer: PvP strategy 5v5 (commander + 4 captains per side) — flagship of the product, built in a later milestone on the proven 1v1 base; last thing we ever cut from the product
+- [ ] Solo: mini-campaign (3-5 missions) that teaches drive → fight → snipe → build → command, with radio chatter + debrief screens — later milestone
 
-**Business (v1)**
+**Business (full product)**
 - [ ] Free-to-play on Steam
 - [ ] Cosmetic skins only (tank skins, drone skins, HUD themes) via Steam inventory/microtransactions — never pay-to-win
 - [ ] Server-authoritative multiplayer + anti-cheat posture appropriate for F2P
@@ -120,6 +120,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 | Retro-modern hybrid visuals | Distinctive, achievable solo, ages well; community explicitly wants better terrain than 1998 | — Pending |
 | Solo = skirmish + 3-5 mission mini-campaign | Teaches the loop without months of content work | — Pending |
 | Working title "BZ-Successor"; real name before Steam page | Naming is a marketing decision, not a blocker | — Pending |
+| Build order: Milestone 1 = basic game (skirmish vs AI + 1v1 PvP); 5v5, mini-campaign, F2P/skins in later milestones | Owner call 2026-07-11: prove core loop + netcode first — then 5v5 is a new command UI on existing plumbing, campaign is content on existing systems | — Pending |
 | Godot 4.x recommended engine (pending research) | Free, text-based scenes (AI-executable), built-in high-level MP, headless CI | — Pending |
 | Every unit costs a pilot + scrap (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |
 
