@@ -765,7 +765,9 @@ public IEnumerator BootScene_TicksAdvance_AndUrpActive()
 | A11 | Standard UTF test-asmdef JSON shape (overrideReferences + nunit precompiled) | Pattern 1 | Low — generate via editor "Tests Assembly Folder" once and diff |
 | A12 | IEEE-754 determinism of basic float ops on linux-x64 .NET/Mono (no transcendentals) | Pattern 4 | Medium — mitigated by quantized hashing + same-arch dev/CI; replay-twice test catches violations early |
 
-## Open Questions
+## Open Questions (ALL RESOLVED in plans)
+
+> Resolution map: Q1 → 01-03 Task 3 (merge-gate decision checkpoint) · Q2 → 01-01 Task 3 (install-time re-probe) · Q3 → 01-04 Task 1 (createProject fallback) · Q4 → 01-08 Task 1 (activation-flake retry) · Q5 → 01-07 Task 1 (sim-config.json)
 
 1. **GitHub plan → merge-gate mechanism (Pitfall 10)**
    - What we know: repo will be private; free tier likely; `branching_strategy: none` in config

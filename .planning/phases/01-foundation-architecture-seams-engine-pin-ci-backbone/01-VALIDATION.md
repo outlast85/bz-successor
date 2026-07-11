@@ -1,8 +1,8 @@
 ---
 phase: 1
 slug: 01-foundation-architecture-seams-engine-pin-ci-backbone
-status: draft
-nyquist_compliant: false
+status: final
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-07-11
 ---
@@ -39,7 +39,14 @@ created: 2026-07-11
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| (filled by planner — every task must map a success criterion to a command/observable) | | | | | | | | | |
+| 01-01 T1-T3 | 01-01 | 1 | SC-4a groundwork, WS-2 | T-01-01/SC | .ulf gitignored pre-creation | static + CLI | grep .gitignore; unityhub --headless editors --installed | Pending | Planned |
+| 01-02 T1-T2 | 01-02 | 1 | SC-4b | T-02-01/02 | no agent names; list synced to ArchitectureTests | static | test -f docs/agent/*; greps | Pending | Planned |
+| 01-03 T1-T3 | 01-03 | 2 | SC-3b groundwork | T-03-01/02/03 | secrets via stdin; .ulf never committed | observable + owner | test -s ~/.local/share/unity3d/Unity/Unity_lic.ulf; gh secret list | Pending | Planned |
+| 01-04 T1-T2 | 01-04 | 3 | SC-4a, SC-2a | T-04-01/02/SC | seam sabotage compile-fail | compile + static | greps on ProjectVersion/EditorSettings/asmdefs; headless open exit 0 | Pending | Planned |
+| 01-05 T1-T3 | 01-05 | 4 | SC-1a, SC-2c | T-05-01/02/03 | TDD + sabotage every test | unit (EditMode) | batchmode -runTests EditMode -testFilter per task | Pending | Planned |
+| 01-06 T1-T3 | 01-06 | 5 | SC-1b/1c/1d, SC-2b | T-06-01/02/03 | golden never auto-rewritten | unit (EditMode) | batchmode -runTests GoldenReplayTests / ArchitectureTests | Pending | Planned |
+| 01-07 T1-T3 | 01-07 | 6 | WS-1, SC-3c | T-07-01/02/03 | View reads-never-writes; scene guard | PlayMode + EditMode + build | batchmode PlayMode BootSceneTests; SceneSmokeTests; BuildLinux artifact | Pending | Planned |
+| 01-08 T1-T3 | 01-08 | 7 | SC-3a/3b/3c, SC-4a, WS-1/2 | T-08-01..04/SC | pinned actions; masked secrets; red-commit proof | CI observable + owner | gh run watch; red→green URLs; gh run download artifact | Pending | Planned |
 
 Key validation anchors the planner must map tasks to (from RESEARCH Validation Architecture):
 
