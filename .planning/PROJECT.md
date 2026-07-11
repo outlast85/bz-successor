@@ -6,7 +6,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 
 ## Core Value
 
-**The Battlezone feel** — floaty momentum hovertank driving fused with commanding a live RTS from inside the battle — faithfully recreated, then extended with the things 1998 couldn't do: a drone view, a human commander role, and smart units.
+**The Battlezone feel** — floaty momentum hovertank driving fused with commanding a live RTS from inside the battle — faithfully recreated, then extended with the things 1998 couldn't do: a fog-of-war intel war with a satellite commander view, a human commander role, and smart units.
 
 ## The Design Thesis
 
@@ -56,7 +56,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Modern QoL: lobbies/matchmaking, controller support, rebinds, proper settings
 
 **Game modes (full product)**
-- [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders + drone view) — **Milestone 1**
+- [ ] Multiplayer: PvP strategy 1v1 (both players cockpit commanders, full authority over all their units/buildings, satellite view via uplink) — **Milestone 1**
 - [ ] Solo: Instant Action skirmish vs AI commander — **Milestone 1**
 - [ ] Multiplayer: PvP strategy 5v5 (commander + 4 captains per side) — flagship of the product, built in a later milestone on the proven 1v1 base; last thing we ever cut from the product
 - [ ] Multiplayer: classic strategy beyond 1v1 — 3-4 cockpit commanders (FFA / 2v2), like BZ98/BZ2 always had (owner note 2026-07-11) — post-Milestone-1 unlock on the same N-player netcode; real costs are balance, bigger maps, and the 4-economy unit-count worst case (per-commander unit caps; perf spike must test this envelope, not just 5v5's two economies)
