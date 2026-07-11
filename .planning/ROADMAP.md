@@ -41,7 +41,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 8 plans
 - [x] 01-01-PLAN.md — VCS hygiene (.gitignore/.gitattributes) + Unity Hub/editor install (re-probed 6000.3.x pin)
 - [x] 01-02-PLAN.md — Executor enablement docs (C# style guide + code-first Unity patterns)
-- [ ] 01-03-PLAN.md — Owner license activation + private repo + CI secrets + merge-gate decision
+- [x] 01-03-PLAN.md — Owner license activation + private repo + CI secrets + merge-gate decision
 - [ ] 01-04-PLAN.md — Unity project + URP-from-code + six asmdef compile-time seams
 - [ ] 01-05-PLAN.md — Deterministic sim substrate (PCG32 RNG, FNV-1a hash, fixed-tick SimWorld, command bus, authority field)
 - [ ] 01-06-PLAN.md — Golden-replay determinism harness + architecture guard trio
@@ -198,7 +198,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation — Architecture Seams, Engine Pin & CI | 2/8 | In Progress|  |
+| 1. Foundation — Architecture Seams, Engine Pin & CI | 3/8 | In Progress|  |
 | 2. Units-at-Scale & Net-Sync Spike | 0/TBD | Not started | - |
 | 3. Hovertank Feel & Cockpit HUD | 0/TBD | Not started | - |
 | 4. Combat, Eject & Hijack | 0/TBD | Not started | - |
