@@ -38,7 +38,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. GitHub Actions CI runs import → test (Unity Test Framework) → export and blocks merge on red; a headless "every scene loads" gate fails the build if any `.tscn`/`.tres` is corrupt or unopenable.
   4. Unity 6.3 LTS is pinned (ProjectVersion.txt `6000.3.x` + version-pinned FishNet / Steamworks.NET / Unity Test Framework / Sentry packages), and a C# style-guide/patterns file plus the spec-first / mutation-checked test posture are committed as the definition-of-done for executor agents.
   5. GATE: owner signs the architecture/CI checklist — the seams, the green pipeline, and the executor guide are reviewed and accepted before gameplay work begins.
-**Plans**: TBD
+**Plans**: 8 plans
+- [ ] 01-01-PLAN.md — VCS hygiene (.gitignore/.gitattributes) + Unity Hub/editor install (re-probed 6000.3.x pin)
+- [ ] 01-02-PLAN.md — Executor enablement docs (C# style guide + code-first Unity patterns)
+- [ ] 01-03-PLAN.md — Owner license activation + private repo + CI secrets + merge-gate decision
+- [ ] 01-04-PLAN.md — Unity project + URP-from-code + six asmdef compile-time seams
+- [ ] 01-05-PLAN.md — Deterministic sim substrate (PCG32 RNG, FNV-1a hash, fixed-tick SimWorld, command bus, authority field)
+- [ ] 01-06-PLAN.md — Golden-replay determinism harness + architecture guard trio
+- [ ] 01-07-PLAN.md — Walking-skeleton view (boot scene + live tick counter) + build scripts + scene-smoke gate
+- [ ] 01-08-PLAN.md — CI backbone (pinned game-ci) + red-commit gate proof + owner runs the Linux build
 
 ### Phase 2: Units-at-Scale & Net-Sync Spike
 **Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Unity 6 LTS hold hundreds of authoritative units plus netcode at 60fps on RTX-3050-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
@@ -190,7 +198,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation — Architecture Seams, Engine Pin & CI | 0/TBD | Not started | - |
+| 1. Foundation — Architecture Seams, Engine Pin & CI | 0/8 | Not started | - |
 | 2. Units-at-Scale & Net-Sync Spike | 0/TBD | Not started | - |
 | 3. Hovertank Feel & Cockpit HUD | 0/TBD | Not started | - |
 | 4. Combat, Eject & Hijack | 0/TBD | Not started | - |
