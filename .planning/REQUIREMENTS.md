@@ -1,0 +1,105 @@
+# Requirements: BZ-Successor
+
+**Defined:** 2026-07-11
+**Core Value:** The Battlezone feel — floaty momentum hovertank driving fused with commanding a live RTS from inside the battle — faithfully recreated, then extended with what 1998 couldn't do.
+**Scope:** v1 = Milestone 1, "the basic game" (skirmish vs AI + 1v1 PvP). v2 = later milestones of the same product (5v5 flagship, campaign, F2P shell).
+
+## v1 Requirements (Milestone 1)
+
+### Tank & Feel
+
+- [ ] **TANK-01**: Player pilots a hovertank with BZ98-style feel: float, momentum drift, terrain-hugging, nose pitch/roll over crests, thrust-vector strafing
+- [ ] **TANK-02**: Speed + hill = cinematic launch — real ballistic airtime off ridges, weighted landing, immediate control recovery (owner spec: jumping terrain is core skill expression)
+- [ ] **TANK-03**: Four pilotable classes with distinct feel and role: Scout (fast/fragile/recon), Main Battle Tank (baseline), Titan (heavy assault), Siege (long-range artillery, helpless up close) — every class also buildable as AI units
+- [ ] **TANK-04**: Weapon personalities: AT cannon, minigun, mortar, rockets, terrain-wave fun weapon (thumper-style, surfable)
+- [ ] **TANK-05**: Cockpit-first HUD: dashboard frame, phosphor-green overlay, circular radar, rear-view mirror, scrap + pilot counters, labeled targets with range, lead-indicator reticle
+- [ ] **TANK-06**: The feel is identical on every machine — same inputs produce the same trajectory at 30/60/144 fps (fixed-tick sim, guarded by replay tests)
+
+### Combat & Pilot
+
+- [ ] **CBT-01**: Hull damage model; destroyed units leave harvestable scrap wrecks
+- [ ] **CBT-02**: Units fight with competent individual AI: engage, orbit-strafe, break off when critical
+- [ ] **CBT-03**: Player can hop out; on-foot pilot is fast to die, carries sniper rifle + sidearm
+- [ ] **CBT-04**: Snipe an enemy pilot out of his vehicle and steal it (hijack)
+- [ ] **CBT-05**: Constant unit voice barks ("Recycler here", "Protecting the flock", "You're the boss")
+
+### Economy & Base
+
+- [ ] **ECON-01**: Recycler drives to a geyser and deploys into the base seed (the classic transform moment)
+- [ ] **ECON-02**: Scavengers harvest glowing scrap fields and wreck salvage
+- [ ] **ECON-03**: Every unit costs scrap + one pilot from a finite pilot pool (two-resource tension)
+- [ ] **ECON-04**: Build chain commanded from the cockpit: Recycler → scavenger/turret/tug/factory; Factory → combat units
+- [ ] **ECON-05**: Repair + rearm service loop (ammo/repair pads or service units)
+
+### Command
+
+- [ ] **CMD-01**: Numbered quick-command menus usable while driving: Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair, Get Reload, Recycle
+- [ ] **CMD-02**: Drone view — launch a command drone for top-down base management and unit orders; the drone is a physical, killable object in the world
+- [ ] **CMD-03**: Nav beacons/waypoints visible on radar and in-world
+
+### Modern Arsenal
+
+- [ ] **ARSN-01**: Recon drone — deployable eye in the sky, reveals an area, can be shot down
+- [ ] **ARSN-02**: Combat drones — buildable autonomous attack units
+- [ ] **ARSN-03**: Jammer/EW — scrambles enemy radar and disrupts the enemy drone view in its radius (the counterplay to CMD-02)
+- [ ] **ARSN-04**: Guided munitions with lock-on, plus countermeasures (flares)
+- [ ] **ARSN-05**: Satellite scan — periodic intel sweep ability
+
+### World & Vibe
+
+- [ ] **WRLD-01**: Two biomes shipping the money vistas: lunar night with Earth over the horizon; red canyons with venting geysers
+- [ ] **WRLD-02**: At least 3 maps playable in both skirmish and 1v1
+- [ ] **WRLD-03**: Retro-modern art identity (low-poly silhouettes + modern lighting) at 60fps on GTX-1060-class hardware
+
+### Solo
+
+- [ ] **SOLO-01**: Instant Action — pick map + difficulty, fight an AI commander, win by destroying the enemy recycler
+- [ ] **SOLO-02**: AI commander plays the full loop (expand, harvest, build, attack in waves) at 3 difficulty levels — architected to double as the future 5v5 backfill bot
+
+### Multiplayer (1v1)
+
+- [ ] **MP-01**: Host + join a 1v1 over the internet via Steam relay — no port forwarding, no monthly servers
+- [ ] **MP-02**: Your own tank stays crisp at real-world latency (server-authoritative with client prediction + reconciliation)
+- [ ] **MP-03**: The full strategy loop works in PvP: both players build, command, and fight to recycler destruction
+- [ ] **MP-04**: Match flow: lobby → countdown → win/lose → rematch
+- [ ] **MP-05**: Clean disconnect handling (forfeit + notification, no zombie matches)
+
+## v2 Requirements (later milestones — tracked, not in current roadmap)
+
+### Flagship & Modes
+- **MODE-01**: 5v5 commander mode — 1 top-down human commander + 4 tank captains per side (captains use CMD-01 menus on assigned squads)
+- **MODE-02**: Bot-commander fallback + commander practice mode (ships WITH 5v5, launch-blocking for it)
+- **MODE-03**: Classic strategy 3-4 cockpit commanders (FFA / 2v2) — same netcode, needs per-commander unit caps + bigger maps
+- **MODE-04**: Deathmatch; co-op vs AI
+
+### Content & Shell
+- **CONT-01**: Mini-campaign (3-5 missions) with radio chatter + painted debrief screens (doubles as onboarding)
+- **SHELL-01**: F2P cosmetic skins via Steam Inventory (tank/drone/HUD themes) — only after the game is fun
+- **SHELL-02**: Matchmaking/ranked; Steam achievements; launch shell
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Any non-cosmetic monetization | Poisons an F2P strategy game permanently — never |
+| VR, mobile, console | Desktop Windows+Linux only |
+| Voice chat | Steam/Discord already solve it |
+| Mod tools / Workshop | Post-launch candidate, not before |
+| Battlezone names/assets/lore terms | Rebellion owns the IP; mechanics are legal, expression is not |
+
+## Traceability
+
+Populated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| (filled by roadmapper) | | |
+
+**Coverage:**
+- v1 requirements: 34 total
+- Mapped to phases: 0 (pending roadmap)
+- Unmapped: 34 ⚠️ (expected — roadmap next)
+
+---
+*Requirements defined: 2026-07-11*
+*Last updated: 2026-07-11 after initial definition*

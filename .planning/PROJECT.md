@@ -104,6 +104,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 
 - **Legal**: No "Battlezone" name/assets/audio/lore terms ("bio-metal", "NSDF", "CCA", unit names all renamed). Mechanics are not copyrightable; expression is. Store page avoids the trademark; "inspired by classic 90s hybrid FPS/RTS" framing. Rebellion owns the BZ IP.
 - **Team**: Solo + AI execution — architecture must be AI-legible (text-based scenes/config, deterministic tests, no giant binary blobs)
+- **Executor enablement**: LLMs know Unity C# better than GDScript (2026 fact-check finding) — Phase 1 must equip executor agents with a GDScript 4.x style guide + project patterns reference so generated code stays idiomatic
 - **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
 - **Engine**: Must be free/open, AI-tooling-friendly, with built-in multiplayer + headless test mode. Godot 4.x is the working recommendation — research phase validates before it's locked
 - **Platforms**: Windows + Linux desktop via Steam
