@@ -27,6 +27,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Hovertank with BZ98-style physics: floaty momentum, drift, terrain-hugging, nose pitch/roll over crests, thrust-vector strafing
 - [ ] Cockpit-first presentation: dashboard frame, green phosphor HUD, circular radar, rear-view mirror, scrap/pilot counters, labeled targets with range, lead-indicator reticle
 - [ ] Weapon variety with distinct personalities (cannon/AT, minigun, mortar, rockets, terrain-wave "thumper"-style fun weapon)
+- [ ] Pilotable unit-class ladder with distinct roles and feel: **Scout** (fast, fragile, recon), main battle tank (the baseline), **Titan** (heavy assault — slow, dominant presence), **Siege units** (long-range artillery — devastating vs bases, helpless up close). Every class drivable by the player AND buildable as AI units; class identity mirrors BZ98's scout/tank/bomber balance (speed vs armor vs punch)
 
 **Commander in Cockpit (feel pillar #2 — non-negotiable)**
 - [ ] Recycler deploys at geysers → base grows: factory, turrets, scavengers, tugs
