@@ -2,14 +2,14 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Crown Basin — Map 01 sketch v2</title>
+<title>Crown Basin — Map 01 (v4 terrain render)</title>
 <style>
   body { background:#0c0a08; color:#e8dcc8; font-family: system-ui, sans-serif; margin:0; padding:24px; }
-  .wrap { max-width:1040px; margin:0 auto; }
+  .wrap { max-width:1100px; margin:0 auto; }
   h1 { font-size:22px; color:#ffd9a0; letter-spacing:1px; margin:0 0 4px; }
   .sub { color:#a89878; font-size:14px; margin-bottom:16px; }
   .grid { display:grid; grid-template-columns: 1fr 300px; gap:20px; align-items:start; }
-  svg { width:100%; height:auto; display:block; border-radius:10px; }
+  canvas { width:100%; height:auto; display:block; border-radius:10px; border:1px solid #33291f; }
   .key { background:#171310; border:1px solid #33291f; border-radius:10px; padding:16px 18px; font-size:14px; line-height:1.45; }
   .key h2 { font-size:15px; color:#ffd9a0; margin:0 0 10px; }
   .key ol { margin:0; padding:0; list-style:none; }
@@ -17,155 +17,251 @@
   .n { flex:0 0 22px; height:22px; border-radius:50%; background:#ffd9a0; color:#1a130b; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
   .story { margin-top:14px; border-top:1px solid #33291f; padding-top:12px; color:#c9b896; }
   .story b { color:#ffd9a0; }
-  @media (max-width: 800px){ .grid { grid-template-columns:1fr; } }
+  #err { color:#ff8877; font-weight:bold; white-space:pre-wrap; }
+  @media (max-width: 820px){ .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>MAP 01 — CROWN BASIN <span style="font-weight:400;color:#a89878">(sketch v2)</span></h1>
-<div class="sub">How to read it: <b style="color:#e8b064">DARK BROWN = impassable rock walls.</b> <b style="color:#f5e6c4">LIGHT GROUND = where tanks can drive.</b> Blue fights from the top, Red from the bottom.</div>
-
+<h1>MAP 01 — CROWN BASIN <span style="font-weight:400;color:#a89878">· terrain sketch v4</span></h1>
+<div class="sub">Real height render — light ground is drivable, shaded cliffs are walls. Two roads only: the <b>MAIN PATH</b> through the valley, and the <b>HIGH RIDGE</b> along the east — an elevated road that never touches it, looking down on it.</div>
 <div class="grid">
-<svg viewBox="0 0 1000 1240">
-  <defs>
-    <radialGradient id="pool" cx="50%" cy="50%">
-      <stop offset="0%" stop-color="#9ff4ff"/><stop offset="55%" stop-color="#2fc8d8"/><stop offset="100%" stop-color="#136e7a"/>
-    </radialGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#ff8866"/>
-    </marker>
-  </defs>
-
-  <!-- ROCK (impassable everywhere by default) -->
-  <rect width="1000" height="1240" fill="#241a12"/>
-  <!-- subtle rock texture -->
-  <g fill="#2b2016">
-    <circle cx="120" cy="300" r="60"/><circle cx="880" cy="260" r="70"/><circle cx="140" cy="900" r="80"/>
-    <circle cx="870" cy="950" r="65"/><circle cx="500" cy="90" r="50"/><circle cx="520" cy="1150" r="55"/>
-    <circle cx="60" cy="600" r="50"/><circle cx="940" cy="620" r="55"/>
-  </g>
-
-  <!-- DRIVABLE GROUND (light) -->
-  <g fill="#e9d9b4" stroke="#f7ecd2" stroke-width="3">
-    <!-- blue base plateau -->
-    <path d="M250,60 h500 a40,40 0 0 1 40,40 v120 a40,40 0 0 1 -40,40 h-500 a40,40 0 0 1 -40,-40 v-120 a40,40 0 0 1 40,-40 z"/>
-    <!-- red base plateau -->
-    <path d="M250,980 h500 a40,40 0 0 1 40,40 v120 a40,40 0 0 1 -40,40 h-500 a40,40 0 0 1 -40,-40 v-120 a40,40 0 0 1 40,-40 z"/>
-    <!-- WEST LANE (wide highway) -->
-    <path d="M255,255 C130,380 130,860 255,985 L365,985 C260,850 260,390 365,255 Z"/>
-    <!-- EAST LANE (narrow canyon, kinked) -->
-    <path d="M700,255 C800,330 760,420 830,520 C890,610 850,760 745,985 L800,985 C905,760 950,600 885,495 C825,400 860,330 760,255 Z"/>
-    <!-- CENTER PATH top + bottom stubs into the basin -->
-    <path d="M465,255 h70 L560,430 h-120 Z"/>
-    <path d="M465,985 h70 L560,810 h-120 Z"/>
-    <!-- THE BASIN (big circle of drivable ground around the hill) -->
-    <circle cx="500" cy="620" r="215"/>
-    <!-- lane mouths joining basin -->
-    <path d="M270,560 h120 v120 h-120 z" stroke="none"/>
-    <path d="M610,560 h150 v120 h-150 z" stroke="none"/>
-  </g>
-
-  <!-- THE HILL (contours) -->
-  <circle cx="500" cy="620" r="128" fill="#c9b184" stroke="#8a744f" stroke-width="3"/>
-  <circle cx="500" cy="620" r="92"  fill="#b59a6b" stroke="#8a744f" stroke-width="3"/>
-  <circle cx="500" cy="620" r="58"  fill="#9c8256" stroke="#7a6543" stroke-width="3"/>
-  <text x="500" y="612" text-anchor="middle" font-size="22" font-weight="800" fill="#2a1f10">👑 THE CROWN</text>
-  <text x="500" y="636" text-anchor="middle" font-size="13" font-weight="600" fill="#3a2c18">high ground — sees &amp; shoots all 3 pools</text>
-
-  <!-- RAMPS onto the hill (only heavy routes up) -->
-  <g>
-    <path d="M604,516 L544,576" stroke="#f7ecd2" stroke-width="26" stroke-linecap="round"/>
-    <path d="M396,724 L456,664" stroke="#f7ecd2" stroke-width="26" stroke-linecap="round"/>
-    <text x="638" y="500" font-size="14" font-weight="700" fill="#f5e6c4">RAMP ⛰</text>
-    <text x="300" y="756" font-size="14" font-weight="700" fill="#f5e6c4">RAMP ⛰</text>
-  </g>
-
-  <!-- scout scrambles -->
-  <g stroke="#ffd24a" stroke-width="5" stroke-dasharray="10,7" fill="none">
-    <path d="M405,540 L465,585"/>
-    <path d="M595,700 L535,655"/>
-  </g>
-  <text x="322" y="528" font-size="13" font-weight="700" fill="#ffd24a">scout climb</text>
-  <text x="604" y="722" font-size="13" font-weight="700" fill="#ffd24a">scout climb</text>
-
-  <!-- POOLS -->
-  <g stroke="#dffbff" stroke-width="3">
-    <!-- blue home -->
-    <circle cx="330" cy="200" r="18" fill="url(#pool)"/><circle cx="670" cy="200" r="18" fill="url(#pool)"/>
-    <!-- red home -->
-    <circle cx="330" cy="1040" r="18" fill="url(#pool)"/><circle cx="670" cy="1040" r="18" fill="url(#pool)"/>
-    <!-- lane pools -->
-    <circle cx="205" cy="620" r="18" fill="url(#pool)"/>
-    <circle cx="855" cy="600" r="18" fill="url(#pool)"/>
-    <!-- basin pools (3 around the hill) -->
-    <circle cx="382" cy="560" r="20" fill="url(#pool)"/>
-    <circle cx="560" cy="762" r="20" fill="url(#pool)"/>
-    <circle cx="622" cy="530" r="20" fill="url(#pool)"/>
-  </g>
-
-  <!-- BASES -->
-  <g>
-    <rect x="380" y="88" width="240" height="120" rx="14" fill="#12325a" stroke="#5aa9ff" stroke-width="4"/>
-    <text x="500" y="138" text-anchor="middle" font-size="24" font-weight="800" fill="#cfe6ff">BLUE BASE</text>
-    <text x="500" y="166" text-anchor="middle" font-size="13" fill="#9cc4f0">recycler on geyser · 2 safe pools</text>
-    <rect x="380" y="1032" width="240" height="120" rx="14" fill="#5a1512" stroke="#ff7a6a" stroke-width="4"/>
-    <text x="500" y="1082" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd6d0">RED BASE</text>
-    <text x="500" y="1110" text-anchor="middle" font-size="13" fill="#f0a9a0">recycler on geyser · 2 safe pools</text>
-  </g>
-
-  <!-- lane name pills (horizontal, readable) -->
-  <g font-size="15" font-weight="800">
-    <rect x="128" y="588" width="14" height="0"/>
-    <rect x="92"  y="430" width="180" height="30" rx="15" fill="#171310" opacity="0.85"/>
-    <text x="182" y="451" text-anchor="middle" fill="#f5e6c4">WEST LANE — wide</text>
-    <rect x="712" y="392" width="200" height="30" rx="15" fill="#171310" opacity="0.85"/>
-    <text x="812" y="413" text-anchor="middle" fill="#f5e6c4">EAST CANYON — tight</text>
-    <rect x="404" y="318" width="192" height="30" rx="15" fill="#171310" opacity="0.85"/>
-    <text x="500" y="339" text-anchor="middle" fill="#f5e6c4">CENTER — fastest</text>
-  </g>
-
-  <!-- siege arcs -->
-  <g stroke="#ff8866" stroke-width="4" fill="none" stroke-dasharray="12,8">
-    <path d="M300,830 Q400,700 460,668" marker-end="url(#arrow)"/>
-    <path d="M760,430 Q640,540 552,585" marker-end="url(#arrow)"/>
-  </g>
-  <text x="210" y="862" font-size="13" font-weight="700" fill="#ff9a86">siege fire arcs onto the crest</text>
-
-  <!-- numbered callouts -->
-  <g>
-    <g font-size="16" font-weight="800">
-      <circle cx="620" cy="120" r="16" fill="#ffd9a0"/><text x="620" y="126" text-anchor="middle" fill="#1a130b">1</text>
-      <circle cx="150" cy="500" r="16" fill="#ffd9a0"/><text x="150" y="506" text-anchor="middle" fill="#1a130b">2</text>
-      <circle cx="205" cy="668" r="16" fill="#ffd9a0"/><text x="205" y="674" text-anchor="middle" fill="#1a130b">3</text>
-      <circle cx="640" cy="800" r="16" fill="#ffd9a0"/><text x="640" y="806" text-anchor="middle" fill="#1a130b">4</text>
-      <circle cx="500" cy="548" r="16" fill="#fff"/><text x="500" y="554" text-anchor="middle" fill="#1a130b">5</text>
-      <circle cx="632" cy="470" r="16" fill="#fff"/><text x="632" y="476" text-anchor="middle" fill="#1a130b">6</text>
-      <circle cx="428" cy="514" r="16" fill="#fff"/><text x="428" y="520" text-anchor="middle" fill="#1a130b">7</text>
-      <circle cx="332" cy="792" r="16" fill="#fff"/><text x="332" y="798" text-anchor="middle" fill="#1a130b">8</text>
-    </g>
-  </g>
-</svg>
-
-<div class="key">
-  <h2>READ IN ORDER</h2>
-  <ol>
-    <li><span class="n">1</span><span><b>Your base</b> sits on a plateau with its recycler geyser and 2 safe pools. Blue top, Red bottom — the map is identical for both (rotated 180°).</span></li>
-    <li><span class="n">2</span><span><b>Three roads</b> connect the bases: WEST is wide (Titans &amp; siege move safely), EAST is a tight canyon (ambushes, jammers), CENTER is the fastest and most exposed.</span></li>
-    <li><span class="n">3</span><span><b>Lane pools</b> — one contested pool midway down each side lane. Your first expansion fight happens here.</span></li>
-    <li><span class="n">4</span><span><b>The Basin</b> — the open ground in the middle holding <b>3 pools</b>, the biggest income on the map.</span></li>
-    <li><span class="n">5</span><span><b>THE CROWN</b> — the hill in the center of the basin. From its crest you see and shoot ALL 3 basin pools. It's buildable: a gun tower or uplink up there rules the middle.</span></li>
-    <li><span class="n">6</span><span><b>Ramps</b> — the ONLY way up for tanks, Titans, and builders. Two of them, on opposite sides. Easy to watch, easy to defend.</span></li>
-    <li><span class="n">7</span><span><b>Scout climbs</b> (yellow dashes) — steep faces only Scouts can scramble. Sneak up, spot for artillery, or jump OFF the crest at speed.</span></li>
-    <li><span class="n">8</span><span><b>Siege arcs</b> (red dashes) — artillery in the lanes can shell the crest over the rock walls. The counter to anyone who turtles the Crown.</span></li>
-  </ol>
-  <div class="story">
-    <b>How a match flows:</b><br>
-    <b>Early</b> — secure your 2 home pools, scout the lanes.<br>
-    <b>Mid</b> — fight over the lane pools and the Basin's 3.<br>
-    <b>Late</b> — whoever holds the Crown strangles the other's economy and marches on their base.
+  <div><canvas id="cv"></canvas><div id="err"></div></div>
+  <div class="key">
+    <h2>READ IN ORDER</h2>
+    <ol>
+      <li><span class="n">1</span><span><b>Your base</b> — a plateau with the recycler geyser and 2 safe pools. Blue top, Red bottom; the map is identical for both sides.</span></li>
+      <li><span class="n">2</span><span><b>MAIN PATH</b> — the one big road: base → basin → enemy base. Wide enough for Titans and siege. Fast, obvious, watched.</span></li>
+      <li><span class="n">3</span><span><b>THE HIGH RIDGE</b> — one narrow elevated road along the east, base to base, <b>no connection to the main path</b>. It sits on a higher plane: siege guns up here <b>bombard the main road below</b> (orange arrows) using the height. Holds <b>2 contested pools</b>. Tanks can JUMP DOWN off it (one-way, hover-drop) — the only ways UP are the two mouths at the bases.</span></li>
+      <li><span class="n">4</span><span><b>THE BASIN</b> — open ground around the hill holding <b>2 pools</b> under the Crown's guns.</span></li>
+      <li><span class="n">5</span><span><b>THE CROWN</b> — the golden crest sees and shoots both basin pools, and it's buildable. Only two ramps lead up (easy to defend); yellow dashes = scout-only climbs.</span></li>
+      <li><span class="n">6</span><span><b>Artillery duels</b> — red dashes: main-path siege shells the Crown's crest. Orange dashes: ridge siege rains down on the main road. Height = firepower; the Crown's crest is the only spot higher than the ridge.</span></li>
+    </ol>
+    <div class="story">
+      <b>Match flow:</b><br>
+      <b>Early</b> — take your 2 home pools, watch BOTH mouths of the side path.<br>
+      <b>Mid</b> — fight for the ridge (pools + fire superiority over the road) and the basin.<br>
+      <b>Late</b> — whoever holds the Crown strangles the enemy economy.
+    </div>
   </div>
 </div>
 </div>
-</div>
+<script>
+try {
+const W=900, H=1220, S=1.5, CW=Math.round(W*S), CH=Math.round(H*S);
+const cv=document.getElementById('cv'); cv.width=CW; cv.height=CH;
+const ctx=cv.getContext('2d');
+
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+function segD(px,py,ax,ay,bx,by){
+  const vx=bx-ax, vy=by-ay, wx=px-ax, wy=py-ay;
+  const c1=vx*wx+vy*wy, c2=vx*vx+vy*vy;
+  const t=clamp(c2? c1/c2 : 0,0,1);
+  const dx=px-(ax+vx*t), dy=py-(ay+vy*t);
+  return {d:Math.hypot(dx,dy), t:t};
+}
+function polyD(px,py,pts){
+  let best={d:1e9,t:0};
+  for(let i=0;i<pts.length-1;i++){
+    const r=segD(px,py,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]);
+    if(r.d<best.d) best=r;
+  }
+  return best.d;
+}
+function rboxD(px,py,cx,cy,hw,hh,r){
+  const qx=Math.abs(px-cx)-(hw-r), qy=Math.abs(py-cy)-(hh-r);
+  const ox=Math.max(qx,0), oy=Math.max(qy,0);
+  return Math.hypot(ox,oy)+Math.min(Math.max(qx,qy),0)-r;
+}
+
+const WALL=1.0, FLOOR=0.18, BASINF=0.16;
+const CX=450, CY=610;
+const sidePath=[[566,200],[700,330],[755,610],[700,890],[566,1020]];
+const rampNE=[588,502,486,584], rampSW=[312,718,414,636];
+
+function height(x,y){
+  let h=WALL;
+  const carve=(d,r,w,fl)=>{ if(d<r) h=Math.min(h,fl); else if(d<r+w) h=Math.min(h, lerp(fl,WALL,sstep(0,1,(d-r)/w))); };
+  // base plateaus
+  carve(Math.max(rboxD(x,y,450,140,160,72,30),0), 0, 55, FLOOR);
+  carve(Math.max(rboxD(x,y,450,1080,160,72,30),0), 0, 55, FLOOR);
+  // main path (N + S)
+  carve(segD(x,y,450,150,450,442).d, 52, 48, FLOOR);
+  carve(segD(x,y,450,778,450,1070).d, 52, 48, FLOOR);
+  // basin
+  carve(Math.max(Math.hypot(x-CX,y-CY)-200,0), 0, 70, BASINF);
+  // the single side path (east) — an ELEVATED ridge road, never touches the main path
+  carve(polyD(x,y,sidePath), 22, 30, 0.34);
+  // the Crown (only rises from carved floor)
+  if(h<0.35){
+    const d=Math.hypot(x-CX,y-CY);
+    let hh=0;
+    if(d<48) hh=0.60;
+    else if(d<168) hh=lerp(0.60,BASINF,sstep(0,1,(d-48)/120));
+    if(hh>h) h=hh;
+    // ramps carve the hillside to a road grade
+    for(const rp of [rampNE,rampSW]){
+      const r=segD(x,y,rp[0],rp[1],rp[2],rp[3]);
+      const prof=lerp(BASINF+0.01,0.61,r.t);
+      if(r.d<14) h=Math.min(h,prof);
+      else if(r.d<24) h=Math.min(h, prof+(r.d-14)/10*0.35);
+    }
+  }
+  return h;
+}
+
+// pass 1: height buffer
+const hb=new Float32Array(CW*CH);
+for(let j=0;j<CH;j++){ const y=j/S; for(let i=0;i<CW;i++){ hb[j*CW+i]=height(i/S,y); } }
+
+// pass 2: shade
+const img=ctx.createImageData(CW,CH); const px=img.data;
+const Lx=-0.5,Ly=-0.58,Lz=0.65, Ln=Math.hypot(Lx,Ly,Lz);
+const lx=Lx/Ln, ly=Ly/Ln, lz=Lz/Ln, K=34;
+function rampCol(h,x,y){
+  let r,g,b;
+  if(h<=0.185){ r=216;g=196;b=156; }
+  else if(h<0.32){ const t=(h-0.185)/0.135; r=lerp(216,166,t);g=lerp(196,128,t);b=lerp(156,86,t); }
+  else if(h<0.72){ const t=(h-0.32)/0.4; r=lerp(166,96,t);g=lerp(128,70,t);b=lerp(86,48,t); }
+  else { const t=clamp((h-0.72)/0.28,0,1); r=lerp(96,50,t);g=lerp(70,38,t);b=lerp(48,28,t); }
+  const dC=Math.hypot(x-CX,y-CY);
+  if(dC<175 && h>0.24){
+    const m=sstep(0.24,0.58,h);
+    r=lerp(r,228,m); g=lerp(g,192,m); b=lerp(b,122,m);
+  } else if(h>0.30 && h<0.385){
+    r=lerp(r,212,0.55); g=lerp(g,168,0.55); b=lerp(b,104,0.55);
+  }
+  return [r,g,b];
+}
+for(let j=0;j<CH;j++){
+  for(let i=0;i<CW;i++){
+    const idx=j*CW+i;
+    const h=hb[idx];
+    const hl=hb[j*CW+Math.max(i-1,0)], hr=hb[j*CW+Math.min(i+1,CW-1)];
+    const hu=hb[Math.max(j-1,0)*CW+i], hd=hb[Math.min(j+1,CH-1)*CW+i];
+    let nx=-(hr-hl)*K, ny=-(hd-hu)*K, nz=1;
+    const nn=Math.hypot(nx,ny,nz); nx/=nn; ny/=nn; nz/=nn;
+    const lam=clamp(nx*lx+ny*ly+nz*lz,0,1);
+    let [r,g,b]=rampCol(h,i/S,j/S);
+    let sh=0.45+0.55*lam;
+    const f=(h/0.07)%1;
+    const dC2=Math.hypot(i/S-CX,j/S-CY);
+    if(f<0.055 && h<0.95 && dC2>178) sh*=0.88;
+    px[idx*4]=r*sh; px[idx*4+1]=g*sh; px[idx*4+2]=b*sh; px[idx*4+3]=255;
+  }
+}
+ctx.putImageData(img,0,0);
+
+// ---- overdraws (in map coords) ----
+ctx.save(); ctx.scale(S,S);
+
+// ramp roads (shortened to the hillside)
+for(const rp of [rampNE,rampSW]){
+  const sx=lerp(rp[0],rp[2],0.34), sy=lerp(rp[1],rp[3],0.34);
+  const ex=lerp(rp[0],rp[2],0.86), ey=lerp(rp[1],rp[3],0.86);
+  ctx.strokeStyle='rgba(90,70,45,0.45)'; ctx.lineWidth=10; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke();
+  ctx.strokeStyle='rgba(250,238,210,0.8)'; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ex,ey); ctx.stroke();
+  ctx.fillStyle='rgba(60,42,20,0.85)'; ctx.font='700 10px system-ui'; ctx.textAlign='center';
+  ctx.fillText('RAMP', (sx+ex)/2+(rp[0]<450?-26:26), (sy+ey)/2+(rp[0]<450?14:-10));
+}
+// scout climbs
+ctx.strokeStyle='#ffd24a'; ctx.lineWidth=4; ctx.setLineDash([9,7]);
+ctx.beginPath(); ctx.moveTo(392,538); ctx.lineTo(448,584); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(508,682); ctx.lineTo(452,636); ctx.stroke();
+ctx.setLineDash([]);
+
+// siege arcs + arrowheads
+function arrow(x,y,ang){
+  ctx.fillStyle='rgba(255,134,100,0.95)';
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.lineTo(x-12*Math.cos(ang-0.4), y-12*Math.sin(ang-0.4));
+  ctx.lineTo(x-12*Math.cos(ang+0.4), y-12*Math.sin(ang+0.4));
+  ctx.closePath(); ctx.fill();
+}
+ctx.strokeStyle='rgba(255,134,100,0.95)'; ctx.lineWidth=4; ctx.setLineDash([11,8]);
+ctx.beginPath(); ctx.moveTo(386,468); ctx.quadraticCurveTo(378,556,462,580); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(514,752); ctx.quadraticCurveTo(522,664,438,640); ctx.stroke();
+ctx.setLineDash([]);
+arrow(462,580, Math.atan2(580-556,462-378));
+arrow(438,640, Math.atan2(640-664,438-522));
+
+// ridge bombardment arcs (orange) — height advantage onto the main road
+ctx.strokeStyle='rgba(255,170,70,0.95)'; ctx.lineWidth=4; ctx.setLineDash([11,8]);
+ctx.beginPath(); ctx.moveTo(724,448); ctx.quadraticCurveTo(600,330,502,332); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(724,772); ctx.quadraticCurveTo(600,890,502,888); ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle='rgba(255,170,70,0.95)';
+ctx.beginPath(); ctx.moveTo(502,332); ctx.lineTo(516,324); ctx.lineTo(516,341); ctx.closePath(); ctx.fill();
+ctx.beginPath(); ctx.moveTo(502,888); ctx.lineTo(516,880); ctx.lineTo(516,897); ctx.closePath(); ctx.fill();
+
+// pools
+function pool(x,y,r){
+  ctx.save();
+  ctx.shadowColor='rgba(80,230,255,0.9)'; ctx.shadowBlur=18;
+  const g=ctx.createRadialGradient(x,y,1,x,y,r);
+  g.addColorStop(0,'#b6f7ff'); g.addColorStop(0.55,'#2fc8d8'); g.addColorStop(1,'#0e6b78');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  ctx.shadowBlur=0; ctx.strokeStyle='#eafcff'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke();
+  ctx.restore();
+}
+pool(312,168,15); pool(588,168,15);          // blue home
+pool(588,1052,15); pool(312,1052,15);        // red home
+pool(735,455,13); pool(735,765,13);          // side-path pools (equal distance from each base)
+pool(398,502,17); pool(502,718,17); // basin (2)
+
+// base plates
+function plate(cx,cy,fill,stroke,txt,txtc,sub,subc){
+  ctx.fillStyle=fill; ctx.strokeStyle=stroke; ctx.lineWidth=3;
+  const x=cx-100,y=cy-44,w=200,h=88,r=12;
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle=txtc; ctx.font='800 22px system-ui'; ctx.textAlign='center';
+  ctx.fillText(txt,cx,cy-2);
+  ctx.fillStyle=subc; ctx.font='11px system-ui';
+  ctx.fillText(sub,cx,cy+20);
+}
+plate(450,140,'rgba(24,62,112,0.92)','#6cb2ff','BLUE BASE','#dbeeff','recycler geyser · 2 home pools','#a8cef5');
+plate(450,1080,'rgba(108,26,22,0.92)','#ff8a78','RED BASE','#ffd6d0','recycler geyser · 2 home pools','#f0a9a0');
+
+// crown label
+ctx.fillStyle='rgba(60,42,20,0.95)'; ctx.font='800 15px system-ui'; ctx.textAlign='center';
+ctx.fillText('THE CROWN',450,606);
+ctx.font='700 10px system-ui'; ctx.fillStyle='rgba(70,50,25,0.9)';
+ctx.fillText('commands the basin',450,622);
+
+// path label pills
+function pill(x,y,txt){
+  ctx.font='800 15px system-ui';
+  const w=ctx.measureText(txt).width+22;
+  ctx.fillStyle='rgba(20,15,10,0.82)';
+  ctx.beginPath();
+  const h=26, r=13, lx=x-w/2, ty=y-h/2;
+  ctx.moveTo(lx+r,ty); ctx.arcTo(lx+w,ty,lx+w,ty+h,r); ctx.arcTo(lx+w,ty+h,lx,ty+h,r);
+  ctx.arcTo(lx,ty+h,lx,ty,r); ctx.arcTo(lx,ty,lx+w,ty,r); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#f5e8cd'; ctx.textAlign='center'; ctx.fillText(txt,x,y+5);
+}
+pill(450,340,'MAIN PATH'); pill(450,880,'MAIN PATH');
+pill(748,300,'HIGH RIDGE \u25b2'); pill(748,920,'HIGH RIDGE \u25b2');
+
+// number badges
+function badge(x,y,n){
+  ctx.fillStyle='#ffd9a0'; ctx.beginPath(); ctx.arc(x,y,13,0,7); ctx.fill();
+  ctx.strokeStyle='rgba(30,20,10,0.6)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#1a130b'; ctx.font='800 15px system-ui'; ctx.textAlign='center';
+  ctx.fillText(String(n),x,y+5);
+}
+badge(572,112,1); badge(486,420,2); badge(795,610,3); badge(556,764,4); badge(500,552,5); badge(352,446,6);
+
+ctx.restore();
+} catch(e){ document.getElementById('err').textContent='RENDER ERROR: '+e.message; }
+</script>
 </body>
 </html>

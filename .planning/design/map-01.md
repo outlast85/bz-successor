@@ -25,19 +25,20 @@ The signature map. One layout, two scale variants: **1v1 scale ships in Mileston
       RED BASE (geyser + 2 home pools)
 ```
 
-- **Three paths** (recommended over 2 — gives 1v1 rotation/scouting tension now, and gives the future 5v5 commander natural lane assignments for captains).
-- **West lane**: wide and gentle — the Titan/siege highway. Slow, safe, watchable.
-- **East lane**: tight canyon — cover-rich, ambush country, jammer heaven.
-- **Center path**: shortest route, runs straight through the contested basin.
+- **Two paths, fully separate (owner rev 2026-07-11 v2):**
+- **MAIN PATH**: the wide central road — base → basin → base, straight through the Crown fight. Titan/siege-friendly, fully exposed. The ONLY way through the middle.
+- **THE HIGH RIDGE (side path)**: ONE narrow **elevated** road along the east edge, base to base, **no connection to the main path** and on a **higher plane** than it (owner spec: height advantage — "the one controlling it can bomb from far using the height"). Siege units on the ridge bombard the main road and basin approaches below. Holds 2 contested pools at equal distance from each base. The only ways UP are the two mouths at the bases; any tank can hover-JUMP DOWN off it (one-way commitment, pure BZ). Jammer heaven, spotter country (drones spot for the ridge guns).
+
+**Height hierarchy (the map in one line): valley floor (main path, basin) < HIGH RIDGE < the Crown's crest.** The ridge outranges the road; the Crown outranges the ridge near the basin; the road is fastest but lowest. Three tiers, three tradeoffs.
 
 ## The Crown (center hill)
 
-- Dead center, overlooking a basin holding **3 pools** — the economic jackpot ringing the hill's base.
-- **Crest commands all 3 pools**: direct line-of-sight and fire down into the basin (WRLD-05 hull-down works on the rim).
+- Dead center, overlooking a basin holding **2 pools** at the hill's base.
+- **Crest commands both basin pools**: direct line-of-sight and fire down into the basin (WRLD-05 hull-down works on the rim).
 - **Access is class-political (WRLD-04):**
   - Two ramps on opposite sides (NE/SW, symmetric) — the only routes for MBT/Titan/builders.
   - Steep faces everywhere else — **Scout-only scramble routes** (and the hill-launch jump: a Scout at speed can leap OFF the crest into the basin — cinematic escape/gank).
-  - Siege units cannot climb under fire — but their artillery **arcs onto the crest from both side lanes** (the counter to a turtled hill).
+  - Siege units cannot climb under fire — but their artillery **arcs onto the crest from the main-path approaches** (the counter to a turtled hill).
 - **Crest is buildable** (small footprint): a gun tower or uplink up there is dominant — and exposed. The hill is the four verbs in one place: scout from it, jam around it, hold it with towers, break it with arcing siege.
 
 ## Economy distribution (counts tunable in playtest)
@@ -45,16 +46,16 @@ The signature map. One layout, two scale variants: **1v1 scale ships in Mileston
 | Location | Pools | Politics |
 |----------|-------|----------|
 | Each base (×2) | 2 | Safe home income — the floor |
-| Each side lane, midway (×2) | 1 | Expansion bait — contested, defendable |
-| Crown Basin | 3 | The jackpot — whoever holds the Crown holds the game's economy |
+| High ridge (×1, east) | 2 | Economy + fire superiority in one corridor — contested, isolated, elevated |
+| Crown Basin | 2 | Still the crown jewels — under the hill's guns |
 
-Total 9 pools (1v1 scale). Design intent: home pools sustain you; the basin decides the match; lane pools are where flank fights start.
+Total 8 pools (1v1 scale): 4 home, 2 side path, 2 basin. Fairness: the side path's 2 pools sit at mirrored distances from each base; the corridor serves both sides identically (same length both directions). Design intent: home pools sustain you; the ridge is the mid-game fight (economy AND artillery superiority over the road); the basin + Crown decide the endgame.
 
 ## Mode variants
 
 - **1v1 (M1, Phase 10):** scale tuned so base-to-basin is a meaningful drive but rotations matter (~90-120s crossing at MBT speed — tune in feel gate).
 - **5v5 (M2):** same layout scaled up; basin grows to 4-5 pools; lanes widen for squad fights; each lane roughly maps to a captain assignment.
-- Biome: red canyon biome (WRLD-01) fits the lane/canyon structure naturally; geysers vent along the east canyon for vibe.
+- Biome: red canyon biome (WRLD-01) fits naturally; geysers vent along the side-path canyon for vibe.
 
 ## Phase mapping
 
