@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Roadmap + STATE created; REQUIREMENTS traceability filled (41/41 mapped)
-last_updated: "2026-07-11T17:03:28.244Z"
-last_activity: 2026-07-11 -- Phase 01 execution started
+status: paused — owner-action checkpoint (sudo install)
+stopped_at: Wave 1 merged; 01-02 complete, 01-01 partial (tasks 2-3 blocked on owner sudo for Unity Hub)
+last_updated: "2026-07-11T17:35:00.000Z"
+last_activity: 2026-07-11 -- Phase 01 wave 1 merged; stopped at 01-01 human-action checkpoint
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 0
-  percent: 0
+  completed_plans: 1
+  percent: 12
 ---
 
 # Project State
@@ -25,12 +25,17 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: 1 of 8
-Status: Executing Phase 01
-Last activity: 2026-07-11 -- Phase 01 execution started
+Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING (paused at checkpoint)
+Plan: 01-02 complete (1 of 8); 01-01 PARTIAL — task 1 of 3 done, tasks 2-3 blocked on owner sudo
+Status: Waiting on owner action — Unity Hub apt install needs sudo password (see 01-01-SUMMARY.md "Owner Action Required")
+Last activity: 2026-07-11 -- Wave 1 merged to master (45e9212); worktrees cleaned
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 12%
+
+**RESUME PROTOCOL (next session):**
+1. Owner runs the sudo apt sequence from `01-01-SUMMARY.md` → "Owner Action Required" (installs Unity Hub), or confirms it's done.
+2. Spawn a CONTINUATION executor for plan 01-01 tasks 2-3 ONLY (Hub install verify + pinned editor `6000.3.x` + linux-il2cpp/windows-mono modules). Do NOT re-run task 1 (committed in `3fae6e3`). 01-01-SUMMARY.md must be updated from PARTIAL when done.
+3. NOTE: `has_summary` is true for 01-01 even though it is PARTIAL — a bare `/gsd:execute-phase 1` would wrongly skip it. Run the continuation FIRST, then `/gsd:execute-phase 1` for waves 2+ (01-03 owner-gated next).
 
 ## Performance Metrics
 
@@ -85,6 +90,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-11
-Stopped at: Roadmap + STATE created; REQUIREMENTS traceability filled (41/41 mapped)
-Resume file: None
+Last session: 2026-07-11 (Phase 01 execution, wave 1)
+Stopped at: 01-01 human-action checkpoint — Unity Hub install needs owner sudo. Wave 1 merged to master (01-02 ✓ complete, 01-01 task 1 ✓). Deliberate stop point per owner.
+Resume file: See "RESUME PROTOCOL" in Current Position above; owner commands in 01-01-SUMMARY.md → "Owner Action Required"

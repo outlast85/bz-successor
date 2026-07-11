@@ -259,6 +259,12 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 
 **There is no game code yet.** This repo is in the planning/foundation stage — the Unity project gets created during Phase 1 execution. Do not hunt for build/test commands until it exists. (When it does, this section gains: Unity batchmode test invocation, game-ci workflow triggers, and the golden-replay runner — Phase 1's plans define them.)
 
+**Current execution status (updated 2026-07-11, session stop point):**
+- Phase 01 executing, paused at an owner-action checkpoint. Wave 1 merged to `master`.
+- ✓ **01-02 COMPLETE** — `docs/agent/CSHARP-STYLE.md` + `docs/agent/UNITY-PATTERNS.md` shipped (boot-order item 7 below).
+- ◐ **01-01 PARTIAL** — task 1 done (`.gitignore` with `*.ulf` guard + `.gitattributes` UnityYAMLMerge, commit `3fae6e3`). Tasks 2-3 (Unity Hub apt install + pinned 6.3 LTS editor with linux-il2cpp/windows-mono) BLOCKED on owner sudo — exact commands in `01-01-SUMMARY.md` → "Owner Action Required".
+- ⚠ Resume trap: 01-01 has a SUMMARY.md (marked PARTIAL), so a bare `/gsd-execute-phase 1` would wrongly skip it. **Follow the RESUME PROTOCOL in `.planning/STATE.md` → Current Position**: continuation executor for 01-01 tasks 2-3 first, then execute-phase for waves 2+ (next up: 01-03, owner-gated Unity license/GitHub/CI secrets).
+
 Commands that exist today:
 - **Commit ONLY via** `gsd-sdk query commit "<message>" --files <paths...>` — never plain `git commit`. This keeps GSD state and planning artifacts consistent. Small message convention: `docs(01): ...` for phase-scoped docs.
 - Live project status: `.planning/STATE.md`. Phase pipeline: `/gsd-plan-phase N` → `/gsd-execute-phase N` (see GSD Workflow Enforcement above).
