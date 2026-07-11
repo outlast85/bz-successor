@@ -264,7 +264,8 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 - **Unity toolchain installed on this machine:** Hub 3.19.5 (`/usr/bin/unityhub`), editor **6000.3.19f1** + linux-il2cpp + windows-mono at `~/Unity/Hub/Editor/6000.3.19f1/`. Plan 01-04 pins `ProjectVersion.txt → m_EditorVersion: 6000.3.19f1`.
 - ⚠ For 01-08 (CI): game-ci `unity-builder` drifted to v5.0.0 (plan pinned v4.8.1) — re-verify before pinning; docker tags `ubuntu-6000.3.19f1-*-3.2.2` confirmed live.
 - **01-03 ✓ COMPLETE:** license activated (`~/.local/share/unity3d/Unity/Unity_lic.ulf`, 2,425 B), private repo `outlast85/bz-successor` live (HTTPS remote + gh credential helper), all 3 CI secrets set, merge-gate = B. ⚠ `UNITY_PASSWORD` secret is UNVERIFIED (possible Google-SSO account) — 01-08 must re-verify before first CI run (recipe in implementation-notes.md).
-- Next: waves 3-7 — 01-04 project creation → 01-05 sim substrate → 01-06 replay/arch tests → 01-07 walking skeleton → 01-08 CI (owner-gated).
+- **01-04 ✓ COMPLETE:** Unity project at repo root (empty, no template), URP 17.3.0 via manifest + `UrpSetup.cs` pipeline assets (default + all 6 quality levels), `ProjectVersion.txt` pinned `6000.3.19f1 (7689f4515d75)`, 7 asmdefs with `BZ.Sim`/`BZ.Commands` engine-free — **sabotage-proven** (CS0246 on `using UnityEngine;` in Sim). Note: custom asmdefs do NOT inherit package auto-references (BZ.Editor needed explicit URP runtime ref).
+- Next: waves 4-7 — 01-05 sim substrate → 01-06 replay/arch tests → 01-07 walking skeleton → 01-08 CI (owner-gated; carries the UNITY_PASSWORD re-verify + builder-v5 flags).
 
 Commands that exist today:
 - **Commit ONLY via** `gsd-sdk query commit "<message>" --files <paths...>` — never plain `git commit`. This keeps GSD state and planning artifacts consistent. Small message convention: `docs(01): ...` for phase-scoped docs.

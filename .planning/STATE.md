@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Waves 1-2 COMPLETE (01-01, 01-02, 01-03); wave 3 = 01-04 Unity project creation
-last_updated: "2026-07-11T21:15:00.000Z"
-last_activity: 2026-07-12 -- 01-03 closed (license verified, repo live, 3 secrets set, merge-gate B); dispatching 01-04
+stopped_at: Waves 1-3 COMPLETE (01-01..01-04); wave 4 = 01-05 sim substrate (critical path)
+last_updated: "2026-07-11T21:45:00.000Z"
+last_activity: 2026-07-12 -- 01-04 complete (project + URP-from-code + 7 asmdef seams, SC-2a sabotage-proven); dispatching 01-05
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 3
-  percent: 37
+  completed_plans: 4
+  percent: 50
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 ## Current Position
 
 Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Waves 1-2 complete — 01-01 ✓, 01-02 ✓, 01-03 ✓ (license + repo + secrets + merge-gate B). Wave 3 = 01-04 (Unity project creation) executing.
-Status: All owner gates of the setup cluster CLEARED. Toolchain: Hub 3.19.5 + editor 6000.3.19f1 (+il2cpp/win-mono) + valid .ulf. Repo: outlast85/bz-successor (private, HTTPS). CI armed: 3 secrets set.
-Last activity: 2026-07-12 -- 01-03 closed; 01-04 dispatched
+Plan: Waves 1-3 complete — 01-01 ✓, 01-02 ✓, 01-03 ✓, 01-04 ✓ (Unity project at root, URP 17.3.0 from code, 7 asmdefs, Sim/Commands engine-free PROVEN via sabotage compile). Wave 4 = 01-05 (sim substrate) executing.
+Status: Unity project real and booting headless (exit 0). Engine pinned 6000.3.19f1 (7689f4515d75). Seam graph compile-enforced. Per model policy, 01-05/01-06 (foundational sim/replay) run on the strongest session model; other plans on the configured executor model.
+Last activity: 2026-07-12 -- 01-04 complete; 01-05 dispatched
 
-Progress: [███░░░░░░░] 37%
+Progress: [█████░░░░░] 50%
 
 **Downstream flags for 01-08 (CI plan):**
 1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
