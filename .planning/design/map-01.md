@@ -36,8 +36,8 @@ The signature map. One layout, two scale variants: **1v1 scale ships in Mileston
 - Dead center, overlooking a basin holding **2 pools** at the hill's base.
 - **Crest commands both basin pools**: direct line-of-sight and fire down into the basin (WRLD-05 hull-down works on the rim).
 - **Access is class-political (WRLD-04):**
-  - Two ramps on opposite sides (NE/SW, symmetric) — the only routes for MBT/Titan/builders.
-  - Steep faces everywhere else — **Scout-only scramble routes** (and the hill-launch jump: a Scout at speed can leap OFF the crest into the basin — cinematic escape/gank).
+  - Two ramps facing the main-road mouths (N/S, symmetric) — the only routes up for MBT/Titan/builders; assaults up the hill flow naturally out of the main road.
+  - Steep faces everywhere else, with marked **Scout-only scramble routes on the east/west faces** (and the hill-launch jump: a Scout at speed can leap OFF the crest into the basin — cinematic escape/gank).
   - Siege units cannot climb under fire — but their artillery **arcs onto the crest from the main-path approaches** (the counter to a turtled hill).
 - **Crest is buildable** (small footprint): a gun tower or uplink up there is dominant — and exposed. The hill is the four verbs in one place: scout from it, jam around it, hold it with towers, break it with arcing siege.
 
@@ -47,7 +47,7 @@ The signature map. One layout, two scale variants: **1v1 scale ships in Mileston
 |----------|-------|----------|
 | Each base (×2) | 2 | Safe home income — the floor |
 | High ridge (×1, east) | 2 | Economy + fire superiority in one corridor — contested, isolated, elevated |
-| Crown Basin | 2 | Still the crown jewels — under the hill's guns |
+| Crown Basin | 2 | Both WEST of the hill at equal distance from Crown AND ridge (owner spec) — the hill itself shields them from ridge bombardment; the ridge can't farm the basin, it must come down |
 
 Total 8 pools (1v1 scale): 4 home, 2 side path, 2 basin. Fairness: the side path's 2 pools sit at mirrored distances from each base; the corridor serves both sides identically (same length both directions). Design intent: home pools sustain you; the ridge is the mid-game fight (economy AND artillery superiority over the road); the basin + Crown decide the endgame.
 
