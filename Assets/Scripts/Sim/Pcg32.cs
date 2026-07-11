@@ -3,9 +3,10 @@ namespace BZ.Sim
     /// <summary>
     /// Seeded, per-stream deterministic RNG — PCG-XSH-RR 32 (pcg-random.org, O'Neill,
     /// permissive license). Hand-rolled on purpose (01-RESEARCH "Deliberate hand-roll
-    /// EXCEPTIONS"): System.Random's algorithm is not guaranteed stable across .NET
-    /// versions, and Unity.Mathematics would drag engine surface into the engine-free
-    /// core (CS0012 trap). Per-stream discipline: one instance per system (movement,
+    /// EXCEPTIONS"): the BCL's default RNG class is not guaranteed algorithm-stable
+    /// across .NET versions (and is a banned token here), and Unity.Mathematics would
+    /// drag engine surface into the engine-free core (CS0012 trap). Per-stream
+    /// discipline: one instance per system (movement,
     /// combat, ...), all derived from the match seed with distinct stream ids, so adding
     /// an RNG consumer to one system never shifts another system's sequence.
     /// </summary>
