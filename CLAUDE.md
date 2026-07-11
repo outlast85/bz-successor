@@ -290,6 +290,10 @@ Commands that exist today:
 - Installs/downloads need his prior approval (the Phase-1 Unity toolchain is already approved; anything beyond it: ask). Never delete files without permission. Never push to main-equivalents without the workflow.
 - If he shares a video link, actually watch it (yt-dlp + frames + transcript — downloads pre-authorized).
 
+## Model Policy (owner directive)
+
+Plans are authored on **Fable** by the orchestrator (researchers feed it; the Sonnet checker still verifies). Execution escalates to Fable when the code is foundational (sim core, seams, replay harness), silently-dangerous (netcode, determinism, secrets), or the product's soul (hover feel, AI commander). Everything else: Opus for volume, Sonnet for mechanical work. Full criteria: `.planning/PROCESS.md` → Model Policy.
+
 ## Phase Ritual (project law)
 
 Read `.planning/PROCESS.md` before planning or closing any phase. Non-negotiables: blindspot pass before each PLAN.md; PLAN.md leads with "Decisions most likely to change"; executors keep `implementation-notes.md` per phase (deviations logged or verification fails); every test must be sabotage-checked (proven able to fail); every phase closes with an HTML report + quiz the owner must pass (≥80% + teach-back) AND the feel gate where the phase touches feel, judged on RTX-3050-class settings.

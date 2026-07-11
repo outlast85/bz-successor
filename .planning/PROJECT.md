@@ -142,6 +142,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 | Solo = skirmish + 3-5 mission mini-campaign | Teaches the loop without months of content work | — Pending |
 | Working title "BZ-Successor"; real name before Steam page | Naming is a marketing decision, not a blocker | — Pending |
 | Accepted cost: Unity Pro (~$2,200/yr/seat) becomes mandatory above $200k revenue/funding | Success-problem cost of the Unity decision; logged so it never surprises us | — Pending |
+| Model policy: Fable authors all plans + executes critical-path code; Opus = volume execution/research; Sonnet = checking/light | Owner directive 2026-07-11: "smart models usage with quality where needed" | — Pending |
 | Build order: Milestone 1 = basic game (skirmish vs AI + 1v1 PvP); 5v5, mini-campaign, F2P/skins in later milestones | Owner call 2026-07-11: prove core loop + netcode first — then 5v5 is a new command UI on existing plumbing, campaign is content on existing systems | — Pending |
 | **ENGINE: Unity 6 LTS (owner decision 2026-07-11, supersedes Godot rec)** | Owner checked and chose Unity: genre precedent (Silica/EA2 shipped on it), turnkey server-auth netcode (FishNet), biggest ecosystem, owner can use editor + Unity AI himself. Condition: CODE-FIRST architecture (minimal scenes, logic in C#) so AI agents work at full speed | — Pending |
 | Every unit costs a pilot + metal (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |

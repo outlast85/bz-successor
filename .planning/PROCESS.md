@@ -1,7 +1,13 @@
 # Phase Ritual — process add-ons (owner-approved 2026-07-11)
 
 These rules ADD to the GSD pipeline (research → plan → plan-check → execute → verify); they never replace it.
-Roles: **Gal** = owner, feel instrument, final gate (non-coder). **Opus agents** = executors. **Claude (orchestrator)** = enforces this ritual.
+Roles: **Gal** = owner, feel instrument, final gate (non-coder). **Claude (Fable, orchestrator)** = planner + critical-path executor. **Opus/Sonnet agents** = volume work.
+
+## Model Policy (owner directive 2026-07-11)
+
+- **Planning is Fable's job.** PLAN.md files are authored (or fully rewritten and signed) by the orchestrator on Fable — never delegated wholesale to a cheaper model. Researcher agents (Opus) feed facts in; the Sonnet plan-checker still verifies independently (different eyes matter regardless of who wrote the plan).
+- **Execution escalates to Fable where stakes justify it.** Escalation criteria — any of: (a) the code is inherited by everything after it (sim core, seams, replay harness), (b) correctness failures are silent or expensive (netcode/prediction, determinism, CI secrets), (c) it IS the product's soul (hover-feel controller, AI commander brain, 5v5 commander design). Phase-1 example: SimWorld + golden-replay harness = Fable; Unity install/CI YAML/repo plumbing/docs = Opus.
+- **Everything else on the cheapest model that does it well.** Opus for substantial code/research volume, Sonnet for mechanical checking and light tasks. Smart usage, quality where needed — not luxury everywhere, not economy everywhere.
 
 ## Pre-implementation (before a phase's PLAN.md is approved)
 
