@@ -45,7 +45,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] 01-04-PLAN.md — Unity project + URP-from-code + six asmdef compile-time seams
 - [x] 01-05-PLAN.md — Deterministic sim substrate (PCG32 RNG, FNV-1a hash, fixed-tick SimWorld, command bus, authority field)
 - [x] 01-06-PLAN.md — Golden-replay determinism harness + architecture guard trio
-- [ ] 01-07-PLAN.md — Walking-skeleton view (boot scene + live tick counter) + build scripts + scene-smoke gate
+- [x] 01-07-PLAN.md — Walking-skeleton view (boot scene + live tick counter) + build scripts + scene-smoke gate
 - [ ] 01-08-PLAN.md — CI backbone (pinned game-ci) + red-commit gate proof + owner runs the Linux build
 
 ### Phase 2: Units-at-Scale & Net-Sync Spike
@@ -198,7 +198,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation — Architecture Seams, Engine Pin & CI | 6/8 | In Progress|  |
+| 1. Foundation — Architecture Seams, Engine Pin & CI | 7/8 | In Progress|  |
 | 2. Units-at-Scale & Net-Sync Spike | 0/TBD | Not started | - |
 | 3. Hovertank Feel & Cockpit HUD | 0/TBD | Not started | - |
 | 4. Combat, Eject & Hijack | 0/TBD | Not started | - |

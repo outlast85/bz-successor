@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Waves 1-5 COMPLETE (01-01..01-06); wave 6 = 01-07 walking skeleton (view layer from code)
-last_updated: "2026-07-11T23:15:00.000Z"
-last_activity: 2026-07-12 -- 01-06 complete (44/45 green incl. golden replay + guard trio; golden stable across 4 processes); dispatching 01-07
+stopped_at: Waves 1-6 COMPLETE (01-01..01-07); wave 7 = 01-08 CI pipeline (owner-gated finale)
+last_updated: "2026-07-12T00:00:00.000Z"
+last_activity: 2026-07-12 -- 01-07 complete (walking skeleton boots, PlayMode green, local Linux+Windows exports verified); dispatching 01-08
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 6
-  percent: 75
+  completed_plans: 7
+  percent: 87
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 ## Current Position
 
 Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Waves 1-5 complete — 01-01..01-06 ✓. Determinism ground truth COMMITTED: TestData/goldens/walking-skeleton (seed 123456789, finalHash 0xbc41118b73bd79a4, checkpoints 100/300/450), proven stable across 4 batchmode processes AND discriminating (tick-nudge sabotage redded exactly one checkpoint). ArchitectureTests trio red-proven; banned[] ↔ CSHARP-STYLE §table synced both ways (8 tokens, Sim + Commands scope). Suite: 44 pass / 1 by-design [Explicit] skip. Wave 6 = 01-07 (walking skeleton) executing.
-Status: Landmines recorded in implementation-notes: Sim→View today = cyclic-compile abort before Guard 2 fires; unused asmdef refs invisible to metadata (Guard 2 catches first USE); committed-constant tests never prove input sensitivity alone (S-E pattern — always A/B in-process).
-Last activity: 2026-07-12 -- 01-06 complete; 01-07 dispatched
+Plan: Waves 1-6 complete — 01-01..01-07 ✓. Walking skeleton LIVE: Boot.unity (one GameObject) → Bootstrap constructs SimWorld/CommandBus (seed from Assets/Config/sim-config.json) → SimDriver owned accumulator (the ONLY wall-clock read, grep-proven) → IMGUI tick+hash overlay. PlayMode boot test + every-scene-loads smoke test green (corruption-sabotage-proven). BuildScript exports verified: Builds/Linux/bz-successor (~92MB) + Builds/Windows/bz-successor.exe (~95.5MB Mono). Suite: 47 tests (46 pass + 1 by-design skip). Wave 7 = 01-08 (CI) executing.
+Status: Landmines added: standalone player doesn't bundle loose Assets/Config JSON (Bootstrap mirrors defaults — future config phase must bundle properly); truncated .unity opens as EMPTY-VALID (smoke test catches malformed YAML only, NOT truncation).
+Last activity: 2026-07-12 -- 01-07 complete; 01-08 dispatched
 
-Progress: [███████░░░] 75%
+Progress: [████████░░] 87%
 
 **Downstream flags for 01-08 (CI plan):**
 1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
