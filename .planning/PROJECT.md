@@ -44,7 +44,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 - [ ] Pilotable unit-class ladder with distinct roles and feel: **Scout** (fast, fragile, recon), main battle tank (the baseline), **Titan** (heavy assault — slow, dominant presence), **Siege units** (long-range artillery — devastating vs bases, helpless up close). Every class drivable by the player AND buildable as AI units; class identity mirrors BZ98's scout/tank/bomber balance (speed vs armor vs punch)
 
 **Commander in Cockpit (feel pillar #2 — non-negotiable)**
-- [ ] Recycler deploys at geysers → base grows: factory, turrets, scavengers, tugs
+- [ ] Recycler deploys at geysers → base grows through a Builder unit that constructs all structures (extractors, factory, gun towers, silo, uplink); recycler produces the utility units (scavenger, builder, turret, tug)
 - [ ] Two-resource economy: metal and pilots (finite crew — every unit costs one). Metal flows from **pools via extractors** (primary income — pool control is the core strategic loop of every match) plus wreck/field salvage by scavengers (combat dividend + comeback mechanic)
 - [ ] Defensive structures (gun towers, deployable turrets) and purposeful support buildings (silo, comm tower) — the tools that hold territory
 - [ ] Numbered quick-command menus usable while driving: Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair/Reload, Recycle

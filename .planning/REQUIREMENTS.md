@@ -29,10 +29,11 @@
 - [ ] **ECON-02**: **Metal pools** are fixed strategic points on every map; building an **extractor** on a pool yields steady income — pool control is the core strategic loop of a match (secure → contest → starve)
 - [ ] **ECON-03**: Scavengers harvest wreck salvage and loose scrap fields — the combat dividend and comeback mechanic, secondary to pools
 - [ ] **ECON-04**: Every unit costs metal + one pilot from a finite pilot pool (two-resource tension)
-- [ ] **ECON-05**: Build chain commanded from the cockpit: Recycler → scavenger/extractor/turret/tug/factory; Factory → combat units
+- [ ] **ECON-05**: Three-tier build chain commanded from the cockpit: Recycler produces units (scavenger, builder, turret, tug); the Builder constructs all structures on-site (extractor, factory, gun tower, silo, uplink); Factory produces combat units
 - [ ] **ECON-06**: Repair + rearm service loop (ammo/repair pads or service units)
 - [ ] **ECON-07**: Defensive structures: buildable gun towers + turret units that deploy in place — the tools that hold pools and extractors
 - [ ] **ECON-08**: Support buildings with real purpose: scrap silo (raises metal storage cap), satellite uplink (unlocks the satellite commander view CMD-02 + satellite scan ARSN-05 — high-value target)
+- [ ] **ECON-09**: Builder unit — produced by the Recycler; drives to a site and constructs every building (extractor, factory, gun tower, silo, uplink); soft high-value target — losing your builder stalls expansion
 
 ### Command & Intel
 
@@ -95,17 +96,59 @@
 
 ## Traceability
 
-Populated during roadmap creation.
+Every v1 requirement maps to exactly one Milestone 1 phase. See .planning/ROADMAP.md for phase goals and success criteria.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (filled by roadmapper) | | |
+| TANK-01 | Phase 3 — Hovertank Feel & Cockpit HUD | Pending |
+| TANK-02 | Phase 3 — Hovertank Feel & Cockpit HUD | Pending |
+| TANK-05 | Phase 3 — Hovertank Feel & Cockpit HUD | Pending |
+| TANK-06 | Phase 3 — Hovertank Feel & Cockpit HUD | Pending |
+| TANK-04 | Phase 4 — Combat, Eject & Hijack | Pending |
+| CBT-01 | Phase 4 — Combat, Eject & Hijack | Pending |
+| CBT-03 | Phase 4 — Combat, Eject & Hijack | Pending |
+| CBT-04 | Phase 4 — Combat, Eject & Hijack | Pending |
+| ARSN-04 | Phase 4 — Combat, Eject & Hijack | Pending |
+| TANK-03 | Phase 5 — Terrain-as-Strategy & the Class Ladder | Pending |
+| WRLD-04 | Phase 5 — Terrain-as-Strategy & the Class Ladder | Pending |
+| WRLD-05 | Phase 5 — Terrain-as-Strategy & the Class Ladder | Pending |
+| ECON-01 | Phase 6 — Economy & Base-Building | Pending |
+| ECON-02 | Phase 6 — Economy & Base-Building | Pending |
+| ECON-03 | Phase 6 — Economy & Base-Building | Pending |
+| ECON-04 | Phase 6 — Economy & Base-Building | Pending |
+| ECON-05 | Phase 6 — Economy & Base-Building | Pending |
+| ECON-06 | Phase 7 — Structures — Defend, Repair & Support | Pending |
+| ECON-07 | Phase 7 — Structures — Defend, Repair & Support | Pending |
+| ECON-08 | Phase 7 — Structures — Defend, Repair & Support | Pending |
+| ECON-09 | Phase 6 — Economy & Base-Building | Pending |
+| CBT-02 | Phase 8 — Units, Squad AI & Quick-Command Menus | Pending |
+| CBT-05 | Phase 8 — Units, Squad AI & Quick-Command Menus | Pending |
+| CMD-01 | Phase 8 — Units, Squad AI & Quick-Command Menus | Pending |
+| CMD-03 | Phase 8 — Units, Squad AI & Quick-Command Menus | Pending |
+| ARSN-02 | Phase 8 — Units, Squad AI & Quick-Command Menus | Pending |
+| CMD-04 | Phase 9 — Fog of War & the Intel War | Pending |
+| ARSN-01 | Phase 9 — Fog of War & the Intel War | Pending |
+| ARSN-03 | Phase 9 — Fog of War & the Intel War | Pending |
+| CMD-02 | Phase 9 — Fog of War & the Intel War | Pending |
+| ARSN-05 | Phase 9 — Fog of War & the Intel War | Pending |
+| WRLD-01 | Phase 10 — Maps & Biomes | Pending |
+| WRLD-02 | Phase 10 — Maps & Biomes | Pending |
+| WRLD-03 | Phase 10 — Maps & Biomes | Pending |
+| SOLO-01 | Phase 11 — Skirmish AI Commander & Instant Action | Pending |
+| SOLO-02 | Phase 11 — Skirmish AI Commander & Instant Action | Pending |
+| MP-01 | Phase 12 — Netcode Retrofit & 1v1 PvP | Pending |
+| MP-02 | Phase 12 — Netcode Retrofit & 1v1 PvP | Pending |
+| MP-03 | Phase 12 — Netcode Retrofit & 1v1 PvP | Pending |
+| MP-04 | Phase 12 — Netcode Retrofit & 1v1 PvP | Pending |
+| MP-05 | Phase 12 — Netcode Retrofit & 1v1 PvP | Pending |
+
+**Note:** Phases 1 (Foundation) and 2 (Units-at-Scale & Net-Sync Spike) carry no v1 feature requirement — they are architecture-establishing and de-risking phases that enable all 40 downstream. TANK-06's fixed-tick determinism mechanism is laid in Phase 1; its observable behavior (identical tank trajectory at 30/60/144 fps) is verified in Phase 3, where it is mapped.
 
 **Coverage:**
-- v1 requirements: 40 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 40 ⚠️ (expected — roadmap next)
+- v1 requirements: 41 total
+- Mapped to phases: 41 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-07-11*
-*Last updated: 2026-07-11 after owner adjustments (pools-as-core hybrid economy, defensive structures, support buildings)*
+*Last updated: 2026-07-11 — traceability filled by roadmapper; 40/40 v1 requirements mapped across a 12-phase Milestone 1 roadmap*

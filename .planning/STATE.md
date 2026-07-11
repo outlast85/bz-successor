@@ -1,0 +1,72 @@
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-07-11)
+
+**Core value:** The Battlezone feel — floaty momentum hovertank driving fused with commanding a live RTS from inside the battle — faithfully recreated, then extended with what 1998 couldn't do (intel war + satellite commander view + smart units).
+**Current focus:** Phase 1 — Foundation (Architecture Seams, Engine Pin & CI Backbone)
+
+## Current Position
+
+Phase: 1 of 12 (Foundation — Architecture Seams, Engine Pin & CI Backbone)
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-07-11 — Roadmap created (12 phases, 41/41 v1 requirements mapped)
+
+Progress: [░░░░░░░░░░] 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: —
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: —
+- Trend: —
+
+*Updated after each plan completion*
+
+## Accumulated Context
+
+### Decisions
+
+Full log in PROJECT.md Key Decisions table. Recent decisions affecting current work:
+
+- [Milestone 1]: Basic game = skirmish vs AI + 1v1 PvP; 5v5 flagship, mini-campaign, and F2P/skins are later milestones (not in this roadmap).
+- [Phase 1]: Server-authoritative sim from day 0 — single-player is the one-peer case; three seams (sim/view separation, input→command indirection, authority as a first-class field).
+- [Phase 2]: Godot 4.7 is the recommended engine but PENDING the units-at-scale verdict; FAIL of the perf bar on GTX-1060-class → pivot to Unity 6 + Fishnet.
+- [Phase 6]: Hybrid economy with pool control as the core match loop (pools/extractors = income skeleton; wreck salvage = combat dividend).
+- [Phase 11]: The skirmish AI commander is architected to double as the Milestone-2 5v5 backfill bot (uniform command source).
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+- [Phase 2] Godot-at-scale (10 players × hundreds of units at 60fps on GTX-1060) is unproven — the spike is a real go/no-go, not a formality. FAIL pivots the whole stack to Unity 6 + Fishnet.
+- [Phase 3+] Feel gates MUST be signed on GTX-1060-class hardware, never the dev 5090 — framerate-coupled feel is a documented, subtle killer.
+- [Cross-cutting] AI-codegen "test theater" + Godot `.tscn`/`.tres` scene corruption — mitigated by Phase 1's spec-first/mutation posture + headless scene-load CI gate; green tests never substitute for the human feel gate.
+
+## Deferred Items
+
+Items acknowledged and carried forward from previous milestone close:
+
+| Category | Item | Status | Deferred At |
+|----------|------|--------|-------------|
+| *(none)* | | | |
+
+## Session Continuity
+
+Last session: 2026-07-11
+Stopped at: Roadmap + STATE created; REQUIREMENTS traceability filled (41/41 mapped)
+Resume file: None
