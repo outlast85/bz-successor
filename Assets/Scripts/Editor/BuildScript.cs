@@ -29,10 +29,12 @@ public static class BuildScript
         Build(BuildTarget.StandaloneWindows64, "Builds/Windows/bz-successor.exe");
     }
 
-    private static void Build(BuildTarget target, string outputPath)
+    private static void Build(BuildTarget target, string defaultOutputPath)
     {
         // Phase-1 decision: Mono backend for both standalone targets (see class summary).
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+
+        string outputPath = ResolveOutputPath(defaultOutputPath);
 
         var options = new BuildPlayerOptions
         {
@@ -52,5 +54,27 @@ public static class BuildScript
         {
             EditorApplication.Exit(1);
         }
+    }
+
+    /// <summary>
+    /// CI (game-ci unity-builder) invokes this method with <c>-customBuildPath &lt;path&gt;</c>,
+    /// pointing at the action's <c>build/</c> directory — the ONLY tree game-ci makes
+    /// world-readable (<c>chmod -R a+r</c>) and uploads as the artifact. Honor that arg so the
+    /// player lands where CI can read + publish it (WS-2). A local run passes no such arg, so
+    /// it falls back to the committed <c>Builds/</c> path — keeping local and CI on the
+    /// identical build method (RESEARCH Pattern 9) while each writes where its harness expects.
+    /// </summary>
+    private static string ResolveOutputPath(string fallback)
+    {
+        string[] args = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (args[i] == "-customBuildPath" && !string.IsNullOrEmpty(args[i + 1]))
+            {
+                return args[i + 1];
+            }
+        }
+
+        return fallback;
     }
 }
