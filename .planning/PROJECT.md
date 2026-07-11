@@ -123,7 +123,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 - **Team**: Solo + AI execution — architecture must be AI-legible (text-based scenes/config, deterministic tests, no giant binary blobs)
 - **Executor enablement**: LLMs know Unity C# better than GDScript (2026 fact-check finding) — Phase 1 must equip executor agents with a GDScript 4.x style guide + project patterns reference so generated code stays idiomatic
 - **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
-- **Engine**: Must be free/open, AI-tooling-friendly, with built-in multiplayer + headless test mode. Godot 4.x is the working recommendation — research phase validates before it's locked
+- **Engine**: Unity 6 LTS (owner decision 2026-07-11) with a CODE-FIRST discipline: minimal scene-file surface, gameplay/sim/netcode in plain C#, prefabs wired in code where practical — keeps the project AI-agent-legible. Unity Personal is free below $200k revenue/funding
 - **Platforms**: Windows + Linux desktop via Steam
 - **Performance bar**: mid-range GPU (GTX 1060-class) at 60fps — the 5090 is NOT the reference machine
 - **F2P reality**: revenue needs concurrent players; 5v5 needs population. Mitigations: 1v1 + solo are fully playable without matchmaking pressure; bots can fill 5v5 seats; skins ship only after the game is fun
@@ -142,7 +142,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 | Solo = skirmish + 3-5 mission mini-campaign | Teaches the loop without months of content work | — Pending |
 | Working title "BZ-Successor"; real name before Steam page | Naming is a marketing decision, not a blocker | — Pending |
 | Build order: Milestone 1 = basic game (skirmish vs AI + 1v1 PvP); 5v5, mini-campaign, F2P/skins in later milestones | Owner call 2026-07-11: prove core loop + netcode first — then 5v5 is a new command UI on existing plumbing, campaign is content on existing systems | — Pending |
-| Godot 4.x recommended engine (pending research) | Free, text-based scenes (AI-executable), built-in high-level MP, headless CI | — Pending |
+| **ENGINE: Unity 6 LTS (owner decision 2026-07-11, supersedes Godot rec)** | Owner checked and chose Unity: genre precedent (Silica/EA2 shipped on it), turnkey server-auth netcode (FishNet), biggest ecosystem, owner can use editor + Unity AI himself. Condition: CODE-FIRST architecture (minimal scenes, logic in C#) so AI agents work at full speed | — Pending |
 | Every unit costs a pilot + metal (two-resource economy) | Core BZ98 tension worth preserving exactly | — Pending |
 | Hybrid economy with POOL CONTROL as the core match loop | Owner call 2026-07-11 after design talk: pools/extractors = strategic skeleton (maps, AI objectives, strangle win path); wreck salvage = combat dividend (BZ2 + BZ98 fused) | — Pending |
 
