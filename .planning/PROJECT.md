@@ -12,7 +12,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 
 BZ98's known core weakness (straight from community commentary): *"it's hard to control what's going on in two places at the same time."* This project's two headline additions solve exactly that flaw:
 
-1. **Drone view (1v1 + solo):** the cockpit commander can launch a command drone for top-down base management and unit control — diegetic, killable, jammable. Replaces BZ98's near-useless satellite view.
+1. **Satellite commander view + fog of war (1v1 + solo):** building a satellite uplink unlocks an optional top-down commander view — but it only shows what your units, buildings, and recon drones actually see (fog of war). Intel is infrastructure: the uplink is a destroyable high-value target, drones are the vision workhorses, and the jammer blacks out regions. Replaces BZ98's near-useless satellite view with an intel war. In 1v1/skirmish the player commands ALL units and buildings, classic BZ style.
 2. **5v5 commander mode (flagship):** one human per team IS the RTS layer — top-down commander running base, economy, and strategy — while 4 teammates fight in cockpits as tank captains, each commanding an assigned squad via BZ-style quick menus. No other game has this structure at this scale.
 
 ## Requirements
@@ -49,7 +49,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 - [ ] Terrain is a first-class strategic system: per-class climb limits make ridges/canyons/passes into real chokepoints and routing decisions; ridges mask fire and sight (hull-down works, artillery arcs over); maps are authored around pool placement + lane structure. "This is a strategy game and the terrain is extremely important."
 
 **Modern layer (differentiators)**
-- [ ] Drone view for base management (1v1 + solo)
+- [ ] Satellite commander view (uplink-gated, fog-of-war-fed) for base management in 1v1 + solo; recon drones as the vision/scouting workhorses
 - [ ] 5v5 commander mode: 1 top-down commander + 4 tank captains per side
 - [ ] Modern warfare tech in the sandbox: combat/recon drones, jamming/EW, guided munitions, satellite scans
 - [ ] Smart AI units: flank, retreat, call out contacts; skirmish AI commander for solo play
@@ -123,7 +123,7 @@ BZ98's known core weakness (straight from community commentary): *"it's hard to 
 | F2P + cosmetic skins (LoL model) | Owner call 2026-07-11; maximizes population for MP-first game; skins fit AI-gen asset pipeline | — Pending |
 | v1 MP = PvP strategy only: 1v1 + 5v5 commander mode | Owner call; 5v5 is the flagship differentiator — protected from all scope cuts | — Pending |
 | No co-op vs AI, no deathmatch in v1 | Owner call; focus over breadth | — Pending |
-| Drone view replaces satellite view | Diegetic, fixes BZ98's two-places-at-once flaw, fits modern-tech pillar | — Pending |
+| Commander top-view = satellite-uplink building + fog of war fed by units/drones (refined from earlier "drone view" idea) | Owner refinement 2026-07-11: intel becomes buildable/destroyable infrastructure — fixes BZ98's two-places-at-once flaw AND creates the intel war (uplink = HVT, drones = eyes, jammer = blackout) | — Pending |
 | 5v5 captains use BZ-style quick menus (not mini-RTS) | Keeps captains driving, not menu-diving | — Pending |
 | Retro-modern hybrid visuals | Distinctive, achievable solo, ages well; community explicitly wants better terrain than 1998 | — Pending |
 | Solo = skirmish + 3-5 mission mini-campaign | Teaches the loop without months of content work | — Pending |

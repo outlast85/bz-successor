@@ -32,21 +32,22 @@
 - [ ] **ECON-05**: Build chain commanded from the cockpit: Recycler → scavenger/extractor/turret/tug/factory; Factory → combat units
 - [ ] **ECON-06**: Repair + rearm service loop (ammo/repair pads or service units)
 - [ ] **ECON-07**: Defensive structures: buildable gun towers + turret units that deploy in place — the tools that hold pools and extractors
-- [ ] **ECON-08**: Support buildings with real purpose: scrap silo (raises metal storage cap), comm tower (enables the satellite scan, see ARSN-05)
+- [ ] **ECON-08**: Support buildings with real purpose: scrap silo (raises metal storage cap), satellite uplink (unlocks the satellite commander view CMD-02 + satellite scan ARSN-05 — high-value target)
 
-### Command
+### Command & Intel
 
-- [ ] **CMD-01**: Numbered quick-command menus usable while driving: Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair, Get Reload, Recycle
-- [ ] **CMD-02**: Drone view — launch a command drone for top-down base management and unit orders; the drone is a physical, killable object in the world
+- [ ] **CMD-01**: Numbered quick-command menus usable while driving, with full authority over every unit and building you own (classic BZ — in 1v1/skirmish nothing is walled off): Follow Me, Attack, Go To Nav, Defend, Hunt, Get Repair, Get Reload, Recycle
+- [ ] **CMD-02**: **Satellite commander view** — building the satellite uplink unlocks an optional top-down commander view for base management and unit orders (skirmish + 1v1); destroy the enemy's uplink and their commander view goes dark
 - [ ] **CMD-03**: Nav beacons/waypoints visible on radar and in-world
+- [ ] **CMD-04**: **Fog of war** — the map shows only what your forces currently see; vision comes from units, buildings, and drones. The satellite view is fog-masked like everything else: no assets in an area = no intel there
 
 ### Modern Arsenal
 
-- [ ] **ARSN-01**: Recon drone — deployable eye in the sky, reveals an area, can be shot down
+- [ ] **ARSN-01**: Recon drones — send them out on routes/patrols to push vision into the fog of war; they are the scouting workhorse and can be shot down
 - [ ] **ARSN-02**: Combat drones — buildable autonomous attack units
-- [ ] **ARSN-03**: Jammer/EW — scrambles enemy radar and disrupts the enemy drone view in its radius (the counterplay to CMD-02)
+- [ ] **ARSN-03**: Jammer/EW — creates a local intel blackout: inside its radius, your forces vanish from enemy radar, fog-of-war intel, and satellite view (the counterplay to CMD-02/CMD-04)
 - [ ] **ARSN-04**: Guided munitions with lock-on, plus countermeasures (flares)
-- [ ] **ARSN-05**: Satellite scan — periodic intel sweep ability (requires a comm tower, ECON-08)
+- [ ] **ARSN-05**: Satellite scan — periodic ability to briefly reveal a chosen area through the fog, even with no assets there (requires the satellite uplink, ECON-08)
 
 ### World & Terrain
 
@@ -101,9 +102,9 @@ Populated during roadmap creation.
 | (filled by roadmapper) | | |
 
 **Coverage:**
-- v1 requirements: 39 total
+- v1 requirements: 40 total
 - Mapped to phases: 0 (pending roadmap)
-- Unmapped: 39 ⚠️ (expected — roadmap next)
+- Unmapped: 40 ⚠️ (expected — roadmap next)
 
 ---
 *Requirements defined: 2026-07-11*
