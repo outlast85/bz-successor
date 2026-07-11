@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Waves 1-4 COMPLETE (01-01..01-05); wave 5 = 01-06 golden replay + architecture guards (critical path)
-last_updated: "2026-07-11T22:30:00.000Z"
-last_activity: 2026-07-12 -- 01-05 complete (32/32 EditMode green, all sabotage-proven, PCG/FNV pinned to reference vectors); dispatching 01-06
+stopped_at: Waves 1-5 COMPLETE (01-01..01-06); wave 6 = 01-07 walking skeleton (view layer from code)
+last_updated: "2026-07-11T23:15:00.000Z"
+last_activity: 2026-07-12 -- 01-06 complete (44/45 green incl. golden replay + guard trio; golden stable across 4 processes); dispatching 01-07
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 5
-  percent: 62
+  completed_plans: 6
+  percent: 75
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 ## Current Position
 
 Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Waves 1-4 complete — 01-01..01-05 ✓. Sim substrate LIVE: Pcg32 (pcg-random.org vector-pinned), FNV-1a64 StateHash (independent-reimpl-pinned), SimWorld fixed-tick + self-hash, CommandBus drain-per-tick, AuthorityIds day-0 vocabulary. 32/32 EditMode tests green (parsed XML), every test sabotage/RED-proven. Wave 5 = 01-06 (golden replay + arch guards) executing.
-Status: SC-1a (replay-twice-identical) and SC-2c (authority field everywhere) already demonstrated in-code at 01-05 level; 01-06 formalizes them as committed goldens + guard tests. Per model policy, 01-06 runs on the strongest session model (replay/determinism critical path).
-Last activity: 2026-07-12 -- 01-05 complete; 01-06 dispatched
+Plan: Waves 1-5 complete — 01-01..01-06 ✓. Determinism ground truth COMMITTED: TestData/goldens/walking-skeleton (seed 123456789, finalHash 0xbc41118b73bd79a4, checkpoints 100/300/450), proven stable across 4 batchmode processes AND discriminating (tick-nudge sabotage redded exactly one checkpoint). ArchitectureTests trio red-proven; banned[] ↔ CSHARP-STYLE §table synced both ways (8 tokens, Sim + Commands scope). Suite: 44 pass / 1 by-design [Explicit] skip. Wave 6 = 01-07 (walking skeleton) executing.
+Status: Landmines recorded in implementation-notes: Sim→View today = cyclic-compile abort before Guard 2 fires; unused asmdef refs invisible to metadata (Guard 2 catches first USE); committed-constant tests never prove input sensitivity alone (S-E pattern — always A/B in-process).
+Last activity: 2026-07-12 -- 01-06 complete; 01-07 dispatched
 
-Progress: [██████░░░░] 62%
+Progress: [███████░░░] 75%
 
 **Downstream flags for 01-08 (CI plan):**
 1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
