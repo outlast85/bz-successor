@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# BZ-Successor — git attributes
+#
+# Normalize line endings across Windows/Linux contributors, and wire Unity's
+# UnityYAMLMerge (Smart Merge) tool for the three Unity YAML asset types so the
+# rare scene/prefab/asset merge is handled structurally, not line-by-line.
+# (RESEARCH "Don't Hand-Roll" — scene/prefab merges; UNITY-COMMUNITY-INTEL #8.)
+#
+# NOTE: the merge=unityyamlmerge driver must also be registered in git config to
+# take effect at merge time (points at the editor's UnityYAMLMerge binary). That
+# hookup lands once the pinned editor is installed; this file declares the intent
+# and is the committed source of truth for which paths use the driver.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Auto-normalize line endings for all text files.
+* text=auto
+
+# Unity YAML assets — force LF and route merges through UnityYAMLMerge.
+*.unity   merge=unityyamlmerge eol=lf
+*.prefab  merge=unityyamlmerge eol=lf
+*.asset   merge=unityyamlmerge eol=lf
+
+# Keep other Unity text formats as LF text (small, diffable YAML).
+*.meta    text eol=lf
+*.mat     text eol=lf
+*.anim    text eol=lf
+*.controller text eol=lf
+*.cs      text diff=csharp eol=lf
