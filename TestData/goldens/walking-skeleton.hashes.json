@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "seed": 123456789,
+  "finalTick": 600,
+  "finalHash": "0xbc41118b73bd79a4",
+  "checkpoints": {
+    "100": "0xc781eeb709ebb7c2",
+    "300": "0x5e4b04c2c4bc0017",
+    "450": "0x11f0310b6ecc4089"
+  }
+}
