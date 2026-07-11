@@ -121,7 +121,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 
 - **Legal**: No "Battlezone" name/assets/audio/lore terms ("bio-metal", "NSDF", "CCA", unit names all renamed). Mechanics are not copyrightable; expression is. Store page avoids the trademark; "inspired by classic 90s hybrid FPS/RTS" framing. Rebellion owns the BZ IP.
 - **Team**: Solo + AI execution — architecture must be AI-legible (text-based scenes/config, deterministic tests, no giant binary blobs)
-- **Executor enablement**: LLMs know Unity C# better than GDScript (2026 fact-check finding) — Phase 1 must equip executor agents with a GDScript 4.x style guide + project patterns reference so generated code stays idiomatic
+- **Executor enablement**: C# is the language LLMs know best — Phase 1 equips executor agents with a project C# style guide + code-first Unity patterns reference (asmdef layout, prefab-from-code, minimal-scene rules) so generated code stays idiomatic and diffs stay small
 - **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
 - **Engine**: Unity 6 LTS (owner decision 2026-07-11) with a CODE-FIRST discipline: minimal scene-file surface, gameplay/sim/netcode in plain C#, prefabs wired in code where practical — keeps the project AI-agent-legible. Unity Personal is free below $200k revenue/funding
 - **Platforms**: Windows + Linux desktop via Steam

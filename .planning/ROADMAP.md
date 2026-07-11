@@ -2,7 +2,7 @@
 
 ## Overview
 
-Milestone 1 delivers the basic game — a fully playable solo skirmish against an AI commander and a crisp 1v1 PvP match — built **feel-first and network-last** on a server-authoritative simulation that treats single-player as the one-peer case from day zero. The journey: lock the architecture seams and CI backbone (P1), then spend one disposable spike answering the engine's only verdict-flipping unknown — can Godot hold hundreds of authoritative units plus netcode at 60fps on an RTX-3050 (P2; Unity 6 + Fishnet is the documented fallback). With the engine proven, nail the non-negotiable hovertank feel and cockpit HUD (P3), combat/eject/hijack (P4), the terrain-as-strategy climb-and-masking system with the four-class ladder (P5), the pool-control economy (P6), the structures that hold ground (P7), and the army-command layer of quick-menus, squad AI and barks (P8, authored for 5v5 reuse). The headline differentiator — the fog-of-war intel war with recon drones, jammers, and the uplink-gated satellite commander view — lands as a **system** (P9) that maps (P10) and the AI commander are authored around. Solo Instant Action vs the AI commander ships first as the population-zero retention floor (P11; the AI doubling as the future 5v5 backfill bot), and only then does authority flip to the server for 1v1 PvP over Steam relay (P12) — safe as a late bolt-on precisely because the seams held from P1. Every phase ships a playable build, green automated tests, and a feel-gate checklist signed by the owner on reference-class hardware.
+Milestone 1 delivers the basic game — a fully playable solo skirmish against an AI commander and a crisp 1v1 PvP match — built **feel-first and network-last** on a server-authoritative simulation that treats single-player as the one-peer case from day zero. The journey: lock the architecture seams and CI backbone (P1), then spend one disposable spike answering the engine's only verdict-flipping unknown — can Unity hold hundreds of authoritative units plus netcode at 60fps on an RTX-3050 (P2; Unity 6 + Fishnet is the documented fallback). With the engine proven, nail the non-negotiable hovertank feel and cockpit HUD (P3), combat/eject/hijack (P4), the terrain-as-strategy climb-and-masking system with the four-class ladder (P5), the pool-control economy (P6), the structures that hold ground (P7), and the army-command layer of quick-menus, squad AI and barks (P8, authored for 5v5 reuse). The headline differentiator — the fog-of-war intel war with recon drones, jammers, and the uplink-gated satellite commander view — lands as a **system** (P9) that maps (P10) and the AI commander are authored around. Solo Instant Action vs the AI commander ships first as the population-zero retention floor (P11; the AI doubling as the future 5v5 backfill bot), and only then does authority flip to the server for 1v1 PvP over Steam relay (P12) — safe as a late bolt-on precisely because the seams held from P1. Every phase ships a playable build, green automated tests, and a feel-gate checklist signed by the owner on reference-class hardware.
 
 ## Phases
 
@@ -12,8 +12,8 @@ Milestone 1 delivers the basic game — a fully playable solo skirmish against a
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation — Architecture Seams, Engine Pin & CI Backbone** - Server-authoritative sim/command/authority seams, fixed-tick core, gdUnit4 + headless CI, and the AI-executor safety net
-- [ ] **Phase 2: Units-at-Scale & Net-Sync Spike** - Throwaway verdict gate: can Godot 4.7 hold the 4-economy worst case at 60fps on an RTX-3050 — or do we pivot to Unity 6 + Fishnet
+- [ ] **Phase 1: Foundation — Architecture Seams, Engine Pin & CI Backbone** - Server-authoritative sim/command/authority seams, fixed-tick core, Unity Test Framework + headless CI, and the AI-executor safety net
+- [ ] **Phase 2: Units-at-Scale & Net-Sync Spike** - Throwaway verdict gate: can Unity 6 LTS hold the 4-economy worst case at 60fps on an RTX-3050 — or do we pivot to Unity 6 + Fishnet
 - [ ] **Phase 3: Hovertank Feel & Cockpit HUD** - One drivable hovertank with faithful, framerate-independent BZ98 float and a phosphor cockpit HUD
 - [ ] **Phase 4: Combat, Eject & Hijack** - Weapon personalities, hull damage + scrap wrecks, guided munitions, and the signature snipe-a-pilot-and-steal-his-tank moment
 - [ ] **Phase 5: Terrain-as-Strategy & the Class Ladder** - Per-class climb limits and terrain sight/fire masking turn the four-class ladder into a routing-and-role decision
@@ -35,20 +35,20 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Success Criteria** (what must be TRUE):
   1. A headless `SimWorld` runs a scripted command stream end-to-end under `godot --headless` at a fixed tick, and a seeded golden-replay test reproduces byte-identical state — proving determinism of the sim substrate.
   2. The `sim/` / `commands/` / `net/` / `view/` folder seams exist with an `authority` field on every entity (defaults to "local"; single-player runs as a 1-peer server and the `net/` layer is inert), guarded by a test that no `sim/` code references `view/` or `net/`.
-  3. GitHub Actions CI runs import → test (gdUnit4) → export and blocks merge on red; a headless "every scene loads" gate fails the build if any `.tscn`/`.tres` is corrupt or unopenable.
-  4. Godot 4.7.x is pinned (`.godot-version` + submodule-pinned Netfox / GodotSteam / gdUnit4 / Sentry), and a GDScript style-guide/patterns file plus the spec-first / mutation-checked test posture are committed as the definition-of-done for executor agents.
+  3. GitHub Actions CI runs import → test (Unity Test Framework) → export and blocks merge on red; a headless "every scene loads" gate fails the build if any `.tscn`/`.tres` is corrupt or unopenable.
+  4. Unity 6 LTS.x is pinned (`.godot-version` + submodule-pinned FishNet / Steamworks C# binding / Unity Test Framework / Sentry), and a C# style-guide/patterns file plus the spec-first / mutation-checked test posture are committed as the definition-of-done for executor agents.
   5. GATE: owner signs the architecture/CI checklist — the seams, the green pipeline, and the executor guide are reviewed and accepted before gameplay work begins.
 **Plans**: TBD
 
 ### Phase 2: Units-at-Scale & Net-Sync Spike
-**Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Godot 4.7 hold hundreds of authoritative units plus netcode at 60fps on RTX-3050-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
+**Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Unity 6 LTS hold hundreds of authoritative units plus netcode at 60fps on RTX-3050-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
 **Mode:** mvp
 **Depends on**: Phase 1 (fixed-tick sim + CI)
 **Requirements**: None (throwaway de-risking spike — produces a go/no-go verdict, not a shippable feature)
 **Success Criteria** (what must be TRUE):
-  1. A disposable prototype renders a `MultiMesh` unit swarm sized to the **4-economy worst case** (future classic 3-4 commander mode with per-commander caps — not just 5v5's two economies) under Netfox prediction + Steam-relay transport, with an automated perf-budget test reporting frame time.
+  1. A disposable prototype renders a `MultiMesh` unit swarm sized to the **4-economy worst case** (future classic 3-4 commander mode with per-commander caps — not just 5v5's two economies) under FishNet prediction + Steam-relay transport, with an automated perf-budget test reporting frame time.
   2. The spike produces a clear, recorded PASS/FAIL verdict measured on a **RTX-3050-class target, never the dev 5090**.
-  3. VERDICT-FLIP CLAUSE is exercised: on PASS, Godot 4.7 is locked for Milestone 1; on FAIL of the perf bar on RTX-3050-class targets, the roadmap pivots to **Unity 6 + Fishnet** — a real go/no-go decision made now, while it is cheap.
+  3. VERDICT-FLIP CLAUSE is exercised: on PASS, Unity 6 LTS is locked for Milestone 1; on FAIL of the perf bar on RTX-3050-class targets, the roadmap pivots to **Unity 6 + Fishnet** — a real go/no-go decision made now, while it is cheap.
   4. GATE: owner signs the verdict; the prototype is archived as throwaway and is not carried into the gameplay codebase.
 **Plans**: TBD
 
@@ -176,7 +176,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Requirements**: MP-01, MP-02, MP-03, MP-04, MP-05
 **Success Criteria** (what must be TRUE):
   1. Two players can host and join a 1v1 over the internet via Steam relay — no port forwarding, no monthly servers (MP-01).
-  2. The player's own tank stays crisp at real-world latency via server-authoritative simulation with Netfox client prediction + reconciliation; other entities interpolate, and interest-managed sync doubles as fog-of-war and the primary anti-cheat surface (MP-02).
+  2. The player's own tank stays crisp at real-world latency via server-authoritative simulation with FishNet client prediction + reconciliation; other entities interpolate, and interest-managed sync doubles as fog-of-war and the primary anti-cheat surface (MP-02).
   3. The full strategy loop works in PvP — both players build, command, scout/jam, and fight to recycler destruction (MP-03).
   4. Match flow runs lobby → countdown → win/lose → rematch, with clean disconnect handling (forfeit + notification, no zombie matches) (MP-04, MP-05).
   5. FEEL GATE: owner signs the netcode checklist — own-tank feel survives real latency unchanged from single-player, and a full 1v1 completes cleanly end-to-end.
