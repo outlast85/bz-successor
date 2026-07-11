@@ -83,13 +83,24 @@ namespace BZ.Sim.Tests
             // seed changes the RNG stream states SimWorld folds into its hash, so the
             // replay's finalHash must diverge from the committed golden.
             ReplayLoader.GoldenHashes golden = ReplayLoader.LoadGolden();
+            List<ReplayLoader.ScheduledCommand> schedule = ReplayLoader.LoadCommands();
 
-            ReplayLoader.ReplayResult result = ReplayLoader.RunReplay(
-                golden.Seed + 1UL, ReplayLoader.LoadCommands(), golden.FinalTick, golden.Checkpoints.Keys);
+            ReplayLoader.ReplayResult otherSeed = ReplayLoader.RunReplay(
+                golden.Seed + 1UL, schedule, golden.FinalTick, golden.Checkpoints.Keys);
 
-            Assert.That(result.FinalHash, Is.Not.EqualTo(golden.FinalHash),
+            Assert.That(otherSeed.FinalHash, Is.Not.EqualTo(golden.FinalHash),
                 "SC-1d/T-06-01: a different seed MUST produce a different finalHash — otherwise the golden " +
                 "does not discriminate and the determinism proof is theater");
+
+            // Sabotage S-E exposed an under-assertion: comparing only against the
+            // committed constant stays green even when the hash stops depending on the
+            // seed at all (e.g. RNG stream states no longer folded). Also demand
+            // in-process discrimination: same stream, two seeds, two different hashes.
+            ReplayLoader.ReplayResult goldenSeed = ReplayLoader.RunReplay(
+                golden.Seed, schedule, golden.FinalTick, golden.Checkpoints.Keys);
+            Assert.That(otherSeed.FinalHash, Is.Not.EqualTo(goldenSeed.FinalHash),
+                "T-06-01: the seed must genuinely influence hashed state (RNG stream states are folded) — " +
+                "identical hashes across seeds mean the golden cannot discriminate seeds");
         }
     }
 }
