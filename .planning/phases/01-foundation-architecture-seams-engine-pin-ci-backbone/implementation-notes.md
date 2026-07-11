@@ -40,3 +40,44 @@
 - Cannot run `unityhub --headless install --version <patch> --changeset <changeset> --module linux-il2cpp --module windows-mono --childModules` because Unity Hub is not installed (Task 2 blocked). The install-time re-probe (Pitfall 7: endoflife.date `latest`, Docker Hub tag existence, game-ci action `tag_name`s) and the resulting patch/changeset pins are therefore also deferred until Task 2 completes.
 
 **Resume path for the owner (one-time, ~2 min + download time):** run the documented apt sequence with the sudo password, then re-run this plan (Tasks 2-3). Exact commands are in 01-01-SUMMARY.md → "Owner Action Required".
+
+## 2026-07-11 — Plan 01-01 CONTINUATION (executor — Tasks 2 & 3 unblocked)
+
+**Context:** the sudo human-action gate from the first run was cleared. The owner supplied the sudo password and the orchestrator ran the privileged apt install of Unity Hub on 2026-07-11 ~23:30 local. This continuation run had NO sudo available to the agent; it closed Task 2's acceptance and executed Task 3 (the editor install is per-user and needed no root).
+
+**Task 2 — Unity Hub apt install: COMPLETE (verified)**
+- `command -v unityhub` → `/usr/bin/unityhub`; `unityhub --headless help` exits 0 (HUB_OK). Both acceptance checks pass.
+- Installed Hub version (dpkg): **3.19.5**. NOTE for the Pitfall-9 tripwire: 3.19.5 is *past* the 3.18.0 point where Unity deprecated the Hub CLI `--headless install` in favour of the new "Unity CLI" — but the command is still present (listed in `--headless help`) and worked for Task 3 on this version. When it eventually disappears, the successor is `unity-cli` (no project change; see plan "Decisions Most Likely to Change").
+- Keyring present: `/usr/share/keyrings/Unity_Technologies_ApS.gpg` (2265 bytes, root).
+- **DEVIATION (documented, KEPT — not "fixed"):** the plan's Task-2 acceptance says the apt source must be `/etc/apt/sources.list.d/unityhub.list`. Reality: the `unityhub` .deb's postinst installs its OWN package-managed source in **deb822 format** at `/etc/apt/sources.list.d/unityhub.sources` (147 bytes, root) and does NOT create the classic one-line `.list`. Verified contents:
+  ```
+  Types: deb
+  URIs: https://hub.unity3d.com/linux/repos/deb
+  Suites: stable
+  Components: main
+  Signed-By: /usr/share/keyrings/Unity_Technologies_ApS.gpg
+  ```
+  This is functionally identical to the planned `deb [signed-by=...] https://hub.unity3d.com/linux/repos/deb stable main` line (same URI, suite, component, same signing key) — just the modern deb822 form the package ships. It is package-managed (owned by the `unityhub` package), so hand-recreating the `.list` would create a duplicate-source apt warning and drift from the package. **Kept the `.sources` file; did not recreate `.list`.** The acceptance's *intent* ("apt source exists and references hub.unity3d.com, signed by the Unity key") is fully satisfied.
+
+**Task 3 — re-probe 6.3 LTS patch + install editor & build modules: COMPLETE (verified)**
+- Pitfall-7 re-probe (run at continuation time, 2026-07-11):
+  1. endoflife.date `api/unity.json` → cycle **6000.3**: `latest = 6000.3.19f1`, `lts = true`, `eol = 2027-12-04`, cycle releaseDate 2025-12-04. Confirms LTS + support window; no change vs planning-time.
+  2. Authoritative changeset via Unity Release API (`services.api.unity.com/unity/editor/release/v1/releases?version=6000.3.19f1`): **changeset `7689f4515d75`**, stream LTS, patch releaseDate 2026-07-01. Matches the plan's Standard-Stack changeset exactly. (The Hub's own `editors --releases` list surfaces `6000.3.19f1` but does not expose the changeset, hence the Unity API cross-check.)
+  3. game-ci Docker Hub images (`unityci/editor`) for the chosen patch — all three required tags return **HTTP 200**:
+     - `ubuntu-6000.3.19f1-base-3.2.2` → 200
+     - `ubuntu-6000.3.19f1-linux-il2cpp-3.2.2` → 200
+     - `ubuntu-6000.3.19f1-windows-mono-3.2.2` → 200
+     (image version 3.2.2 is the newest published; `-3` and `-3.2` rolling tags also exist — no image-version drift from the plan's `3.2.2`.)
+  4. game-ci action `tag_name`s (informational — pins land in the CI plan, NOT here): `unity-test-runner` = **v4.3.1**, `unity-builder` = **v5.0.0**. ⚠ DRIFT for the CI-plan author: RESEARCH/STACK reference `unity-test-runner@v4.2.0+` and `unity-builder@v4`; builder is now a **major v5**. The CI plan MUST re-verify action inputs against v5 (a major bump can change inputs) before pinning.
+- **PIN DECISION: `6000.3.19f1` / changeset `7689f4515d75`.** This is the newest 6000.3.x that endoflife lists AND has all three game-ci docker images — it satisfies both probes. Zero drift from the planning-time pin (RESEARCH already superseded STACK.md's `6000.3.17f1` with `.19`; this run confirms `.19` is still current). **STACK.md still says `6000.3.17f1` in several rows — left UNEDITED per the task (STACK-drift is a later-maintenance item; RESEARCH is the live authority).** The `ProjectVersion.txt` pin (`m_EditorVersion: 6000.3.19f1`) belongs to plan 01-04, not this plan.
+- Install command (per-user, no root): `unityhub --headless install --version 6000.3.19f1 --changeset 7689f4515d75 --module linux-il2cpp --module windows-mono --childModules`. Hub install-path was already `/home/outlast/Unity/Hub/Editor` (user-writable) — no `install-path -s` needed. Ran ~7 min (20:36:38Z→20:43:45Z), exit 0, "All Tasks Completed Successfully."
+- Verification on disk:
+  - `unityhub --headless editors --installed` → `6000.3.19f1 installed at /home/outlast/Unity/Hub/Editor/6000.3.19f1/Editor/Unity` (EDITOR_OK).
+  - Editor binary `…/6000.3.19f1/Editor/Unity` = executable ELF x86-64, ~100 MB, mode `-rwxr-xr-x`.
+  - `modules.json`: `linux-il2cpp` selected=true, `windows-mono` selected=true (`linux-server` / `windows-il2cpp` NOT selected, as intended).
+  - Playback engines on disk: `LinuxStandaloneSupport/` (with `Variations/…il2cpp` + `Bee/Unity.IL2CPP.Bee.BuildLogic.Linux.dll` — IL2CPP toolchain present) and `WindowsStandaloneSupport/` (Windows Mono).
+  - Total editor install footprint: **9.3 GB** (176 GB free on `/home` beforehand — ample).
+
+**Requirements marking:** plan frontmatter `requirements: [SC-4a, WS-2]` are *phase success criteria* (ROADMAP / VALIDATION), not REQUIREMENTS.md feature IDs (TANK-/CBT-/ECON-/…) — same reasoning the 01-02 entry recorded. This run *enables* both (SC-4a's engine-pin value is now determined + logged; WS-2's CI image is confirmed to exist) but neither is *completed* here: SC-4a's actual `ProjectVersion.txt` pin lands in plan 01-04, and WS-2's CI wiring lands in the CI plan. Nothing to `requirements mark-complete`. STATE.md / ROADMAP.md left to the orchestrator per the continuation directive.
+
+**Deviations summary for this continuation:** ONE documented deviation (Task 2: package-managed `unityhub.sources` deb822 file instead of the planned `.list` — kept, functionally equivalent). Task 3 executed exactly as planned; the re-probe confirmed the planning-time pin with zero drift. The game-ci action version drift (builder v5) is flagged above for the downstream CI plan — it is not a deviation of *this* plan.
