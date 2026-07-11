@@ -43,7 +43,7 @@ Full log in PROJECT.md Key Decisions table. Recent decisions affecting current w
 
 - [Milestone 1]: Basic game = skirmish vs AI + 1v1 PvP; 5v5 flagship, mini-campaign, and F2P/skins are later milestones (not in this roadmap).
 - [Phase 1]: Server-authoritative sim from day 0 — single-player is the one-peer case; three seams (sim/view separation, input→command indirection, authority as a first-class field).
-- [Phase 2]: Godot 4.7 is the recommended engine but PENDING the units-at-scale verdict; FAIL of the perf bar on GTX-1060-class → pivot to Unity 6 + Fishnet.
+- [Phase 2]: Godot 4.7 is the recommended engine but PENDING the units-at-scale verdict; FAIL of the perf bar on RTX-3050-class → pivot to Unity 6 + Fishnet.
 - [Phase 6]: Hybrid economy with pool control as the core match loop (pools/extractors = income skeleton; wreck salvage = combat dividend).
 - [Phase 11]: The skirmish AI commander is architected to double as the Milestone-2 5v5 backfill bot (uniform command source).
 
@@ -53,8 +53,8 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 2] Godot-at-scale (10 players × hundreds of units at 60fps on GTX-1060) is unproven — the spike is a real go/no-go, not a formality. FAIL pivots the whole stack to Unity 6 + Fishnet.
-- [Phase 3+] Feel gates MUST be signed on GTX-1060-class hardware, never the dev 5090 — framerate-coupled feel is a documented, subtle killer.
+- [Phase 2] Godot-at-scale (10 players × hundreds of units at 60fps on RTX-3050) is unproven — the spike is a real go/no-go, not a formality. FAIL pivots the whole stack to Unity 6 + Fishnet.
+- [Phase 3+] Feel gates MUST be signed on RTX-3050-class hardware, never the dev 5090 — framerate-coupled feel is a documented, subtle killer.
 - [Cross-cutting] AI-codegen "test theater" + Godot `.tscn`/`.tres` scene corruption — mitigated by Phase 1's spec-first/mutation posture + headless scene-load CI gate; green tests never substitute for the human feel gate.
 
 ## Deferred Items
