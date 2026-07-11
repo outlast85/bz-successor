@@ -213,7 +213,7 @@ function pool(x,y,r){
 pool(312,168,15); pool(588,168,15);          // blue home
 pool(588,1052,15); pool(312,1052,15);        // red home
 pool(735,455,13); pool(735,765,13);          // side-path pools (equal distance from each base)
-pool(398,502,17); pool(502,718,17); // basin (2)
+pool(340,500,17); pool(560,720,17); // basin (2) — exact mirror twins, both on the floor
 
 // base plates
 function plate(cx,cy,fill,stroke,txt,txtc,sub,subc){
@@ -258,7 +258,7 @@ function badge(x,y,n){
   ctx.fillStyle='#1a130b'; ctx.font='800 15px system-ui'; ctx.textAlign='center';
   ctx.fillText(String(n),x,y+5);
 }
-badge(572,112,1); badge(486,420,2); badge(795,610,3); badge(556,764,4); badge(500,552,5); badge(352,446,6);
+badge(572,112,1); badge(486,420,2); badge(795,610,3); badge(575,735,4); badge(500,552,5); badge(352,446,6);
 
 ctx.restore();
 } catch(e){ document.getElementById('err').textContent='RENDER ERROR: '+e.message; }
