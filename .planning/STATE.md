@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: paused — owner-action checkpoint (sudo install)
-stopped_at: Wave 1 merged; 01-02 complete, 01-01 partial (tasks 2-3 blocked on owner sudo for Unity Hub)
-last_updated: "2026-07-11T17:35:00.000Z"
-last_activity: 2026-07-11 -- Phase 01 wave 1 merged; stopped at 01-01 human-action checkpoint
+status: executing
+stopped_at: Wave 1 COMPLETE (01-01 + 01-02); wave 2 next — 01-03 owner-gated (Unity license/.ulf, GitHub repo, CI secrets)
+last_updated: "2026-07-11T21:00:00.000Z"
+last_activity: 2026-07-11 -- Wave 1 complete; Unity toolchain installed (Hub 3.19.5, editor 6000.3.19f1 + linux-il2cpp + windows-mono)
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 1
-  percent: 12
+  completed_plans: 2
+  percent: 25
 ---
 
 # Project State
@@ -25,17 +25,14 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING (paused at checkpoint)
-Plan: 01-02 complete (1 of 8); 01-01 PARTIAL — task 1 of 3 done, tasks 2-3 blocked on owner sudo
-Status: Waiting on owner action — Unity Hub apt install needs sudo password (see 01-01-SUMMARY.md "Owner Action Required")
-Last activity: 2026-07-11 -- Wave 1 merged to master (45e9212); worktrees cleaned
+Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
+Plan: Wave 1 complete — 01-01 ✓ (3/3 tasks, sudo gate resolved by owner) + 01-02 ✓. Next: wave 2 = 01-03 (owner-gated).
+Status: Unity toolchain fully installed — Hub 3.19.5, editor 6000.3.19f1 + linux-il2cpp + windows-mono at ~/Unity/Hub/Editor/6000.3.19f1/ (9.3 GB, pin re-probed with zero drift)
+Last activity: 2026-07-11 -- 01-01 continuation complete (5fe193d, 08ddfb5)
 
-Progress: [█░░░░░░░░░] 12%
+Progress: [██░░░░░░░░] 25%
 
-**RESUME PROTOCOL (next session):**
-1. Owner runs the sudo apt sequence from `01-01-SUMMARY.md` → "Owner Action Required" (installs Unity Hub), or confirms it's done.
-2. Spawn a CONTINUATION executor for plan 01-01 tasks 2-3 ONLY (Hub install verify + pinned editor `6000.3.x` + linux-il2cpp/windows-mono modules). Do NOT re-run task 1 (committed in `3fae6e3`). 01-01-SUMMARY.md must be updated from PARTIAL when done.
-3. NOTE: `has_summary` is true for 01-01 even though it is PARTIAL — a bare `/gsd:execute-phase 1` would wrongly skip it. Run the continuation FIRST, then `/gsd:execute-phase 1` for waves 2+ (01-03 owner-gated next).
+**Downstream flag for 01-08 (CI plan):** game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`). Details in implementation-notes.md.
 
 ## Performance Metrics
 
@@ -90,6 +87,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-11 (Phase 01 execution, wave 1)
-Stopped at: 01-01 human-action checkpoint — Unity Hub install needs owner sudo. Wave 1 merged to master (01-02 ✓ complete, 01-01 task 1 ✓). Deliberate stop point per owner.
-Resume file: See "RESUME PROTOCOL" in Current Position above; owner commands in 01-01-SUMMARY.md → "Owner Action Required"
+Last session: 2026-07-11 (Phase 01 execution, waves 1-2)
+Stopped at: Wave 1 complete; 01-03 (owner-gated: Unity ID/.ulf license, GitHub repo, CI secrets, merge-gate decision) is the active plan
+Resume file: None — STATE frontmatter + ROADMAP are current; 01-03 checkpoint details come from its executor return
