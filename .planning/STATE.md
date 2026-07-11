@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Waves 1-6 COMPLETE (01-01..01-07); wave 7 = 01-08 CI pipeline (owner-gated finale)
-last_updated: "2026-07-12T00:00:00.000Z"
-last_activity: 2026-07-12 -- 01-07 complete (walking skeleton boots, PlayMode green, local Linux+Windows exports verified); dispatching 01-08
+stopped_at: OWNER CALLED IT A NIGHT 2026-07-12 ~02:40 — 01-08 executor left running (push → CI green → sabotage proof); see RESUME PROTOCOL below
+last_updated: "2026-07-12T00:40:00.000Z"
+last_activity: 2026-07-12 -- workflow scope granted, 01-08 agent resumed and driving CI; magenta-floor gap logged for fix
 progress:
   total_phases: 12
   completed_phases: 0
@@ -25,12 +25,19 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING
-Plan: Waves 1-6 complete — 01-01..01-07 ✓. Walking skeleton LIVE: Boot.unity (one GameObject) → Bootstrap constructs SimWorld/CommandBus (seed from Assets/Config/sim-config.json) → SimDriver owned accumulator (the ONLY wall-clock read, grep-proven) → IMGUI tick+hash overlay. PlayMode boot test + every-scene-loads smoke test green (corruption-sabotage-proven). BuildScript exports verified: Builds/Linux/bz-successor (~92MB) + Builds/Windows/bz-successor.exe (~95.5MB Mono). Suite: 47 tests (46 pass + 1 by-design skip). Wave 7 = 01-08 (CI) executing.
-Status: Landmines added: standalone player doesn't bundle loose Assets/Config JSON (Bootstrap mirrors defaults — future config phase must bundle properly); truncated .unity opens as EMPTY-VALID (smoke test catches malformed YAML only, NOT truncation).
-Last activity: 2026-07-12 -- 01-07 complete; 01-08 dispatched
+Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING (overnight stop, 7/8 plans done)
+Plan: 01-08 IN FLIGHT — ci.yml + BuildScript fix committed locally (8a840e3, 5990887, a708b52); gh workflow scope granted by owner; executor resumed to push + drive CI to green + sabotage-proof the gate + return the owner artifact checkpoint.
+Status: Suite 47 tests (46 pass + 1 by-design skip). Local Linux/Windows builds verified. Owner ran the Linux player — sim overlay LIVE (tick+hash), one visual gap found (magenta floor, see below).
+Last activity: 2026-07-12 ~02:40 -- owner to bed; 01-08 agent grinding CI in background
 
 Progress: [████████░░] 87%
+
+**RESUME PROTOCOL (next session — do these in order):**
+1. `gh run list -R outlast85/bz-successor` — CI truth lives server-side. Determine: did the push happen? first run green? sabotage red + revert green? Check `git log origin/master` vs local too (docs commits may be local-only).
+2. If the 01-08 agent died mid-drive: read its implementation-notes entry + run states, then continue 01-08 from facts on the ground (do NOT re-author ci.yml; do NOT re-run the sabotage if run history already proves red→green).
+3. 🐛 Fix the MAGENTA FLOOR gap before phase close: committed grey .mat (URP/Lit) serialized into GreyboxFloor — replaces the runtime shader lookup that gets stripped in player builds. Rebuild Linux, launch, SCREENSHOT to confirm grey (editor tests cannot verify this). Log in implementation-notes.
+4. Owner steps still pending: (a) download + run the CI Linux artifact (pink floor + live tick counter = PASS; fix from step 3 may land first, then it's grey); (b) UNITY_PASSWORD verify — incognito email+password login at id.unity.com, reset + `gh secret set UNITY_PASSWORD -R outlast85/bz-successor` if Google-SSO-only.
+5. Then: 01-08 SUMMARY → phase verification (gsd-verifier, sonnet) → PROCESS.md close ritual (HTML report + owner quiz ≥80% + teach-back; no feel gate this phase).
 
 **Downstream flags for 01-08 (CI plan):**
 1. game-ci `unity-builder` drifted to v5.0.0 (major bump vs the plan's pinned v4.8.1) — re-verify inputs before pinning. Docker tags for 6000.3.19f1 confirmed live (`ubuntu-6000.3.19f1-{base,linux-il2cpp,windows-mono}-3.2.2`).
@@ -89,6 +96,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-07-11 (Phase 01 execution, waves 1-2)
-Stopped at: Wave 1 complete; 01-03 (owner-gated: Unity ID/.ulf license, GitHub repo, CI secrets, merge-gate decision) is the active plan
-Resume file: None — STATE frontmatter + ROADMAP are current; 01-03 checkpoint details come from its executor return
+Last session: 2026-07-11 → 2026-07-12 ~02:40 (Phase 01 execution, waves 1-7 — the whole phase in one night)
+Stopped at: 01-08 mid-flight (CI push + green + sabotage proof running unattended); owner artifact step + magenta-floor fix + UNITY_PASSWORD verify + phase close remain
+Resume file: RESUME PROTOCOL in Current Position above is authoritative; cross-checked by CLAUDE.md status block + memory
