@@ -33,8 +33,9 @@ Last activity: 2026-07-12 ~02:40 -- owner to bed; 01-08 agent grinding CI in bac
 Progress: [████████░░] 87%
 
 **RESUME PROTOCOL (next session — do these in order):**
-1. `gh run list -R outlast85/bz-successor` — CI truth lives server-side. Determine: did the push happen? first run green? sabotage red + revert green? Check `git log origin/master` vs local too (docs commits may be local-only).
-2. If the 01-08 agent died mid-drive: read its implementation-notes entry + run states, then continue 01-08 from facts on the ground (do NOT re-author ci.yml; do NOT re-run the sabotage if run history already proves red→green).
+0. KNOWN END-OF-NIGHT STATE (verified 02:45 before shutdown): agent's 3 commits ARE pushed (origin/master included a708b52); **first CI run 29172278495 FAILED after 10m21s** — cause NOT yet diagnosed (agent was stopped for shutdown before analyzing). START HERE: `gh run view 29172278495 -R outlast85/bz-successor --log-failed`. Prime suspects in order: license activation (⚠ UNITY_PASSWORD unverified / Google-SSO — see flag below), missing activation inputs for unity-test-runner@v4.3.1, cache/path issues. ci.yml paths-ignore confirmed: ['.planning/**','docs/**','*.md'] — docs pushes don't burn CI minutes.
+1. `gh run list -R outlast85/bz-successor` — full run history since; CI truth lives server-side.
+2. Continue 01-08 from facts on the ground (do NOT re-author ci.yml; do NOT re-run the sabotage if run history already proves red→green; sabotage proof comes only AFTER a real green).
 3. 🐛 Fix the MAGENTA FLOOR gap before phase close: committed grey .mat (URP/Lit) serialized into GreyboxFloor — replaces the runtime shader lookup that gets stripped in player builds. Rebuild Linux, launch, SCREENSHOT to confirm grey (editor tests cannot verify this). Log in implementation-notes.
 4. Owner steps still pending: (a) download + run the CI Linux artifact (pink floor + live tick counter = PASS; fix from step 3 may land first, then it's grey); (b) UNITY_PASSWORD verify — incognito email+password login at id.unity.com, reset + `gh secret set UNITY_PASSWORD -R outlast85/bz-successor` if Google-SSO-only.
 5. Then: 01-08 SUMMARY → phase verification (gsd-verifier, sonnet) → PROCESS.md close ritual (HTML report + owner quiz ≥80% + teach-back; no feel gate this phase).
