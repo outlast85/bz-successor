@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.Text.RegularExpressions;
 using BZ.Commands;
 using UnityEngine;
 
@@ -80,13 +83,13 @@ namespace BZ.Sim.Tests
         /// <summary>Read + parse the committed command stream.</summary>
         public static List<ScheduledCommand> LoadCommands()
         {
-            return ParseCommandsJsonl(string.Empty); // stub — not implemented yet (TDD RED)
+            return ParseCommandsJsonl(File.ReadAllText(Path.Combine(GoldensDirectory, CommandsFileName)));
         }
 
         /// <summary>Read + parse the committed golden hashes.</summary>
         public static GoldenHashes LoadGolden()
         {
-            return ParseGoldenJson(string.Empty); // stub — not implemented yet (TDD RED)
+            return ParseGoldenJson(File.ReadAllText(Path.Combine(GoldensDirectory, HashesFileName)));
         }
 
         /// <summary>
@@ -98,16 +101,66 @@ namespace BZ.Sim.Tests
         /// </summary>
         public static List<ScheduledCommand> ParseCommandsJsonl(string jsonlText)
         {
-            return new List<ScheduledCommand>(); // stub — not implemented yet (TDD RED)
+            var schedule = new List<ScheduledCommand>();
+            string[] lines = jsonlText.Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (line.Length == 0)
+                {
+                    continue;
+                }
+
+                CommandLineDto dto = JsonUtility.FromJson<CommandLineDto>(line);
+                ICommand command;
+                switch (dto.type)
+                {
+                    case "SpawnCmd":
+                        command = new SpawnCmd(dto.actor);
+                        break;
+                    case "MoveCmd":
+                        command = new MoveCmd(dto.actor, dto.args.target, dto.args.dx, dto.args.dz);
+                        break;
+                    default:
+                        throw new InvalidOperationException(
+                            $"unknown command type '{dto.type}' on line {i + 1} — the golden stream is corrupt or the loader is out of date");
+                }
+
+                schedule.Add(new ScheduledCommand(dto.tick, command));
+            }
+
+            return schedule;
         }
 
         /// <summary>
         /// Parse the golden hashes JSON:
         /// {"schema":1,"seed":…,"finalTick":…,"finalHash":"0x…","checkpoints":{"100":"0x…",…}}.
+        /// Hand-rolled field extraction because JsonUtility cannot deserialize the
+        /// checkpoints dictionary (string-keyed object) and must not be trusted with
+        /// ulong precision. Every required field missing = FormatException, loudly.
         /// </summary>
         public static GoldenHashes ParseGoldenJson(string json)
         {
-            return new GoldenHashes(0, 0UL, 0L, 0UL, new SortedDictionary<long, ulong>()); // stub (TDD RED)
+            int schema = (int)MatchInteger(json, "schema");
+            ulong seed = ulong.Parse(MatchRaw(json, "\"seed\"\\s*:\\s*(\\d+)", "seed"), CultureInfo.InvariantCulture);
+            long finalTick = MatchInteger(json, "finalTick");
+            ulong finalHash = ParseHex(MatchRaw(json, "\"finalHash\"\\s*:\\s*\"0x([0-9a-fA-F]{1,16})\"", "finalHash"));
+
+            Match block = Regex.Match(json, "\"checkpoints\"\\s*:\\s*\\{(.*?)\\}", RegexOptions.Singleline);
+            if (!block.Success)
+            {
+                throw new FormatException("golden hashes JSON is missing the 'checkpoints' object");
+            }
+
+            var checkpoints = new SortedDictionary<long, ulong>();
+            foreach (Match entry in Regex.Matches(block.Groups[1].Value, "\"(\\d+)\"\\s*:\\s*\"0x([0-9a-fA-F]{1,16})\""))
+            {
+                checkpoints.Add(
+                    long.Parse(entry.Groups[1].Value, CultureInfo.InvariantCulture),
+                    ParseHex(entry.Groups[2].Value));
+            }
+
+            return new GoldenHashes(schema, seed, finalTick, finalHash, checkpoints);
         }
 
         /// <summary>
@@ -120,7 +173,100 @@ namespace BZ.Sim.Tests
         public static ReplayResult RunReplay(ulong seed, IReadOnlyList<ScheduledCommand> schedule,
             long finalTick, IEnumerable<long> checkpointTicks)
         {
-            return new ReplayResult(new Dictionary<long, ulong>(), 0UL); // stub (TDD RED)
+            var byTick = new Dictionary<long, List<ICommand>>();
+            for (int i = 0; i < schedule.Count; i++)
+            {
+                ScheduledCommand scheduled = schedule[i];
+                if (scheduled.Tick < 0 || scheduled.Tick >= finalTick)
+                {
+                    throw new InvalidOperationException(
+                        $"scheduled command at tick {scheduled.Tick} lies outside [0, {finalTick}) — it would never apply; the golden is inconsistent");
+                }
+
+                if (!byTick.TryGetValue(scheduled.Tick, out List<ICommand> bucket))
+                {
+                    bucket = new List<ICommand>();
+                    byTick.Add(scheduled.Tick, bucket);
+                }
+
+                bucket.Add(scheduled.Command);
+            }
+
+            var checkpointSet = new HashSet<long>();
+            foreach (long checkpointTick in checkpointTicks)
+            {
+                if (checkpointTick <= 0 || checkpointTick > finalTick)
+                {
+                    throw new InvalidOperationException(
+                        $"checkpoint tick {checkpointTick} lies outside (0, {finalTick}] — it would never be captured");
+                }
+
+                checkpointSet.Add(checkpointTick);
+            }
+
+            var world = new SimWorld(seed);
+            var bus = new CommandBus();
+            var checkpointHashes = new Dictionary<long, ulong>();
+            for (long t = 0; t < finalTick; t++)
+            {
+                if (byTick.TryGetValue(t, out List<ICommand> commands))
+                {
+                    for (int i = 0; i < commands.Count; i++)
+                    {
+                        bus.Enqueue(commands[i]);
+                    }
+                }
+
+                world.Step(bus.Drain());
+                if (checkpointSet.Contains(world.Tick))
+                {
+                    checkpointHashes[world.Tick] = world.ComputeStateHash();
+                }
+            }
+
+            return new ReplayResult(checkpointHashes, world.ComputeStateHash());
         }
+
+        private static long MatchInteger(string json, string field)
+        {
+            return long.Parse(MatchRaw(json, $"\"{field}\"\\s*:\\s*(-?\\d+)", field), CultureInfo.InvariantCulture);
+        }
+
+        private static string MatchRaw(string json, string pattern, string field)
+        {
+            Match match = Regex.Match(json, pattern);
+            if (!match.Success)
+            {
+                throw new FormatException($"golden hashes JSON is missing or malforms the '{field}' field");
+            }
+
+            return match.Groups[1].Value;
+        }
+
+        private static ulong ParseHex(string hexDigits)
+        {
+            return ulong.Parse(hexDigits, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        }
+
+        // Serialization DTOs for JsonUtility — public lowercase fields mirror the JSON
+        // keys exactly (a deliberate, contained exception to the _camelCase field rule).
+#pragma warning disable 0649 // fields assigned by JsonUtility reflection
+        [Serializable]
+        private sealed class CommandLineDto
+        {
+            public long tick;
+            public string type;
+            public int actor;
+            public MoveArgsDto args;
+        }
+
+        [Serializable]
+        private sealed class MoveArgsDto
+        {
+            public int target;
+            public float dx;
+            public float dz;
+        }
+#pragma warning restore 0649
     }
 }
