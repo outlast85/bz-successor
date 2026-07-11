@@ -125,7 +125,7 @@ Balance rule: no verb may dominate — siege breaks static defense, scouting rev
 - **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
 - **Engine**: Unity 6 LTS (owner decision 2026-07-11) with a CODE-FIRST discipline: minimal scene-file surface, gameplay/sim/netcode in plain C#, prefabs wired in code where practical — keeps the project AI-agent-legible. Unity Personal is free below $200k revenue/funding
 - **Platforms**: Windows + Linux desktop via Steam
-- **Performance bar**: mid-range GPU (GTX 1060-class) at 60fps — the 5090 is NOT the reference machine
+- **Performance bar**: RTX 3050-class GPU at 60fps (owner call 2026-07-11, raised from GTX 1060) — the 5090 is NOT the reference machine
 - **F2P reality**: revenue needs concurrent players; 5v5 needs population. Mitigations: 1v1 + solo are fully playable without matchmaking pressure; bots can fill 5v5 seats; skins ship only after the game is fun
 - **Process**: Every phase ships with automated tests (unit / headless sim / golden replay / net-sim / perf budget) + feel gate. No phase advances on red.
 

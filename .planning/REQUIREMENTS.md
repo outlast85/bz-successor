@@ -54,7 +54,7 @@
 
 - [ ] **WRLD-01**: Two biomes shipping the money vistas: lunar night with Earth over the horizon; red canyons with venting geysers
 - [ ] **WRLD-02**: At least 3 maps playable in both skirmish and 1v1, each designed around pool placement + lane/chokepoint structure (attack routes, flanks, defensible pool sites)
-- [ ] **WRLD-03**: Retro-modern art identity (low-poly silhouettes + modern lighting) at 60fps on GTX-1060-class hardware
+- [ ] **WRLD-03**: Retro-modern art identity (low-poly silhouettes + modern lighting) at 60fps on RTX-3050-class hardware
 - [ ] **WRLD-04**: Terrain is a movement-strategy system: slopes beyond a unit's climb limit BLOCK it — ridgelines, canyon walls, and passes create real chokepoints. Climb limits are per-class (Scout scrambles up what a Titan can't; Siege units are the most route-bound), so class choice = routing choice
 - [ ] **WRLD-05**: Terrain masks fire and sight: ridges block direct weapons and line-of-sight (hull-down positioning works); mortars and Siege artillery arc OVER ridgelines — terrain reading is a core combat skill
 

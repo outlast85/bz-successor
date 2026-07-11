@@ -15,7 +15,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 - **Budget**: No monthly server fleet at launch — listen-server/Steam relay first, dedicated servers only if the game earns them; free-tier infra bias throughout
 - **Engine**: Must be free/open, AI-tooling-friendly, with built-in multiplayer + headless test mode. Godot 4.x is the working recommendation — research phase validates before it's locked
 - **Platforms**: Windows + Linux desktop via Steam
-- **Performance bar**: mid-range GPU (GTX 1060-class) at 60fps — the 5090 is NOT the reference machine
+- **Performance bar**: RTX 3050-class GPU at 60fps (owner call 2026-07-11, raised from GTX 1060) — the 5090 is NOT the reference machine
 - **F2P reality**: revenue needs concurrent players; 5v5 needs population. Mitigations: 1v1 + solo are fully playable without matchmaking pressure; bots can fill 5v5 seats; skins ship only after the game is fun
 - **Process**: Every phase ships with automated tests (unit / headless sim / golden replay / net-sim / perf budget) + feel gate. No phase advances on red.
 <!-- GSD:project-end -->
@@ -43,7 +43,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 - **Philosophical fit:** a solo AI-orchestration workflow wants a fully inspectable, forkable, text-native engine.
 ### What would change the verdict
 - **If AI-agent-driven dev were removed from the constraints** → Unity moves ahead on genre precedent + turnkey netcode.
-- **If the early net-sync spike shows Godot cannot sustain 10 players + hundreds of authoritative units at the GTX 1060 / 60fps bar** even with MultiMesh + C# hot paths → switch the runner-up (Unity 6 + Fishnet) in before deep investment. This is the single verdict-flipping technical risk; test it in an early phase.
+- **If the early net-sync spike shows Godot cannot sustain 10 players + hundreds of authoritative units at the RTX 3050 / 60fps bar** even with MultiMesh + C# hot paths → switch the runner-up (Unity 6 + Fishnet) in before deep investment. This is the single verdict-flipping technical risk; test it in an early phase.
 - **If the project needed AAA-scale environmental fidelity** → Unreal's rendering pulls ahead, but the binary-asset wall still makes it a poor fit for AI-driven dev; you'd accept a human-in-the-loop editor workflow.
 ### Dark horses — surveyed and dismissed (with current 2026 status)
 | Engine | Status 2026 | Why not for this project |
@@ -68,7 +68,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 | **SteamMultiplayerPeer** (Expl0dingBarrel) | latest for Godot 4.x | Bridges Steam Networking Sockets to Godot's high-level `MultiplayerPeer` API | If you want Godot's `MultiplayerSynchronizer`/RPC to ride directly on Steam relay. (GodotSteam also ships its own MultiplayerPeer — pick one, don't stack both.) |
 | **ENetMultiplayerPeer** | Godot 4.7 built-in | UDP transport for LAN/direct-connect + future dedicated servers | LAN/dev testing and the dedicated-server escape hatch if the game earns servers. Use Steam relay as the default online transport. |
 | **noray (self-hosted)** | matches Netfox | Alternative NAT-punch relay if ever going non-Steam | Netfox's public noray is **prototype-only** ("not recommended for shipping"). Ship on Steam SDR; self-host noray only if you add a non-Steam client. |
-| **Godot Terrain3D** (or built-in `HeightMapShape3D` + custom) | latest for 4.7 | Large heightmap terrain for battlefields | For the big open lunar/canyon maps. Validate perf on GTX 1060 early. |
+| **Godot Terrain3D** (or built-in `HeightMapShape3D` + custom) | latest for 4.7 | Large heightmap terrain for battlefields | For the big open lunar/canyon maps. Validate perf on RTX 3050 early. |
 | **NavigationServer3D** | Godot 4.7 built-in | Unit pathfinding | C++-backed; batch queries for hundreds of units; profile against the perf gate. |
 ### Development Tools
 | Tool | Purpose | Notes |
@@ -98,7 +98,7 @@ A spiritual successor to Battlezone 98 — the 1998 hybrid FPS/RTS where you fig
 | **Headless simulation tests** | `godot --headless` running game logic with no renderer | Run a match tick loop server-side, assert on economy/unit/command state. Fast, deterministic at the **logic** level. |
 | **Net-sim tests** | Netfox network-condition simulation (latency/jitter/loss) | Netfox ships this — assert prediction/reconciliation behaves under lag. |
 | **Golden replay / determinism** | Record **command/input streams + game-logic state**, replay at the **logic/command level** — NOT physics-bit-level | ⚠️ **Critical caveat:** Godot physics is not deterministic, so bit-level physics replay will drift. Make it work by: fixed-tick loop (Netfox), **kinematic tank movement** (deterministic integer/float integration you control), and golden-comparing **discrete game state** (positions rounded, economy, unit rosters, command outcomes) rather than raw physics. If hard determinism is ever required, **Godot Rapier** (deterministic) is the documented escape hatch. |
-| **Perf-budget gate** | Headless + on-target profiling against **GTX 1060 @ 60fps** | Automate a "N units + M players" perf smoke test; fail CI if frame budget blown. This enforces the PROJECT.md performance bar per phase. |
+| **Perf-budget gate** | Headless + on-target profiling against **RTX 3050 @ 60fps** | Automate a "N units + M players" perf smoke test; fail CI if frame budget blown. This enforces the PROJECT.md performance bar per phase. |
 | **CI** | GitHub Actions: import → gdUnit4 → headless sim/net-sim → export (barichello/godot-ci) | Free tier. Every phase gate runs green-or-blocked, matching the project's per-stage test discipline. |
 ## Supporting Tools (dimension 4)
 - **Version pinning:** Pin exact Godot `4.7.x` (`.godot-version` + gdenv/asdf-godot); pin addons via git submodules or gd-plug. Deterministic, reproducible, AI/CI-friendly. Upgrade Godot deliberately with an addon-compat re-check.
@@ -224,4 +224,4 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 
 ## Phase Ritual (project law)
 
-Read `.planning/PROCESS.md` before planning or closing any phase. Non-negotiables: blindspot pass before each PLAN.md; PLAN.md leads with "Decisions most likely to change"; executors keep `implementation-notes.md` per phase (deviations logged or verification fails); every phase closes with an HTML report + quiz the owner must pass (≥80% + teach-back) AND the feel gate, judged on GTX-1060-class settings.
+Read `.planning/PROCESS.md` before planning or closing any phase. Non-negotiables: blindspot pass before each PLAN.md; PLAN.md leads with "Decisions most likely to change"; executors keep `implementation-notes.md` per phase (deviations logged or verification fails); every phase closes with an HTML report + quiz the owner must pass (≥80% + teach-back) AND the feel gate, judged on RTX-3050-class settings.

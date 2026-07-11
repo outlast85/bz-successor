@@ -41,14 +41,14 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 ### Phase 2: Units-at-Scale & Net-Sync Spike
-**Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Godot 4.7 hold hundreds of authoritative units plus netcode at 60fps on GTX-1060-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
+**Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Godot 4.7 hold hundreds of authoritative units plus netcode at 60fps on RTX-3050-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
 **Mode:** mvp
 **Depends on**: Phase 1 (fixed-tick sim + CI)
 **Requirements**: None (throwaway de-risking spike — produces a go/no-go verdict, not a shippable feature)
 **Success Criteria** (what must be TRUE):
   1. A disposable prototype renders a `MultiMesh` unit swarm sized to the **4-economy worst case** (future classic 3-4 commander mode with per-commander caps — not just 5v5's two economies) under Netfox prediction + Steam-relay transport, with an automated perf-budget test reporting frame time.
-  2. The spike produces a clear, recorded PASS/FAIL verdict measured on a **GTX-1060-class target, never the dev 5090**.
-  3. VERDICT-FLIP CLAUSE is exercised: on PASS, Godot 4.7 is locked for Milestone 1; on FAIL of the perf bar on GTX-1060-class targets, the roadmap pivots to **Unity 6 + Fishnet** — a real go/no-go decision made now, while it is cheap.
+  2. The spike produces a clear, recorded PASS/FAIL verdict measured on a **RTX-3050-class target, never the dev 5090**.
+  3. VERDICT-FLIP CLAUSE is exercised: on PASS, Godot 4.7 is locked for Milestone 1; on FAIL of the perf bar on RTX-3050-class targets, the roadmap pivots to **Unity 6 + Fishnet** — a real go/no-go decision made now, while it is cheap.
   4. GATE: owner signs the verdict; the prototype is archived as throwaway and is not carried into the gameplay codebase.
 **Plans**: TBD
 
@@ -62,7 +62,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. At speed, cresting a ridge launches the tank into real ballistic airtime with a weighted landing and immediate control recovery — jumping terrain is repeatable skill expression (TANK-02).
   3. The cockpit shows a dashboard frame, phosphor-green HUD (with a colorblind-safe palette), circular radar, rear-view mirror, scrap + pilot counters, labeled targets with range, and a lead-indicator reticle (TANK-05).
   4. A replay test proves the same inputs produce the same trajectory at 30 / 60 / 144 fps (fixed-tick sim; TANK-06).
-  5. FEEL GATE: owner drives the tank on GTX-1060-class hardware and signs the hover-feel checklist ("floaty, delayed, weighted — matches the original") — signed on reference hardware, never the dev machine.
+  5. FEEL GATE: owner drives the tank on RTX-3050-class hardware and signs the hover-feel checklist ("floaty, delayed, weighted — matches the original") — signed on reference hardware, never the dev machine.
 **Plans**: TBD
 **UI hint**: yes
 
@@ -152,7 +152,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Success Criteria** (what must be TRUE):
   1. Two biomes ship their money vistas: lunar night with Earth hanging over the horizon, and red canyons with venting geysers (WRLD-01).
   2. At least three maps are playable in both skirmish and 1v1, each authored around pool placement plus lane/chokepoint structure — attack routes, flanks, and defensible pool sites (WRLD-02).
-  3. The retro-modern art identity (low-poly silhouettes + modern lighting) holds 60fps on GTX-1060-class hardware under full battle load, guarded by the Phase-2 perf-budget CI test (WRLD-03).
+  3. The retro-modern art identity (low-poly silhouettes + modern lighting) holds 60fps on RTX-3050-class hardware under full battle load, guarded by the Phase-2 perf-budget CI test (WRLD-03).
   4. FEEL GATE: owner signs the map/vista checklist — the maps read as boards of places worth owning and paths worth controlling, and the vistas land the retro-modern Cold-War-in-space vibe.
 **Plans**: TBD
 
