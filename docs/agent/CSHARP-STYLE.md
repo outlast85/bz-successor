@@ -61,7 +61,7 @@ No AI executor / model / agent proper name may appear in any shipped or quoted s
 ## 5. Where these rules are enforced
 
 - **Compiler:** `noEngineReferences: true` on `BZ.Sim` / `BZ.Commands` blocks the `UnityEngine.*` rows at build time (CS0246); the CS0012 trap blocks external-package references.
-- **Source-scan test (Plan 06 `ArchitectureTests`):** `SimSource_HasNoBannedBclTokens` scans `Assets/Scripts/Sim` for the plain-BCL tokens the compiler cannot see. Keep this doc's table and that test's `banned[]` array identical — they are two copies of one contract.
+- **Source-scan test (Plan 06 `ArchitectureTests`):** `SimSource_HasNoBannedBclTokens` scans `Assets/Scripts/Sim` **and `Assets/Scripts/Commands`** (the whole engine-free core, matching this doc's §2 heading) for the plain-BCL tokens the compiler cannot see. The scan is a raw substring match — **comments count**; never name a banned token even in a doc comment. Keep this doc's table and that test's `banned[]` array identical — they are two copies of one contract.
 - **Reflection test:** `SimAssembly_ReferencesOnlyCommands` asserts the compiled `BZ.Sim` assembly references only `BZ.Commands` (no `UnityEngine`, `BZ.View`, or `BZ.Net`).
 
 See `docs/agent/UNITY-PATTERNS.md` for the full asmdef graph, scene / `.meta` discipline, and the sabotage-checked test Definition-of-Done.
