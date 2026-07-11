@@ -1,0 +1,9 @@
+{"tick":0,"type":"SpawnCmd","actor":0,"args":{}}
+{"tick":0,"type":"SpawnCmd","actor":2,"args":{}}
+{"tick":10,"type":"MoveCmd","actor":0,"args":{"target":1,"dx":1.5,"dz":-0.25}}
+{"tick":50,"type":"MoveCmd","actor":2,"args":{"target":2,"dx":-3.0,"dz":4.0}}
+{"tick":99,"type":"MoveCmd","actor":0,"args":{"target":1,"dx":0.25,"dz":0.0}}
+{"tick":120,"type":"SpawnCmd","actor":1,"args":{}}
+{"tick":250,"type":"MoveCmd","actor":1,"args":{"target":3,"dx":0.5,"dz":0.5}}
+{"tick":449,"type":"MoveCmd","actor":2,"args":{"target":2,"dx":1.0,"dz":1.0}}
+{"tick":580,"type":"SpawnCmd","actor":2,"args":{}}
