@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: OWNER CALLED IT A NIGHT 2026-07-12 ~02:40 — 01-08 executor left running (push → CI green → sabotage proof); see RESUME PROTOCOL below
-last_updated: "2026-07-12T00:40:00.000Z"
-last_activity: 2026-07-12 -- workflow scope granted, 01-08 agent resumed and driving CI; magenta-floor gap logged for fix
+status: awaiting owner quiz (SC-5 phase-close gate) — all 8 plans done, CI green, verified 13/14
+stopped_at: Phase 1 code-complete + CI green + sabotage-proven + verified; ONLY the owner quiz/teach-back remains (report.html ready)
+last_updated: "2026-07-12T03:30:00.000Z"
+last_activity: 2026-07-12 -- 01-08 CI green, gate proven, phase verified (human_needed=owner quiz), report.html written
 progress:
   total_phases: 12
   completed_phases: 0
   total_plans: 8
-  completed_plans: 7
-  percent: 87
+  completed_plans: 8
+  percent: 100
 ---
 
 # Project State
@@ -25,7 +25,15 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — EXECUTING (overnight stop, 7/8 plans done)
+Phase: 01 (foundation-architecture-seams-engine-pin-ci-backbone) — CODE-COMPLETE, awaiting owner quiz (SC-5)
+
+**ALL 8 PLANS DONE. CI GREEN. GATE PROVEN. VERIFIED 13/14.** The ONLY remaining item is the PROCESS.md §7 phase-close ritual: owner reads `report.html` + passes the quiz (≥80% of 6 MCQ + accepted teach-back). I administer it live; answer key in session scratchpad (phase1-quiz-key.md). On pass → `gsd-sdk query phase.complete "01"` (mark phase complete, advance STATE) + close SC-5 in VALIDATION/ROADMAP + `git push`. Do NOT run phase.complete before the quiz passes (PROCESS.md: "No phase closes without a passed quiz").
+- CI proof runs (outlast85/bz-successor): green baseline 29177284226 · sabotage red 29177754333 (EditMode fail → builds skipped) · revert green 29177912179.
+- Optional owner step (non-blocking): download the Linux artifact from run 29177912179 and run it (grey floor now, per 5349c7a).
+
+---
+PRIOR (superseded — kept for trail):
+Phase: 01 — EXECUTING (overnight stop, 7/8 plans done)
 Plan: 01-08 IN FLIGHT — ci.yml + BuildScript fix committed locally (8a840e3, 5990887, a708b52); gh workflow scope granted by owner; executor resumed to push + drive CI to green + sabotage-proof the gate + return the owner artifact checkpoint.
 Status: Suite 47 tests (46 pass + 1 by-design skip). Local Linux/Windows builds verified. Owner ran the Linux player — sim overlay LIVE (tick+hash), one visual gap found (magenta floor, see below).
 Last activity: 2026-07-12 ~02:40 -- owner to bed; 01-08 agent grinding CI in background
