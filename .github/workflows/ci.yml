@@ -27,6 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Free ~25GB before pulling the Unity editor image. The test-runner pulls
+      # the linux-il2cpp image (~10GB+), which does not reliably fit on the stock
+      # ubuntu-latest runner (~14GB free) -> "no space left on device", docker
+      # exit 125 at the pull, before any test runs. Same inline cleanup as the
+      # build job (no third-party action).
+      - name: Free disk space for the Unity editor image
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
+            /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo docker image prune -af || true
+          df -h /
+
       # Per-mode Library cache. Key includes the engine pin + package lock so a
       # version bump invalidates it; falls back to the newest compatible cache.
       - uses: actions/cache@v4
@@ -77,8 +89,8 @@ jobs:
       # Free ~25GB on the ubuntu-latest runner BEFORE pulling the Unity editor
       # image. The windows-mono/linux-il2cpp images are ~10GB+ each and the stock
       # runner (~14GB free) runs out mid-pull: "no space left on device", docker
-      # exit 125. Inline shell (no third-party action). Only the build job needs
-      # this — the test job uses a smaller base image that fits.
+      # exit 125. Inline shell (no third-party action). Both jobs need this (the
+      # test job pulls the large il2cpp image too).
       - name: Free disk space for the Unity editor image
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
