@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 2 of 12 (units-at-scale & net sync spike) — NOT yet discussed/planned
-Status: Phase 1 CLOSED 2026-07-12 — 8/8 plans, CI green, merge gate sabotage-proven, verification passed, owner vision-sync confirmed ("in sync").
-Next step: /gsd:discuss-phase 2 (no CONTEXT.md exists yet for phase 2)
+Phase: 2 of 12 (units-at-scale & net sync spike) — CONTEXT captured (D-01..D-14, owner-delegated), NOT yet planned
+Status: Phase 1 CLOSED 2026-07-12. Phase 2 context: 1,000-unit bar, 3060 measurement day, technique ladder on fail, FishNet real / Steam deferred.
+Next step: /gsd:plan-phase 2
 
 Progress: [█░░░░░░░░░] 1/12 phases
 
