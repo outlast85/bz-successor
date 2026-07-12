@@ -17,15 +17,6 @@ namespace BZ.Sim.Tests
             Assert.That(new SimWorld(1UL).Tick, Is.EqualTo(0L));
         }
 
-        // DELIBERATE_RED (01-08 CI-gate proof): asserts a falsehood so CI must go
-        // red and block the push. Reverted immediately in the next commit. This
-        // method must NOT exist in any lasting state of the repo.
-        [Test]
-        public void DeliberateRed_ProvesCiGateBlocks()
-        {
-            Assert.That(1, Is.EqualTo(2), "intentional failure — CI gate proof, revert follows");
-        }
-
         [Test]
         public void TickRate_IsTheSingleConstantSixty()
         {
