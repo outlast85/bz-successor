@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BZ-Successor — Phase 1 Report</title>
+<style>
+  :root{ --bg:#0b0f0c; --panel:#11170f; --ink:#d7e3c8; --dim:#8a9a7a; --amber:#e8b34a; --phos:#7dd66b; --line:#243019; --red:#e06b5e; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DejaVu Sans","Segoe UI",system-ui,sans-serif;padding:0}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 22px 80px}
+  h1{font-size:1.7rem;margin:.2em 0 .1em;color:var(--phos);letter-spacing:.5px}
+  h2{font-size:1.25rem;margin:1.8em 0 .5em;color:var(--amber);border-bottom:1px solid var(--line);padding-bottom:.3em}
+  h3{font-size:1.03rem;margin:1.2em 0 .3em;color:var(--phos)}
+  .sub{color:var(--dim);font-size:.95rem;margin-top:0}
+  code,.mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;background:#0d130b;border:1px solid var(--line);border-radius:4px;padding:.05em .35em;font-size:.9em;color:var(--amber)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  ul{padding-left:1.2em} li{margin:.32em 0}
+  .tag{display:inline-block;background:#0d130b;border:1px solid var(--line);border-radius:20px;padding:2px 11px;font-size:.8rem;color:var(--phos);margin:2px 4px 2px 0}
+  .ok{color:var(--phos)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  .q{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px;margin:14px 0}
+  .q p{margin:.2em 0 .6em;font-weight:600}
+  .opt{margin:.2em 0;color:var(--ink)}
+  .note{color:var(--dim);font-size:.9rem}
+  .big{font-size:1.05rem}
+  table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.93rem}
+  td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--amber);font-weight:600}
+  .foot{color:var(--dim);font-size:.85rem;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>BZ-Successor — Phase 1 Complete</h1>
+<p class="sub">Foundation: Architecture Seams, Engine Pin &amp; CI Backbone · finished 2026-07-12 · 8 plans, all green</p>
+
+<div class="panel big">
+<strong>One sentence:</strong> before a single second of gameplay exists, we built the <em>skeleton and the safety harness</em> — a game that already runs, a simulation that behaves identically every time you run it, walls that stop the code from rotting, and a robot in the cloud that refuses to let broken work through.
+</div>
+
+<h2>What we built, and why it matters to the game</h2>
+
+<h3>1. A game that already boots and runs</h3>
+<p>You ran it yourself: a grey floor, a camera, a light, and a counter in the corner ticking up 60 times a second. That counter is the <strong>heartbeat of the simulation</strong> — the same engine that will later run tanks, bases, and battles. It's deliberately empty so the foundation underneath it is easy to trust.</p>
+
+<h3>2. A simulation that is <em>deterministic</em></h3>
+<p>The single most important idea in Phase 1. <strong>Deterministic</strong> means: same starting seed + same commands → <em>exactly</em> the same result, every time, on every machine. Next to the tick counter is a <strong>state hash</strong> — a short fingerprint of everything happening in the sim. If two runs show the same hash at the same tick, they are provably identical.</p>
+<p>Why it matters: multiplayer, replays, and fair anti-cheat all depend on every player's machine agreeing on what happened. We locked this in with a committed <strong>"golden replay"</strong> — a recorded command stream plus its expected fingerprints. If any future change accidentally alters how the sim behaves, the fingerprint won't match and the tests go red instantly.</p>
+
+<h3>3. Walls between the parts (the "seams")</h3>
+<p>The game is split into separated zones — the pure rules-of-the-game <span class="mono">Sim</span>, the player <span class="mono">Commands</span>, the networking <span class="mono">Net</span>, and the visible <span class="mono">View</span>. The rules zone is <strong>forbidden from touching the graphics engine at all</strong> — we proved it by deliberately breaking that wall and watching the compiler reject it. This keeps single-player and future multiplayer running the same core, so netcode can be added later without a rewrite.</p>
+
+<h3>4. A cloud robot guarding the door (CI)</h3>
+<p>Every time code is pushed to GitHub, a fresh cloud machine downloads the game engine, runs every test, and builds real Windows + Linux versions of the game. If anything fails, the door is shut. We <strong>proved the guard works</strong>: pushed a deliberately broken test, watched the robot go red and refuse to build, then undid it and watched it go green again.</p>
+
+<div class="panel">
+<span class="tag">Engine pinned 6000.3.19f1</span>
+<span class="tag">Deterministic sim</span>
+<span class="tag">Golden replay locked</span>
+<span class="tag">Seams compile-enforced</span>
+<span class="tag">CI green + gate proven</span>
+<span class="tag">Win + Linux builds</span>
+</div>
+
+<h2>What changed versus the plan</h2>
+<p class="note">Honesty log — the plan never survives contact with reality unchanged. None of these altered the goal; they're the real friction we hit.</p>
+<table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td><strong>Unity password gate</strong></td><td>The cloud robot couldn't log in to Unity — the account was Google-sign-in only, so it had no password. You set a real one; fixed.</td></tr>
+<tr><td><strong>Cloud disk ran out</strong></td><td>The Unity engine image is ~10&nbsp;GB and didn't fit on the free cloud machine. Added a step that clears space first — in both jobs, after the first attempt only fixed one.</td></tr>
+<tr><td><strong>Pink floor in the build</strong></td><td>The floor looked grey in the editor but shipped bright magenta in the actual game — a material that only existed at runtime got dropped from the build. Fixed with a permanent grey material; screenshot-confirmed.</td></tr>
+<tr><td><strong>Builder version held back</strong></td><td>A newer CI builder (v5) exists but is a cloud-hosting refactor we don't use — deliberately stayed on v4.8.1.</td></tr>
+<tr><td class="note">Minor</td><td class="note">GitHub remote uses HTTPS (the only SSH key here belongs to another project); an internal ID was moved to the right zone so it compiles; the Unity Hub install left a package file with a different name than expected — all documented, none blocking.</td></tr>
+</table>
+
+<h2 id="quiz">Quiz — the phase-close gate</h2>
+<p class="note">Pass bar: <strong>≥80% (5 of 6 MCQ)</strong> plus a teach-back I accept. We'll do this together in chat — read these, then tell me your answers. No answers are printed here on purpose.</p>
+
+<div class="q"><p>1. What does "deterministic" mean for the simulation?</p>
+<div class="opt">A. It runs as fast as the hardware allows</div>
+<div class="opt">B. Same seed + same commands always produce exactly the same result</div>
+<div class="opt">C. It automatically fixes its own bugs</div>
+<div class="opt">D. It only works in single-player</div></div>
+
+<div class="q"><p>2. What is the "state hash" shown next to the tick counter?</p>
+<div class="opt">A. The player's score</div>
+<div class="opt">B. How many frames per second the game is running</div>
+<div class="opt">C. A short fingerprint of the whole simulation's current state</div>
+<div class="opt">D. The random seed you typed in</div></div>
+
+<div class="q"><p>3. Why is the <span class="mono">Sim</span> (rules) zone forbidden from touching the graphics engine?</p>
+<div class="opt">A. To make the game look better</div>
+<div class="opt">B. So the same core can run single-player and future multiplayer identically, and stay testable</div>
+<div class="opt">C. Because graphics are slow</div>
+<div class="opt">D. To save disk space</div></div>
+
+<div class="q"><p>4. What is the "golden replay" and what does it protect against?</p>
+<div class="opt">A. A saved highlight reel for marketing</div>
+<div class="opt">B. A recorded command stream + expected fingerprints; it catches any accidental change to how the sim behaves</div>
+<div class="opt">C. A gold-tier paid subscription</div>
+<div class="opt">D. The best player's saved game</div></div>
+
+<div class="q"><p>5. How did we <em>prove</em> the CI gate actually blocks bad code (rather than just assuming)?</p>
+<div class="opt">A. We read the documentation</div>
+<div class="opt">B. We pushed a deliberately broken test, saw CI go red and refuse to build, then reverted and saw it go green</div>
+<div class="opt">C. We asked another developer</div>
+<div class="opt">D. We turned the tests off</div></div>
+
+<div class="q"><p>6. The floor looked fine in the editor but shipped magenta in the built game. What was the root cause?</p>
+<div class="opt">A. The monitor was miscalibrated</div>
+<div class="opt">B. A material created only at runtime got stripped out of the build, so the shader was missing</div>
+<div class="opt">C. The floor was always meant to be magenta</div>
+<div class="opt">D. A typo in the color code</div></div>
+
+<div class="q"><p><span class="warn">Teach-back:</span> In your own words (2–4 sentences), explain why "deterministic + a locked golden replay" is the foundation that makes future multiplayer possible.</p></div>
+
+<p class="foot">BZ-Successor · Phase 1 of 12 · Milestone 1 (the basic game) · report generated for the phase-close ritual (PROCESS.md §7).</p>
+
+</div>
+</body>
+</html>
