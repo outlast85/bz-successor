@@ -26,15 +26,29 @@ namespace BZ.View
             floor.transform.position = Vector3.zero;
             floor.transform.localScale = new Vector3(10f, 1f, 10f);
 
-            // The primitive ships a built-in-RP default material that renders magenta
-            // under URP (Pitfall 6 family). Assign a URP Lit material if the shader is
-            // present so the greybox reads as a neutral grey pad.
-            Shader urpLit = Shader.Find("Universal Render Pipeline/Lit");
-            if (urpLit != null)
+            // The primitive ships a built-in-RP default material that renders bright
+            // MAGENTA under URP (Pitfall 6 family). Assign our COMMITTED URP Lit material
+            // so the greybox reads as a neutral grey pad.
+            //
+            // Why a committed Resources asset, NOT a runtime `new Material(Shader.Find(...))`:
+            // a shader referenced only by a string at runtime is STRIPPED from a player
+            // build, so Shader.Find returned null in the standalone player and the floor
+            // rendered magenta (editor PlayMode has all shaders loaded, so tests were blind
+            // to it). The committed material at Assets/Resources/GreyboxFloor.mat forces the
+            // URP/Lit shader into the build, and living under Resources/ guarantees the
+            // asset itself is bundled (loose Assets/ files are not). Resources.Load here is
+            // one-time boot code, not a hot path, so it's within the style rules.
+            var mat = Resources.Load<Material>("GreyboxFloor");
+            if (mat != null)
             {
-                var mat = new Material(urpLit);
-                mat.SetColor("_BaseColor", new Color(0.42f, 0.42f, 0.46f));
                 floor.GetComponent<Renderer>().sharedMaterial = mat;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "[GreyboxFloor] Resources/GreyboxFloor.mat not found — the floor will use " +
+                    "the primitive's built-in default material (magenta under URP). Re-run " +
+                    "GreyboxMaterialSetup.CreateGreyboxMaterial to regenerate the asset.");
             }
         }
 
