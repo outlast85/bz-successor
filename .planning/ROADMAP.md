@@ -12,7 +12,7 @@ Milestone 1 delivers the basic game — a fully playable solo skirmish against a
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation — Architecture Seams, Engine Pin & CI Backbone** - Server-authoritative sim/command/authority seams, fixed-tick core, Unity Test Framework + headless CI, and the AI-executor safety net
+- [x] **Phase 1: Foundation — Architecture Seams, Engine Pin & CI Backbone** - Server-authoritative sim/command/authority seams, fixed-tick core, Unity Test Framework + headless CI, and the AI-executor safety net (completed 2026-07-12)
 - [ ] **Phase 2: Units-at-Scale & Net-Sync Spike** - Throwaway verdict gate: can Unity 6 LTS hold the 4-economy worst case at 60fps on an RTX-3050 — or do we pivot to Unity 6 + Fishnet
 - [ ] **Phase 3: Hovertank Feel & Cockpit HUD** - One drivable hovertank with faithful, framerate-independent BZ98 float and a phosphor cockpit HUD
 - [ ] **Phase 4: Combat, Eject & Hijack** - Weapon personalities, hull damage + scrap wrecks, guided munitions, and the signature snipe-a-pilot-and-steal-his-tank moment
@@ -46,7 +46,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] 01-05-PLAN.md — Deterministic sim substrate (PCG32 RNG, FNV-1a hash, fixed-tick SimWorld, command bus, authority field)
 - [x] 01-06-PLAN.md — Golden-replay determinism harness + architecture guard trio
 - [x] 01-07-PLAN.md — Walking-skeleton view (boot scene + live tick counter) + build scripts + scene-smoke gate
-- [ ] 01-08-PLAN.md — CI backbone (pinned game-ci) + red-commit gate proof + owner runs the Linux build
+- [x] 01-08-PLAN.md — CI backbone (pinned game-ci) + red-commit gate proof + owner runs the Linux build
 
 ### Phase 2: Units-at-Scale & Net-Sync Spike
 **Goal**: Answer the one verdict-flipping unknown before deep gameplay investment — can Unity 6 LTS hold hundreds of authoritative units plus netcode at 60fps on RTX-3050-class hardware, including the future 3-4-commander (4-economy) worst-case unit-count envelope?
@@ -198,7 +198,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation — Architecture Seams, Engine Pin & CI | 7/8 | In Progress|  |
+| 1. Foundation — Architecture Seams, Engine Pin & CI | 8/8 | Complete   | 2026-07-12 |
 | 2. Units-at-Scale & Net-Sync Spike | 0/TBD | Not started | - |
 | 3. Hovertank Feel & Cockpit HUD | 0/TBD | Not started | - |
 | 4. Combat, Eject & Hijack | 0/TBD | Not started | - |
