@@ -304,3 +304,8 @@
 - **Merge gate PROVEN LIVE (not asserted):** green baseline 29177284226 (all 4 jobs) → deliberate red 29177754333 (added SimWorldTests.DeliberateRed asserting 1==2; EditMode failed, build/export jobs SKIPPED = gate blocked) → revert 71f9484 → green 29177912179 (all 4 green). Revert removed the method cleanly (file byte-identical to pre-sabotage).
 - **Version pin:** unity-builder@v4.8.1 kept over v5.0.0 (Cloud-Runner refactor + Node20→24, irrelevant); test-runner@v4.3.1 (latest). Tripwire: bump builder to v5 when CI warns Node 20 deprecated.
 - STATE.md/ROADMAP.md left to orchestrator; goldens untouched throughout; no --no-verify.
+
+## 2026-07-12 — PHASE CLOSED (vision-sync passed)
+
+- Owner confirmed "in sync" on the 6-claim vision-sync (booting game, single referee core @60tps, replayable/provable matches, day-0 authority ownership, CI guard proven, locked decisions). SC-5 gate satisfied under the REWORDED PROCESS.md §7 (vision-sync, not quiz — owner instruction 2026-07-12).
+- VERIFICATION.md status flipped human_needed → passed.
