@@ -25,12 +25,13 @@ Always true regardless of tier: researchers feed facts in; the independent plan-
 
 ## Post-implementation (phase close gate)
 
-7. **Phase report + quiz (merge-blocking)** — before a phase is accepted, the orchestrator produces an HTML report artifact containing:
+7. **Phase report + vision-sync (merge-blocking)** — before a phase is accepted, the orchestrator produces an HTML report artifact containing:
    - (a) a plain-language explainer of what was built and why it matters to the game,
    - (b) what changed versus the plan (sourced from implementation-notes.md),
-   - (c) a quiz Gal must pass: 5-8 multiple-choice questions with real distractors + 1 teach-back ("explain X in your own words").
-   Pass bar: ≥80% on MCQ and an accepted teach-back. Fail → re-explain differently → retake with fresh questions. **No phase closes without a passed quiz.**
-   The report HTML is saved to `.planning/phases/<N>/report.html` (repo copy) in addition to any published artifact.
+   - (c) a VISION-SYNC check: the orchestrator states, in plain claims, what the game/system now does and which decisions got baked in; Gal confirms each claim matches the game in his head or flags a mismatch.
+   Pass bar: Gal explicitly confirms "in sync" (mismatches get resolved or logged as decisions first). **No phase closes without an explicit sync confirmation.**
+   This is NOT tutoring and NOT a teach-back — teach-backs belong to the separate teacher agent. The gate exists to catch vision drift between owner and builder, in both directions.
+   The report HTML is saved to `.planning/phases/<N>/report.html` (repo copy) in addition to any published artifact. (Reworded 2026-07-12 by owner instruction — original wording was an MCQ quiz + teach-back.)
 8. **Feel gate** (already law, restated): phases that touch feel end with Gal's pre-written checklist, signed pass/fail on capped-performance settings — never judged on top-end hardware behavior alone.
 
 ## Standing rules
